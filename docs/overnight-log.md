@@ -47,3 +47,15 @@ Commands: Godot help confirmed --disable-vsync and --max-fps 0; the Windows per-
 Result: VERIFIED. Godot startup named NVIDIA GeForce RTX 3060 Laptop GPU and AMD Radeon(TM) Graphics. Both reported VSync mode 0 and Engine max FPS 0. Frame values are in docs/performance.md. TIME_PROCESS discrepancy remains UNKNOWN and marked unreliable. Full suite: 32/32 GUT tests, 1,704 assertions, plus Start transition PASS.
 Evidence: docs/evidence/phase1-settings-and-machine.txt; docs/evidence/phase1-nvidia-run.txt; docs/evidence/phase1-amd-run.txt; docs/evidence/phase1-tests.txt.
 Commit: pending.
+[2026-12-07 02:04:39 +05:30] Phase 1 commit recorded.
+Changed: committed the uncapped OpenGL measurements for both GPUs, measurement harness flags/status output, updated performance documentation and REQ-014 traceability.
+Commands: git add -- <Phase 1 paths>; git commit --only -m "phase 1: record uncapped windowed measurements" -- <Phase 1 paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit a022ed597082d8fe74cff6ae3b2f12a22e39e815 on overnight-build.
+Evidence: docs/evidence/phase1-nvidia-run.txt; docs/evidence/phase1-amd-run.txt; docs/evidence/phase1-tests.txt; docs/evidence/phase1-settings-and-machine.txt.
+Commit: a022ed597082d8fe74cff6ae3b2f12a22e39e815.
+[2026-12-07 02:20:08 +05:30] Phase 2 — package auditor implemented and verified locally.
+Changed: added tools/audit_package.gd and tools/package_auditor.gd with readable text and optional JSON reports; reports path completeness, duplicate IDs, missing referenced images, subtree/total triangle counts, missing approvers, and pending descriptions. Added fixture tests for complete packages, missing model mappings, unresolved data entries, duplicate IDs, missing images, missing approvers, and pending descriptions. Added CI audit steps for demo-car and open-car. Filled demo-car component mappings from the model node names; descriptions remain pending approval and approver values empty. Updated REQ-018 traceability.
+Commands: Godot 4.7.2 headless editor import; Godot GUT command --headless --path . --script res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit; Godot Start transition integration script; CLI audit commands for content/demo-car and content/open-car; optional JSON audit for open-car.
+Result: VERIFIED locally. GUT 39/39 passed, 1,737 assertions; Start transition PASS; both package audits PASS, exit code 0. The demo-car audit reports 344 total triangles; open-car reports 115,107 total triangles. Approver and pending-description findings are warnings, not hard failures. Workflow changes are configured but GitHub execution remains UNVERIFIED because gh is unavailable.
+Evidence: docs/evidence/phase2-tests.txt; docs/evidence/phase2-demo-car-audit.txt; docs/evidence/phase2-open-car-audit.txt; docs/evidence/phase2-open-car-audit-json.txt; docs/evidence/phase2-gut-direct.txt.
+Commit: pending.

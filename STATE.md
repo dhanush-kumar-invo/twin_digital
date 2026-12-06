@@ -2,10 +2,10 @@
 
 ## Resume point
 
-- Current phase: Phase 2 (Asset checker CLI), not started. **UNVERIFIED**.
-- Last completed step: Phase 1 measured open-car with Godot 4.7.2 `gl_compatibility` on NVIDIA and AMD, with Godot VSync disabled and `max_fps=0`; Godot startup output confirmed both adapters. The full test script passed 32/32 GUT tests with 1,704 assertions and the Start transition check. **VERIFIED** — see `docs/evidence/phase1-nvidia-run.txt`, `docs/evidence/phase1-amd-run.txt`, and `docs/evidence/phase1-tests.txt`.
-- Next step: implement the package audit CLI, add fixture tests for each requested check, and include both content packages in CI. **UNVERIFIED**.
-- Open blockers: the CI workflow run from the branch push is **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`.
+- Current phase: Phase 2 (Asset checker CLI), complete locally. **VERIFIED** — `docs/evidence/phase2-tests.txt`, `docs/evidence/phase2-demo-car-audit.txt`, and `docs/evidence/phase2-open-car-audit.txt`.
+- Last completed step: the Godot 4.7.2 headless import completed, GUT passed 39/39 tests with 1,737 assertions, and the Start scene-transition integration check passed. Demo-car and open-car package audits both exited 0 with no hard errors. Phase 2 changes are not yet committed. **VERIFIED** — evidence files above.
+- Next step: begin Phase 3 (exploded view and cutaway) after rereading the phase instructions, Resume point, and log tail. **UNVERIFIED**.
+- Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.
 
 Updated: 2026-12-07
 

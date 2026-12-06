@@ -1,4 +1,67 @@
 {
   "schema_version": 1,
-  "components": []
+  "components": [
+    {
+      "id": "cmp-generic-demo-car",
+      "name": "Generic Demo Car",
+      "node_path": "Generic Demo Car",
+      "kind": "assembly",
+      "description": "pending approval",
+      "approver": ""
+    },
+    {
+      "id": "cmp-generic-demo-car-body",
+      "name": "Body",
+      "node_path": "Generic Demo Car/Body",
+      "parent_id": "cmp-generic-demo-car",
+      "kind": "part",
+      "description": "pending approval",
+      "approver": ""
+    },
+    {
+      "id": "cmp-generic-demo-car-cabin",
+      "name": "Cabin",
+      "node_path": "Generic Demo Car/Cabin",
+      "parent_id": "cmp-generic-demo-car",
+      "kind": "part",
+      "description": "pending approval",
+      "approver": ""
+    },
+    {
+      "id": "cmp-generic-demo-car-wheel-front-left",
+      "name": "Wheel front left",
+      "node_path": "Generic Demo Car/Wheel front left",
+      "parent_id": "cmp-generic-demo-car",
+      "kind": "part",
+      "description": "pending approval",
+      "approver": ""
+    },
+    {
+      "id": "cmp-generic-demo-car-wheel-front-right",
+      "name": "Wheel front right",
+      "node_path": "Generic Demo Car/Wheel front right",
+      "parent_id": "cmp-generic-demo-car",
+      "kind": "part",
+      "description": "pending approval",
+      "approver": ""
+    },
+    {
+      "id": "cmp-generic-demo-car-wheel-rear-left",
+      "name": "Wheel rear left",
+      "node_path": "Generic Demo Car/Wheel rear left",
+      "parent_id": "cmp-generic-demo-car",
+      "kind": "part",
+      "description": "pending approval",
+      "approver": ""
+    },
+    {
+      "id": "cmp-generic-demo-car-wheel-rear-right",
+      "name": "Wheel rear right",
+      "node_path": "Generic Demo Car/Wheel rear right",
+      "parent_id": "cmp-generic-demo-car",
+      "kind": "part",
+      "description": "pending approval",
+      "approver": ""
+    }
+  ]
 }

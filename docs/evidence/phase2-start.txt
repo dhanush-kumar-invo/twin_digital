@@ -1,0 +1,81 @@
+HARD RULES
+HARD RULES
+1. Never push to main. Never force push. Never rewrite history. Never delete
+   branches.
+2. Never delete, skip, loosen or weaken a test to make it pass. Fix the code, or
+   record BLOCKED.
+3. Never modify content/open-car/model.glb or incoming files.
+4. No network access except git push and gh reads. No API keys, no Higgsfield,
+   no video generation, no VR or OpenXR work. Do not read or write .env files.
+5. No new third party dependency unless it is MIT, BSD, Apache 2.0 or CC0, and
+   record it in docs/dependencies.md with its licence and source.
+6. Stay inside the phases. No extra features.
+7. Small commits, one per logical step, message format "phase N: what".
+8. Run the full test suite after every phase and save the raw output.
+9. Failure limit: three genuine attempts per problem, then log BLOCKED with the
+   error text, leave the code in a clean working state, and move on. Timebox
+   each phase to about 90 minutes.
+
+
+PHASE 2
+Phase 2: Asset checker CLI
+Goal: a command line tool in tools that audits a content package.
+Reports: model nodes without a data entry, data entries without a node,
+duplicate IDs, missing images, triangle count per component and total, missing
+approver fields, components whose description is still pending. Readable text
+report, optional JSON output, nonzero exit code on any hard failure.
+Add it to CI against content/demo-car and content/open-car. Tests for each check
+using small fixture packages that you create in tests.
+Done when: the CLI runs on both packages with saved output, and tests pass.
+
+
+RESUME POINT
+## Resume point
+
+- Current phase: Phase 2 (Asset checker CLI), not started. **UNVERIFIED**.
+- Last completed step: Phase 1 measured open-car with Godot 4.7.2 `gl_compatibility` on NVIDIA and AMD, with Godot VSync disabled and `max_fps=0`; Godot startup output confirmed both adapters. The full test script passed 32/32 GUT tests with 1,704 assertions and the Start transition check. Commit `a022ed597082d8fe74cff6ae3b2f12a22e39e815` records the results. **VERIFIED** — see `docs/evidence/phase1-nvidia-run.txt`, `docs/evidence/phase1-amd-run.txt`, and `docs/evidence/phase1-tests.txt`.
+- Next step: implement the package audit CLI, add fixture tests for each requested check, and include both content packages in CI. **UNVERIFIED**.
+- Open blockers: the CI workflow run from the branch push is **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`.
+
+
+LAST 40 LOG LINES
+Evidence: docs/evidence/permissions.txt; docs/evidence/step0-branch.txt; docs/evidence/step0-docs-read.txt.
+Commit: 184820f48852f592cd61ec612fe1844bf56dfcae.
+[2026-12-07 01:41:47 +05:30] Phase 0 — CI workflow inspected and local suite run.
+Changed: no workflow change was needed. The existing workflow uses recursive submodule checkout, sets up Godot 4.7.2 with export templates, and calls scripts/run_tests.ps1, which runs a headless editor import before GUT and the Start scene-transition integration check.
+Commands: Godot 4.7.2 console executable --help; pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <discovered Godot 4.7.2 console executable>; read .github/workflows/ci.yml, scripts/run_tests.ps1, scripts/prepare_gut.ps1, .gitmodules, and git submodule status.
+Result: VERIFIED locally. 32/32 GUT tests passed with 1,704 assertions; Start transition printed PASS. CI remains UNVERIFIED because gh is absent; no workflow run could be read. Branch push is pending.
+Evidence: docs/evidence/phase0-start.txt; docs/evidence/phase0-godot-help.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/phase0-tests.txt.
+Commit: pending.
+
+Correction to the Step 0 entry above: the pending commit was completed as 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build.
+[2026-12-07 01:42:29 +05:30] Phase 0 evidence commit recorded.
+Changed: committed local workflow inspection, confirmed Godot CLI flags, full test output, and Phase 0 Resume point.
+Commands: git add -- <Phase 0 evidence>; git commit --only -m "phase 0: verify workflow and local suite" -- <Phase 0 paths>; git rev-parse HEAD.
+Result: VERIFIED locally. Commit 6a5be7561995cb4c208cdfab9e379a8417aa66f4 on overnight-build. Workflow run observation remains UNVERIFIED because gh is absent.
+Evidence: docs/evidence/phase0-tests.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/phase0-godot-help.txt.
+Commit: 6a5be7561995cb4c208cdfab9e379a8417aa66f4.
+[2026-12-07 01:44:11 +05:30] Phase 0 — branch pushed; CI run not observable.
+Changed: pushed overnight-build to origin after Phase 0 local verification. No workflow file correction was needed because inspection confirmed the required configuration.
+Command: git push origin HEAD:refs/heads/overnight-build.
+Result: push exit code 0; remote created branch overnight-build. CI is UNVERIFIED because gh is not installed and the brief prohibits other network reads.
+Evidence: docs/evidence/phase0-push.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/permissions.txt.
+Commit: push includes 6a5be7561995cb4c208cdfab9e379a8417aa66f4 and 184820f48852f592cd61ec612fe1844bf56dfcae.
+[2026-12-07 01:44:37 +05:30] Phase 0 push-evidence commit recorded.
+Changed: committed the successful branch-push output and updated Resume point.
+Commands: git add -- STATE.md docs/overnight-log.md docs/evidence/phase0-push.txt; git commit --only -m "phase 0: record branch push result" -- <listed paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit 776673f65779bece3d7b3ff3e1f36f9dd3b73443 on overnight-build. Remote CI remains UNVERIFIED because gh is absent.
+Evidence: docs/evidence/phase0-push.txt.
+Commit: 776673f65779bece3d7b3ff3e1f36f9dd3b73443.
+[2026-12-07 02:03:58 +05:30] Phase 1 — uncapped OpenGL Compatibility measurements completed.
+Changed: the measurement runner now starts and waits for the selected executable, disables Godot VSync and frame caps, and reports adapter, VSync mode, max FPS, memory and rendering counters. Performance documentation now records the confirmed NVIDIA and AMD OpenGL runs; REQ-014 traceability points to the measurements and remains unverified against unspecified target hardware.
+Commands: Godot help confirmed --disable-vsync and --max-fps 0; the Windows per-app preference was set to GpuPreference=2; for NVIDIA and GpuPreference=1; for AMD; pwsh tools/measure_open_car_windowed.ps1; pwsh scripts/run_tests.ps1.
+Result: VERIFIED. Godot startup named NVIDIA GeForce RTX 3060 Laptop GPU and AMD Radeon(TM) Graphics. Both reported VSync mode 0 and Engine max FPS 0. Frame values are in docs/performance.md. TIME_PROCESS discrepancy remains UNKNOWN and marked unreliable. Full suite: 32/32 GUT tests, 1,704 assertions, plus Start transition PASS.
+Evidence: docs/evidence/phase1-settings-and-machine.txt; docs/evidence/phase1-nvidia-run.txt; docs/evidence/phase1-amd-run.txt; docs/evidence/phase1-tests.txt.
+Commit: pending.
+[2026-12-07 02:04:39 +05:30] Phase 1 commit recorded.
+Changed: committed the uncapped OpenGL measurements for both GPUs, measurement harness flags/status output, updated performance documentation and REQ-014 traceability.
+Commands: git add -- <Phase 1 paths>; git commit --only -m "phase 1: record uncapped windowed measurements" -- <Phase 1 paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit a022ed597082d8fe74cff6ae3b2f12a22e39e815 on overnight-build.
+Evidence: docs/evidence/phase1-nvidia-run.txt; docs/evidence/phase1-amd-run.txt; docs/evidence/phase1-tests.txt; docs/evidence/phase1-settings-and-machine.txt.
+Commit: a022ed597082d8fe74cff6ae3b2f12a22e39e815.

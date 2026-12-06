@@ -18,6 +18,12 @@ jobs:
       - name: Run GUT tests
         shell: pwsh
         run: ./scripts/run_tests.ps1
+      - name: Audit demo content package
+        shell: pwsh
+        run: godot --headless --path . --script res://tools/audit_package.gd -- content/demo-car
+      - name: Audit open-car content package
+        shell: pwsh
+        run: godot --headless --path . --script res://tools/audit_package.gd -- content/open-car
       - name: Export Windows build
         shell: pwsh
         run: godot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
