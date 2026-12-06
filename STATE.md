@@ -49,11 +49,11 @@ The project is **not finished for customer deployment**. Work is on branch `over
 - Phase 5: `1b49f993ecb9ec143e0580c8a2e39bbe24d340d7`, `02acf90c3d53c8f8e7f9b2d627ae7bd13797b8fb`
 - Phase 6: `e208db49edd8619a4e641d7cfee1a7593e2360cb`, `bc5e8ea76e27b7600376c8a5a2bad11332f3f95d`
 - Phase 7: `d079e148889cd4d925b08c871b3ad4d261db8aef`, `579421cb3ba5273311298f4d46a5fb2ed37ed91a`
-- Phase 8: pending final review commit.
+- Phase 8: `8c28ef6838e342602643e67a6fea8185ecce19e2`.
 
 ## Resume point
 
-- Current phase: Phase 8 (Final review), local tests/audits and traceability rebuild complete; final branch push pending. **VERIFIED locally** — `docs/evidence/phase8-tests-and-audits.txt`, `docs/evidence/phase8-doc-review.txt`.
+- Current phase: Phase 8 (Final review), local tests/audits and traceability rebuild complete; final branch push pending. **VERIFIED locally** — `docs/evidence/phase8-tests-and-audits.txt`, `docs/evidence/phase8-doc-review.txt`. Commit `8c28ef6838e342602643e67a6fea8185ecce19e2`.
 - Last completed step: all 34 requirement IDs appear in traceability; GUT passed 57/57 with 1,808 assertions; Start and transform restoration checks passed; audits for demo-car, open-car, and test-assembly exited 0. **VERIFIED** — Phase 8 evidence.
 - Next step: commit final review, push only `overnight-build`, record the real push result, and finish. **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.

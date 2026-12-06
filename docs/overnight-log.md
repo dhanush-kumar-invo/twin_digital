@@ -34,7 +34,7 @@ Changed: reran the full runner, directly audited demo-car, open-car, and test-as
 Commands: `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; Godot 4.7.2 headless `tools/audit_package.gd` for each of the three package folders; PowerShell REQ-ID/evidence reference comparison; local Markdown-link check; `git diff --check`.
 Result: VERIFIED locally. GUT 57/57 tests, 1,808 assertions; Start transition and 526 mapped transform restoration integration checks passed; runner exit 0. Each package audit result PASS and exit 0. Traceability contains 34/34 requirement rows; all cited evidence exists; documentation links resolve; diff check exit 0. CI run remains UNVERIFIED; export and installer remain BLOCKED.
 Evidence: `docs/evidence/phase8-tests-and-audits.txt`; `docs/evidence/phase8-doc-review.txt`; `docs/evidence/phase8-generic-boundary-inspection.txt`.
-Commit: pending.
+Commit: `8c28ef6838e342602643e67a6fea8185ecce19e2` on `overnight-build`.
 
 Correction to the Step 0 entry above: the pending commit was completed as 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build.
 [2026-12-07 01:42:29 +05:30] Phase 0 evidence commit recorded.
