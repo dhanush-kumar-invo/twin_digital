@@ -2,10 +2,10 @@
 
 ## Resume point
 
-- Current phase: Phase 0 (CI), local verification complete; branch push is pending. **UNVERIFIED** — no workflow run has been observed.
-- Last completed step: the overnight brief was copied verbatim; permissions were approved; the repository was moved from a stale merge state to branch `overnight-build` based on `main` while preserving the index and working-tree diffs. Step 0 setup was committed as `184820f48852f592cd61ec612fe1844bf56dfcae`. **VERIFIED** — see `docs/evidence/permissions.txt`, `docs/evidence/step0-branch.txt`, and the commit.
-- Next step: commit Phase 0 evidence and push `overnight-build`; record the workflow result as unverified because `gh` is absent and no approved GitHub read interface is available. **UNVERIFIED**.
-- Open blockers: `gh` is not installed. **BLOCKED** — GitHub Actions run logs cannot be read with the approved local tooling; workflow execution can only be reported as unverified unless an allowed GitHub read tool becomes available.
+- Current phase: Phase 1 (Honest performance), not started. **UNVERIFIED**.
+- Last completed step: Phase 0 inspected the CI workflow and ran the local suite: 32/32 GUT tests passed with 1,704 assertions, followed by a passing Start transition check. The branch push succeeded. **VERIFIED** — see `docs/evidence/phase0-workflow-inspection.txt`, `docs/evidence/phase0-tests.txt`, and `docs/evidence/phase0-push.txt`; commits `6a5be7561995cb4c208cdfab9e379a8417aa66f4` and `184820f48852f592cd61ec612fe1844bf56dfcae`.
+- Next step: disable vsync/frame caps for the measurement harness and run the project's OpenGL Compatibility renderer on both GPUs, capturing the adapter identity from Godot. **UNVERIFIED**.
+- Open blockers: `gh` is not installed. **BLOCKED** — the CI run triggered by the branch push cannot be read with available local tooling; report it as unverified.
 
 Updated: 2026-12-07
 

@@ -23,3 +23,15 @@ Evidence: docs/evidence/phase0-start.txt; docs/evidence/phase0-godot-help.txt; d
 Commit: pending.
 
 Correction to the Step 0 entry above: the pending commit was completed as 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build.
+[2026-12-07 01:42:29 +05:30] Phase 0 evidence commit recorded.
+Changed: committed local workflow inspection, confirmed Godot CLI flags, full test output, and Phase 0 Resume point.
+Commands: git add -- <Phase 0 evidence>; git commit --only -m "phase 0: verify workflow and local suite" -- <Phase 0 paths>; git rev-parse HEAD.
+Result: VERIFIED locally. Commit 6a5be7561995cb4c208cdfab9e379a8417aa66f4 on overnight-build. Workflow run observation remains UNVERIFIED because gh is absent.
+Evidence: docs/evidence/phase0-tests.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/phase0-godot-help.txt.
+Commit: 6a5be7561995cb4c208cdfab9e379a8417aa66f4.
+[2026-12-07 01:44:11 +05:30] Phase 0 — branch pushed; CI run not observable.
+Changed: pushed overnight-build to origin after Phase 0 local verification. No workflow file correction was needed because inspection confirmed the required configuration.
+Command: git push origin HEAD:refs/heads/overnight-build.
+Result: push exit code 0; remote created branch overnight-build. CI is UNVERIFIED because gh is not installed and the brief prohibits other network reads.
+Evidence: docs/evidence/phase0-push.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/permissions.txt.
+Commit: push includes 6a5be7561995cb4c208cdfab9e379a8417aa66f4 and 184820f48852f592cd61ec612fe1844bf56dfcae.
