@@ -1,0 +1,6 @@
+.godot/
+addons/gut/
+build/
+*.glb.import
+content/open-car/model_[0-9]*.png
+content/open-car/model_[0-9]*.png.import

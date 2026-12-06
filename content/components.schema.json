@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vehicle-viewer:schemas:components:1",
+  "title": "Vehicle content package components",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "components"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "node_path", "kind"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "node_path": { "type": "string", "minLength": 1 },
+          "parent_id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["assembly", "part", "helper"] },
+          "description": { "type": "string" },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

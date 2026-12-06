@@ -1,0 +1,23 @@
+name: Tests and Windows export
+
+on: [push]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository and GUT
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Set up Godot 4.7.2
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          include-templates: true
+      - name: Run GUT tests
+        shell: pwsh
+        run: ./scripts/run_tests.ps1
+      - name: Export Windows build
+        shell: pwsh
+        run: godot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe

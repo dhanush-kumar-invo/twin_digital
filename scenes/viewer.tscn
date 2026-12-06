@@ -1,0 +1,99 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://viewer/viewer_controller.gd" id="1_viewer"]
+[ext_resource type="Script" path="res://viewer/model_camera.gd" id="2_camera"]
+[ext_resource type="Script" path="res://viewer/viewer_input.gd" id="3_input"]
+[ext_resource type="Script" path="res://viewer/component_manager.gd" id="4_manager"]
+[ext_resource type="Script" path="res://ui/component_tree.gd" id="5_tree"]
+
+[sub_resource type="Environment" id="Environment_viewer"]
+background_mode = 1
+background_color = Color(0.08, 0.1, 0.13, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.72, 0.78, 0.88, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+
+[node name="Viewer" type="Node3D"]
+script = ExtResource("1_viewer")
+
+[node name="ViewerInput" type="Node" parent="."]
+script = ExtResource("3_input")
+
+[node name="ModelSlot" type="Node3D" parent="."]
+
+[node name="ComponentManager" type="Node" parent="."]
+script = ExtResource("4_manager")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(5, 4, 6)
+current = true
+script = ExtResource("2_camera")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, -25, 0)
+light_energy = 1.1
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-15, 145, 0)
+light_energy = 0.35
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_viewer")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="ChoosePackageButton" type="Button" parent="Overlay"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 64.0
+text = "Load content package..."
+
+[node name="PackageStatus" type="Label" parent="Overlay"]
+offset_left = 20.0
+offset_top = 76.0
+offset_right = 700.0
+offset_bottom = 220.0
+autowrap_mode = 3
+
+[node name="CameraHelp" type="Label" parent="Overlay"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -38.0
+offset_right = 520.0
+offset_bottom = -12.0
+text = "Left drag: orbit   Middle/right drag: pan   Wheel: zoom   R: reset"
+
+[node name="ComponentTree" type="PanelContainer" parent="Overlay"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -340.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 620.0
+script = ExtResource("5_tree")
+
+[node name="PackagePicker" type="FileDialog" parent="."]
+title = "Choose a vehicle content package folder"
+file_mode = 2
+access = 2
+
+[connection signal="pressed" from="Overlay/ChoosePackageButton" to="." method="_on_choose_package_pressed"]
+[connection signal="dir_selected" from="PackagePicker" to="." method="_on_package_folder_selected"]
+[connection signal="model_bounds_ready" from="ComponentManager" to="Camera3D" method="frame_bounds"]
+[connection signal="pick_ray_requested" from="ViewerInput" to="ComponentManager" method="pick_ray"]
+[connection signal="tree_data_changed" from="ComponentManager" to="Overlay/ComponentTree" method="set_tree_data"]
+[connection signal="selection_changed" from="ComponentManager" to="Overlay/ComponentTree" method="set_selected_component"]
+[connection signal="isolation_changed" from="ComponentManager" to="Overlay/ComponentTree" method="set_isolation_active"]
+[connection signal="component_selected" from="Overlay/ComponentTree" to="ComponentManager" method="select_component"]
+[connection signal="visibility_requested" from="Overlay/ComponentTree" to="ComponentManager" method="set_component_visibility"]
+[connection signal="show_all_requested" from="Overlay/ComponentTree" to="ComponentManager" method="show_all"]
+[connection signal="reset_requested" from="Overlay/ComponentTree" to="ComponentManager" method="reset_visual_state"]
+[connection signal="clear_selection_requested" from="Overlay/ComponentTree" to="ComponentManager" method="clear_selection"]
+[connection signal="isolate_requested" from="Overlay/ComponentTree" to="ComponentManager" method="isolate_selected_assembly"]
+[connection signal="restore_isolation_requested" from="Overlay/ComponentTree" to="ComponentManager" method="restore_isolation"]
+[connection signal="package_ready" from="." to="ComponentManager" method="accept_package"]

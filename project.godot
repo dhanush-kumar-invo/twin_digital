@@ -1,0 +1,16 @@
+; Engine configuration file.
+; The project is intentionally generic and loads no vehicle-specific data by default.
+
+config_version=5
+
+[application]
+
+config/name="Vehicle Component Training Viewer"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
