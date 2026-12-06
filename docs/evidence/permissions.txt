@@ -1,0 +1,153 @@
+Permission checks
+Approval: all permissions approved by user.
+Repo read/write command: New-Item/Set-Content/Get-Content under docs/evidence.
+PowerShell check: $PSVersionTable.PSVersion
+Python check: python --version
+Godot lookup: Get-Command godot; then search TEMP for Godot*.exe and run --version if found.
+Git read/branch checks: git status --short; git branch --show-current; git check-ref-format --branch overnight-build; git remote -v.
+Git add check and commit dry-run, push --dry-run, and gh check will be recorded in subsequent entries after checking the existing index and remote.
+
+=== PowerShell execution ===
+COMMAND: $PSVersionTable.PSVersion.ToString()
+7.7.0
+
+=== Python execution ===
+COMMAND: python --version
+Python 3.13.0a6
+
+=== Godot discovery and execution ===
+COMMAND: Get-ChildItem C:\Users\Dhanush Kumar S\AppData\Local\Temp -Filter Godot*.exe -Recurse; <each result> --version
+PATH: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe
+4.7.2.stable.official.ed1daf0bf
+PATH: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe
+4.7.2.stable.official.ed1daf0bf
+
+=== Git read permission ===
+COMMAND: git status --short
+A  README.md
+ M STATE.md
+ M content/components.schema.json
+ M content/open-car/components.json
+ M core/content_package_loader.gd
+ M core/content_package_validator.gd
+ M docs/asset-spec.md
+ M docs/requirements.md
+ M docs/traceability.md
+ M scenes/viewer.tscn
+ M tests/unit/test_component_manager.gd
+ M tests/unit/test_content_package_validator.gd
+ M tests/unit/test_viewer_package_flow.gd
+ M viewer/component_manager.gd
+ M viewer/viewer_controller.gd
+?? docs/evidence/
+?? docs/overnight-brief.md
+?? docs/overnight-log.md
+?? docs/performance.md
+?? tests/unit/test_component_info_panel.gd
+?? tests/unit/test_component_info_panel.gd.uid
+?? tools/measure_open_car_windowed.ps1
+?? tools/measure_package.gd
+?? tools/measure_package.gd.uid
+?? tools/measure_packages.ps1
+?? tools/reclassify_components.gd
+?? tools/reclassify_components.gd.uid
+?? ui/component_info_panel.gd
+?? ui/component_info_panel.gd.uid
+
+=== Git branch read permission ===
+COMMAND: git branch --show-current
+main
+
+=== Branch-name validation ===
+COMMAND: git check-ref-format --branch overnight-build
+exit=0
+overnight-build
+
+=== Remote read ===
+COMMAND: git remote -v
+origin	https://github.com/dhanush-kumar-invo/twin_digital.git (fetch)
+origin	https://github.com/dhanush-kumar-invo/twin_digital.git (push)
+
+=== Existing branch check ===
+COMMAND: git branch --list overnight-build
+
+
+=== GitHub CLI lookup ===
+COMMAND: Get-Command gh -ErrorAction SilentlyContinue
+gh not installed
+
+=== Git commit dry-run ===
+COMMAND: git -c user.name='Permission Check' -c user.email='permission-check@example.invalid' commit --dry-run --allow-empty --only -m 'permission check'
+exit=128
+fatal: cannot do a partial commit during a merge.
+
+=== Git add intent-to-add check ===
+COMMAND: git add -N -- docs/evidence/permission-write-check.txt; git status --short -- docs/evidence/permission-write-check.txt
+git add exit=0
+ A docs/evidence/permission-write-check.txt
+
+Undo check: git reset -q -- docs/evidence/permission-write-check.txt (exit=0). Existing staged paths were not targeted.
+
+=== Git commit dry-run after merge cleanup ===
+COMMAND: git -c user.name='Permission Check' -c user.email='permission-check@example.invalid' commit --dry-run --allow-empty -m 'permission check'
+EXIT_CODE: 0
+On branch overnight-build
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   README.md
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   STATE.md
+	modified:   content/components.schema.json
+	modified:   content/open-car/components.json
+	modified:   core/content_package_loader.gd
+	modified:   core/content_package_validator.gd
+	modified:   docs/asset-spec.md
+	modified:   docs/requirements.md
+	modified:   docs/traceability.md
+	modified:   scenes/viewer.tscn
+	modified:   tests/unit/test_component_manager.gd
+	modified:   tests/unit/test_content_package_validator.gd
+	modified:   tests/unit/test_viewer_package_flow.gd
+	modified:   viewer/component_manager.gd
+	modified:   viewer/viewer_controller.gd
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/evidence/
+	docs/overnight-brief.md
+	docs/overnight-log.md
+	docs/performance.md
+	tests/unit/test_component_info_panel.gd
+	tests/unit/test_component_info_panel.gd.uid
+	tools/measure_open_car_windowed.ps1
+	tools/measure_package.gd
+	tools/measure_package.gd.uid
+	tools/measure_packages.ps1
+	tools/reclassify_components.gd
+	tools/reclassify_components.gd.uid
+	ui/component_info_panel.gd
+	ui/component_info_panel.gd.uid
+
+=== Git push dry-run ===
+COMMAND: git push --dry-run origin HEAD:refs/heads/overnight-build
+EXIT_CODE: 0
+To https://github.com/dhanush-kumar-invo/twin_digital.git
+ * [new branch]      HEAD -> overnight-build
+
+=== Merge metadata cleanup ===
+Precondition output: git status reported "All conflicts fixed but you are still merging"; MERGE_HEAD existed as an empty file; ORIG_HEAD equaled HEAD b252236baa1085fb949ecfec821f638c8289d758; no unmerged entries appeared in status. `git merge -h` documented `--quit` as leaving index and working tree alone.
+COMMAND: git merge --quit
+EXIT_CODE: 0
+Post-command checks: StatusUnchanged=True; StagedDiffUnchanged=True; WorktreeDiffUnchanged=True; RemainingMergeHead=False; current branch remained main.
+
+=== Git branch creation ===
+COMMAND: git switch -c overnight-build main
+EXIT_CODE: 0
+main and overnight-build both resolved to b252236baa1085fb949ecfec821f638c8289d758; current branch overnight-build. Existing staged and unstaged changes remained present.
+
+=== GitHub CLI read permission ===
+COMMAND: Get-Command gh -ErrorAction SilentlyContinue
+RESULT: gh not installed; no GitHub CLI reads are available.

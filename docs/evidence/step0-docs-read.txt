@@ -1,0 +1,346 @@
+COMMAND: foreach path in $paths { Get-Content -Raw $path }; if ci-log.txt exists read it; Get-Content docs/overnight-log.md -Tail 40
+
+# Project rules
+
+These rules apply to all work in this repository.
+
+## Scope and source of truth
+
+- The application is an offline vehicle component training viewer built with Godot 4 and GDScript, with a Windows export target.
+- Keep the viewer engine generic and load vehicle-specific content from swappable content packages.
+- The demo package is an open-licensed car. The customer-supplied T-90 package will be integrated later when its authorized assets and data are provided.
+- Never invent vehicle specifications, component identities, procedures, descriptions, or other factual content. Use only approved source material and preserve its provenance.
+- Treat `context.md` as the source for PDS 36 wording and deliverables. Do not infer or paraphrase PDS deliverables when the source is unavailable.
+
+## Privacy and operation
+
+- The application must work offline. Do not add network calls, remote services, online dependencies at runtime, or update checks.
+- Do not collect, transmit, or store telemetry or analytics.
+
+## Licensing
+
+- Every dependency, tool-derived asset, and shipped content asset must have a permissive license compatible with the project’s intended distribution.
+- Record license and source attribution for each dependency and content package. Do not include assets with unclear rights.
+
+## Engineering and verification
+
+- Every feature must have a documented, observable test before it is considered complete.
+- Keep changes small, focused, and reviewable; commit small changes with clear messages.
+- Preserve the separation between generic viewer behavior and vehicle-specific package data.
+- Documentation-only tasks must not introduce application code.
+
+# Project state
+
+Updated: 2026-12-07
+
+## Current baseline
+
+- Godot 4.7.2 project for an offline generic vehicle viewer with swappable local packages.
+- `content/demo-car` is the display-only demo package; `content/open-car` contains the Miata GLB, attribution, and model-derived component mappings.
+- Package loading, structural component classification, a data-driven information panel, a damped camera controller, component tree, manager-mediated selection and visibility, and assembly isolation are present. `content/open-car` currently classifies as 10 assemblies, 249 parts, and 267 helpers. The latest local GUT suite reports 32/32 tests passing with 1,704 assertions, followed by a passing Start scene-transition check. CI has not been run.
+- `docs/requirements.md` remains marked Draft because the PDS wording source has not been confirmed as the original PDF.
+
+## Current work
+
+Component `kind` validation from node structure, single-child meshless wrapper collapse in the component tree, the components.json-driven information panel, measurement tooling, tests, and traceability are implemented. No exploded view, lessons, or video features are in scope.
+
+`docs/performance.md` records headless load measurements for both packages, a strictly windowed `gl_compatibility` baseline, and a windowed open-car run explicitly forced onto `AMD Radeon(TM) Graphics` with Godot 4.7.2 `--rendering-method forward_plus --gpu-index 1` (Vulkan). The AMD run captured 10 seconds idle and 10 seconds scripted orbit, callback frame intervals, draw calls, primitives, adapter identity, and Godot static-memory counters. Godot did not expose whole-process RSS/private bytes through the captured monitors; those were not measured separately. The `Performance.TIME_PROCESS` averages exceed the callback interval averages; the cause could not be determined, so those monitor figures are documented as unreliable. A Windows per-application Power saving preference was tried with the OpenGL executable but selected the NVIDIA GPU; that temporary preference was removed. No optimization was performed.
+
+## Verification note
+
+Inspecting or editing the GitHub Actions workflow does not establish that CI has executed. Report CI status as unrun unless a workflow result is directly available.
+
+The workflow checks out submodules recursively. Its test script performs `godot --headless --editor --path <project> --quit` before launching GUT, so local GLB imports (including embedded textures) are generated before test execution. The workflow itself has not been run in this task.
+
+# Requirements
+
+**Status:** Draft; the supplied PDS wording is in `context.md`, but its source is not confirmed as the original PDF page. Deliverable references map to the supplied wording and remain provisional until checked against that original.
+
+Priorities are `must` or `should`. “Derived constraint” identifies a project constraint rather than a PDS deliverable. Verification status is tracked in [traceability.md](traceability.md).
+
+| ID | Requirement | Priority | PDS 36 deliverable reference | Derived from | Verification method | Observable pass condition |
+|---|---|---|---|---|---|---|
+| REQ-001 | Pressing Start in the main menu transitions to the empty viewer scene. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” (supporting access to the module) | — | Test | After Start is pressed, the active scene is `res://scenes/viewer.tscn`. |
+| REQ-002 | The viewer exposes a filesystem directory picker wired to a folder-selected handler. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | The dialog is configured for directory selection and its `dir_selected` signal is connected to the handler. |
+| REQ-003 | The components validator accepts a valid version 1 component document and package manifest, including a structurally classified `kind`. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (valid component mapping data); D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | Valid component and manifest dictionaries return `valid = true`; `kind` accepts only `assembly`, `part`, or `helper`, and imported package entries classify as assembly for at least two mesh descendants or multiple children, part for an otherwise non-assembly mesh node, and helper otherwise. |
+| REQ-004 | The components validator rejects missing required fields and identifies their paths. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (component mapping integrity) | — | Test | Invalid data returns `valid = false` and an error names each missing field. |
+| REQ-005 | The components validator rejects duplicate component IDs and identifies the duplicate. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (component mapping integrity) | — | Test | Duplicate IDs return `valid = false` and an error names the duplicate ID. |
+| REQ-006 | The components validator rejects values with incorrect JSON types and identifies expected and actual types. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (component mapping integrity) | — | Test | Incorrect field types return `valid = false` with a field path and expected/actual type message. |
+| REQ-007 | The package loader validates and loads the demo package from its folder, including its GLB model. | must | **No direct PDS deliverable mapping.** The sample package is an open-licensed car used for development; D1 specifies a T-90 system. | **Derived constraint:** the customer T-90 package will arrive later, so the viewer needs an authorized sample package during development. | Test | Loading `content/demo-car` returns `ok = true` and a non-null model node. |
+| REQ-008 | Selecting a valid package in the running viewer displays its model and package name without rebuilding the application. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.”; D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | The same running viewer loads both `content/demo-car` and `content/open-car` through the runtime folder selection handler, adds each model to `ModelSlot`, and shows its name/version. |
+| REQ-009 | Missing package files and component-to-model paths produce clear local errors. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (complete model/component mapping); D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | Missing files and unresolved node paths each show a file/path-specific local error. |
+| REQ-010 | A failed package load keeps the previously loaded valid model visible. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | After a valid model is loaded and a malformed package is selected, the original model remains the only child in `ModelSlot`. |
+| REQ-011 | The application loads packages and provides its core viewer workflow without network access, remote services, telemetry, or analytics. | must | **No direct PDS deliverable mapping.** Offline operation/privacy are project constraints not stated in D1–D3. | **Derived constraint:** defence training may use isolated or disconnected systems; offline use supports that context, and privacy rules prohibit telemetry. | Demonstration | With network access disabled, a local package loads and the core viewer flow completes; inspection finds no runtime network or telemetry code. |
+| REQ-012 | Every shipped dependency and content asset has a recorded, compatible permissive license and provenance. | must | **No direct PDS deliverable mapping.** Licensing/provenance are project constraints not stated in D1–D3. | **Derived constraint:** deployment to defence training institutes requires authorized assets with recorded provenance and compatible usage rights. | Inspection | Each dependency and asset has a license/provenance record and no item has unclear rights. |
+| REQ-013 | The generic viewer remains separate from vehicle-specific facts and package content. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.”; D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Inspection | Vehicle facts and component descriptions are read from package data; generic viewer code contains no vehicle-specific facts. |
+| REQ-014 | Package loading and viewer interactions meet performance targets agreed for evaluation hardware. | should | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.”; D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Demonstration | On agreed target hardware, measured package load and interaction times meet approved thresholds. No frame-rate target is set until hardware is defined. |
+| REQ-015 | A malformed package selection displays a clear local error. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | Selecting the malformed fixture displays an error naming `package.json` and its invalid JSON. |
+| REQ-016 | The viewer reveals internal components by hiding the exterior or using a cutaway view. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | — | Demonstration | A trainee can hide the exterior or enable a cutaway and inspect internal components in the loaded model. |
+| REQ-017 | The viewer can isolate a selected component assembly. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.”; D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Demonstration | Selecting an assembly isolates it visually and provides an observable way to restore the full model. |
+| REQ-018 | A package completeness check verifies that every model node has a component data entry and every data entry resolves to a model node. | must | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | — | Test | The check passes only when the imported model node-path set and component `node_path` set match exactly; it reports every missing or unresolved path. The mechanism is verified for the open car; customer content approval remains pending. |
+| REQ-019 | The deployment includes a trainee user guide. | must | D3 — “Technical documentation and software installers for deployment across training institutes.” | — | Inspection | The guide explains launch, package selection, internal viewing, assembly isolation, and recovery from package errors. |
+| REQ-020 | The deployment includes instructor and administrator guides. | must | D3 — “Technical documentation and software installers for deployment across training institutes.” | — | Inspection | Separate instructor and administrator guidance covers training use and local installation/configuration tasks respectively. |
+| REQ-021 | The deployment includes a technical guide. | must | D3 — “Technical documentation and software installers for deployment across training institutes.” | — | Inspection | The guide documents architecture, package format and validation, build/export, dependencies, licenses, and offline operation. |
+| REQ-022 | The deployment provides an offline Windows installer. | must | D3 — “Technical documentation and software installers for deployment across training institutes.” | — | Demonstration | With network access disabled, the installer installs the application on a supported Windows machine and launches it. |
+| REQ-023 | Installer releases are versioned and identifiable. | must | D3 — “Technical documentation and software installers for deployment across training institutes.” | — | Inspection | Each release installer and its release notes identify the same unique version. |
+| REQ-024 | Installation is verified on a clean Windows machine. | must | D3 — “Technical documentation and software installers for deployment across training institutes.” | — | Demonstration | A clean supported Windows machine with no development tools installs and launches the release using only the provided installer and instructions. |
+| REQ-025 | The viewer camera supports orbit, pan, zoom, camera reset, and clamped zoom limits using separate input and camera logic. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | Mouse orbit, pan, and zoom update the camera; reset restores the framed pose; zoom remains within the configured limits. |
+| REQ-026 | The viewer camera smoothly damps movement and automatically frames any successfully loaded model from its mesh bounds. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | Loading a model centers its combined mesh bounds in the camera view, fits the full bounds, and camera state converges smoothly after input. |
+| REQ-027 | The viewer presents package components in a nested tree with single-child meshless wrappers collapsed, expand/collapse, helper visibility toggle (helpers hidden by default), and name filtering. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | A meshless one-child wrapper is omitted while its child remains visible; users can expand/collapse branches, reveal helpers with the toggle, and search by component name while retaining matching ancestors. |
+| REQ-028 | Viewport ray picking and tree clicks select the same component; selection highlight restores the prior material when cleared or changed. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | A viewport ray and tree click emit the component ID to the manager; both show the same selected row/highlight, and clear/change restores each original material overlay. |
+| REQ-029 | The component tree provides part/assembly visibility toggles, show all, and reset controls. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | Hiding a part/assembly changes its visibility; show all makes mapped nodes visible; reset restores original visibility and clears selection/isolation. |
+| REQ-030 | Selecting a component displays only its package-provided name, category, description, optional reference image, approver, and approval date in an information panel. | must | D2 — “User friendly software module allowing trainees to interact with internal parts.” | — | Test | Each displayed value matches the selected `components.json` record; pending descriptions visibly show “No approved data”, missing records show “No component data available”, and no component prose is synthesized. |
+
+# Test traceability
+
+**PDS 36 mapping status:** Draft. The requirements map to the supplied wording in `context.md`; its source is not confirmed as the original PDF page. The requirement-to-deliverable mappings should be checked against that page before this baseline is finalized.
+
+## Deliverable coverage matrix
+
+| PDS deliverable | Requirements covering it | Coverage status |
+|---|---|---|
+| D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | REQ-003, REQ-004, REQ-005, REQ-006, REQ-008, REQ-009, REQ-013, REQ-014, REQ-016, REQ-017, REQ-018 | Covered by requirements. |
+| D2 — “User friendly software module allowing trainees to interact with internal parts.” | REQ-001, REQ-002, REQ-003, REQ-008, REQ-009, REQ-010, REQ-013, REQ-014, REQ-015, REQ-017, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030 | Covered by requirements. |
+| D3 — “Technical documentation and software installers for deployment across training institutes.” | REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024 | Covered by requirements. All D3 requirements are not started. |
+
+No D1–D3 deliverable currently lacks an assigned requirement. “Covered by requirements” indicates trace links exist; it does not mean implementation or acceptance is complete. REQ-007, REQ-011, and REQ-012 are derived constraints, not PDS deliverables.
+
+## Requirement verification status
+
+`Passing` appears only where a test exercises the stated observable condition. Newly added D1 and D3 requirements are all `Not started`.
+
+| Requirement | PDS 36 reference / derived from | Test | Coverage | Status |
+|---|---|---|---|---|
+| REQ-001 | D2 — “User friendly software module allowing trainees to interact with internal parts.” (supporting access to the module) | `tests/integration/start_button_transition.gd` | Presses Start and verifies the active scene becomes the viewer scene. | Passing |
+| REQ-002 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `test_viewer_has_a_folder_picker_for_runtime_packages` | Verifies directory mode and selection signal connections. | Passing |
+| REQ-003 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (valid component mapping data); D2 — “User friendly software module allowing trainees to interact with internal parts.” | `test_valid_components_and_manifest_are_accepted`; `test_unknown_component_kind_is_rejected`; `test_component_kinds_follow_mesh_descendants_and_child_count`; `test_open_car_package_loads_with_complete_component_mapping` | Valid data is accepted, invalid kinds and model-kind mismatches are rejected, and open-car entries match the structural classifier. | Passing |
+| REQ-004 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (component mapping integrity) | `test_missing_required_fields_fail_with_field_names` | Missing required fields are rejected and named. | Passing |
+| REQ-005 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (component mapping integrity) | `test_duplicate_component_ids_fail_with_both_locations` | Duplicate IDs are rejected and identified. | Passing |
+| REQ-006 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (component mapping integrity) | `test_bad_json_field_types_fail_clearly` | Invalid JSON value types are rejected with expected/actual type messages. | Passing |
+| REQ-007 | **Derived constraint; no direct deliverable mapping.** Customer T-90 content is expected later; the car package enables development before that handoff. | `test_demo_package_loads_from_its_folder` | Demo folder validates and produces a model node. | Passing |
+| REQ-008 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.”; D2 — “User friendly software module allowing trainees to interact with internal parts.” | `test_selecting_valid_package_displays_model_and_name`; `test_open_car_package_loads_through_picker_and_is_framed` | Runtime folder handler adds the demo and open-car models and displays each name/version without rebuild. | Passing |
+| REQ-009 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” (complete model/component mapping); D2 — “User friendly software module allowing trainees to interact with internal parts.” | None | Missing-file and unresolved-node-path cases have not both been exercised. | Not started |
+| REQ-010 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `test_failed_package_load_keeps_previously_loaded_model` | After the malformed package fails, the already loaded model remains in ModelSlot. | Passing |
+| REQ-011 | **Derived constraint; no direct deliverable mapping.** Offline operation supports defence training on isolated/disconnected systems; project privacy rules prohibit telemetry. | None | No offline demonstration or automated network/telemetry verification. | Not started |
+| REQ-012 | **Derived constraint; no direct deliverable mapping.** Defence institute deployment requires authorized assets with documented provenance and compatible usage rights. | None | Full dependency and content provenance inspection is pending. | Not started |
+| REQ-013 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.”; D2 — “User friendly software module allowing trainees to interact with internal parts.” | None | Generic/content boundary inspection has not been recorded as verification. | Not started |
+| REQ-014 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.”; D2 — “User friendly software module allowing trainees to interact with internal parts.” | `tools/measure_packages.ps1`; `tools/measure_package.gd`; results in `docs/performance.md` | Load time, triangle count, renderer draw calls where available, and Godot allocator memory were measured per package. Target hardware thresholds remain undefined, so acceptance is pending. | Measurement recorded, target thresholds open |
+| REQ-015 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `test_malformed_package_shows_local_error` | Malformed package selection displays an error naming package.json and invalid JSON. | Passing |
+| REQ-016 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | None | Exterior hide/cutaway behavior has no implementation test. | Not started |
+| REQ-017 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.”; D2 — “User friendly software module allowing trainees to interact with internal parts.” | `tests/unit/test_component_manager.gd`: `test_isolation_and_restore_preserve_visibility` | Selected assembly and descendants remain visible while siblings are hidden; restore reinstates the prior visibility state. | Passing |
+| REQ-018 | D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | `test_open_car_package_passes_validator`; `test_open_car_package_loads_with_complete_component_mapping` | Exact path coverage is checked in both directions for the open car. Entries are derived from node structure and remain unapproved (`pending approval`, empty approver); this verifies the completeness mechanism, not the truth or approval of component identities. | mechanism verified, content approval pending |
+| REQ-019 | D3 — “Technical documentation and software installers for deployment across training institutes.” | None | Trainee user guide not created or inspected. | Not started |
+| REQ-020 | D3 — “Technical documentation and software installers for deployment across training institutes.” | None | Instructor and administrator guides not created or inspected. | Not started |
+| REQ-021 | D3 — “Technical documentation and software installers for deployment across training institutes.” | None | Deployment technical guide not created or inspected. | Not started |
+| REQ-022 | D3 — “Technical documentation and software installers for deployment across training institutes.” | None | Offline Windows installer not built or demonstrated. | Not started |
+| REQ-023 | D3 — “Technical documentation and software installers for deployment across training institutes.” | None | Versioned installer release not inspected. | Not started |
+| REQ-024 | D3 — “Technical documentation and software installers for deployment across training institutes.” | None | Clean-machine installation demonstration not performed. | Not started |
+| REQ-025 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `tests/unit/test_model_camera.gd`: `test_separate_input_script_routes_camera_controls`, `test_reset_restores_framed_camera_pose`, `test_zoom_clamps_to_configured_limits` | Exercises separate input routing, orbit, pan, zoom, reset, and both zoom limits. | Passing |
+| REQ-026 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `tests/unit/test_model_camera.gd`: `test_framing_centers_model_and_fits_bounding_box`, `test_orbit_and_pan_update_camera_targets_with_damping`; `test_open_car_package_loads_through_picker_and_is_framed` | Checks bounds-based framing and fit distance, camera convergence, and automatic framing when the open-car package loads. | Passing |
+| REQ-027 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `tests/unit/test_component_manager.gd`: `test_tree_data_is_nested_and_preserves_structural_kinds`; `test_tree_hides_helpers_until_toggled_and_filters_search` | Confirms single-child meshless wrapper collapse, nested tree items, branch collapse/expand, default helper filtering, helper toggle, and search retaining matching branches. | Passing |
+| REQ-028 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `tests/unit/test_component_manager.gd`: `test_tree_hides_helpers_until_toggled_and_filters_search`; `test_selection_highlights_and_clear_restores_original_overlay`; `test_viewport_ray_selects_nearest_mesh_component` | Confirms ray selection, tree-click selection, bidirectional manager/tree synchronization, highlight application, and restoration of the prior overlay on clear or selection change. | Passing |
+| REQ-029 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `tests/unit/test_component_manager.gd`: `test_visibility_show_all_and_reset_restore_original_state` | Confirms part and assembly visibility changes, show all, reset restoration, and refusal to toggle helper nodes. | Passing |
+| REQ-030 | D2 — “User friendly software module allowing trainees to interact with internal parts.” | `tests/unit/test_component_info_panel.gd`: pending, approved, missing-entry, and reference-image tests; `test_selecting_component_updates_information_panel_from_package_record` | Panel values match package records; “No approved data” and “No component data available” states are explicit; optional local image display is covered. | Passing |
+
+## Existing test inventory
+
+The current GUT suite contains the validator, package-flow, and camera unit tests; the Start transition check runs separately as a headless SceneTree integration test.
+
+1. `test_menu_start_action_is_wired_to_loadable_viewer`
+2. `test_viewer_has_a_folder_picker_for_runtime_packages`
+3. `test_valid_components_and_manifest_are_accepted`
+4. `test_missing_required_fields_fail_with_field_names`
+5. `test_duplicate_component_ids_fail_with_both_locations`
+6. `test_bad_json_field_types_fail_clearly`
+7. `test_demo_package_loads_from_its_folder`
+8. `test_open_car_package_passes_validator`
+9. `test_selecting_valid_package_displays_model_and_name`
+10. `test_malformed_package_shows_local_error`
+11. `test_failed_package_load_keeps_previously_loaded_model`
+12. `test_open_car_package_loads_with_complete_component_mapping`
+13. `test_open_car_package_loads_through_picker_and_is_framed`
+14. `test_framing_centers_model_and_fits_bounding_box`
+15. `test_reset_restores_framed_camera_pose`
+16. `test_zoom_clamps_to_configured_limits`
+17. `test_orbit_and_pan_update_camera_targets_with_damping`
+18. `test_separate_input_script_routes_camera_controls`
+19. `start_button_transition.gd` (headless integration test)
+20. `test_tree_data_is_nested_and_preserves_structural_kinds`
+21. `test_tree_hides_helpers_until_toggled_and_filters_search`
+22. `test_selection_highlights_and_clear_restores_original_overlay`
+23. `test_visibility_show_all_and_reset_restore_original_state`
+24. `test_isolation_and_restore_preserve_visibility`
+25. `test_viewport_ray_selects_nearest_mesh_component`
+26. `test_component_kinds_follow_mesh_descendants_and_child_count`
+27. `test_component_optional_metadata_types_and_paths_are_validated`
+28. `test_pending_description_shows_no_approved_data_state`
+29. `test_approved_metadata_displays_only_component_json_values`
+30. `test_missing_component_entry_shows_empty_data_state`
+31. `test_reference_image_is_loaded_only_from_package_relative_path`
+32. `test_selecting_component_updates_information_panel_from_package_record`
+
+# 3D asset specification
+
+This format keeps vehicle package data separate from viewer code. It records the hierarchy and names supplied by the model; it does not establish that a name is an approved technical fact.
+
+## Node names, paths, and component IDs
+
+- Preserve every authored glTF node name and parent-child relationship. Do not rename nodes during import to make them look more descriptive.
+- `node_path` is the exact Godot node path relative to the scene wrapper returned by the GLB importer. Start at the first source glTF node and use slash-separated imported node names. Do not create records for importer-only scene wrappers or helper nodes such as animation players. A node path must resolve uniquely in the imported model.
+- Store one `components.json` entry per model node when the package is marked for complete mapping, including non-mesh container nodes. Copy `name` verbatim from that node's glTF name.
+- Derive a stable `id` from the full root-to-node name path: lowercase ASCII, replace each run of unsupported characters with `-`, prefix with `cmp-`, and add the next numeric suffix only if normalized IDs collide. IDs are identifiers, not component descriptions.
+- Record `parent_id` for every non-root entry. Set `kind` only from structure: `assembly` when the node has at least two mesh descendants or multiple direct children; otherwise `part` when the node itself has a mesh; otherwise `helper`. Do not infer kind from names.
+- In the component tree, collapse a meshless node with exactly one child into that child. This affects presentation only; keep both nodes and their component records in the package for completeness validation.
+- Set descriptions to `pending approval` until an authorized source and approver provide approved text. Do not infer descriptions from geometry or node names.
+- Optional `category`, `reference_image`, `approver`, and `approval_date` values belong in `components.json` and must come from approved content. Reference images use safe package-relative paths; approval dates use `YYYY-MM-DD`.
+
+## Units and scale
+
+Use glTF's metric convention: one model unit represents one metre. Preserve authored node translation, rotation, and scale values when loading. Do not apply arbitrary per-package scale corrections or treat a model's visual dimensions as verified real-world measurements. Record any authorized scale conversion explicitly in package provenance before applying it.
+
+## Pivots and transforms
+
+Preserve the authored origin and local transform of every node. Do not recenter meshes independently of their node origins. For a movable component, its authoring pivot should be placed at the real or approved articulation axis (for example, a hinge or axle); the customer or asset author must confirm pivot placement. The viewer may orbit the camera but must not rewrite model transforms as part of loading.
+
+## Assemblies
+
+Express an assembly as a parent node and its child nodes in the glTF hierarchy. Mirror that relationship in `components.json` with `parent_id`. Keep a mesh on its own node when it must be independently hidden or isolated. Avoid flattening a parent assembly into a single fused mesh. Do not manufacture assembly groupings from physical assumptions; use groups present in the source model or groups approved by the content author.
+
+## Open questions
+
+- Per-component and per-model polygon budgets: **open** until evaluation hardware and representative content are defined.
+- Target frame rate and frame-time budget: **open** until evaluation hardware and display conditions are defined.
+- Customer-approved pivot conventions and any required unit conversion: **open** pending the T-90 asset handoff and its authoring documentation.
+
+# Package performance measurements
+
+Measured 2026-12-06 on this development machine with the repository's Godot 4.7.2 console executable. Each package was loaded once in a fresh Godot process using `tools/measure_package.gd`; `tools/measure_packages.ps1` first ran a headless editor import. Import/cache generation is outside the reported package load interval. The measured load interval wraps `ContentPackageLoader.load_package`, including package validation, GLB parsing, scene generation, and structural checks.
+
+The existing load-only table below is the headless baseline. A separate windowed open-car run follows it.
+
+| Package | Load time (ms) | Triangles | Draw calls | Godot static allocator after load (MiB) | Allocator delta during load (MiB) | Allocator peak (MiB) |
+|---|---:|---:|---|---:|---:|---:|
+| Generic Demo Car (`content/demo-car`) | 2.22 | 344 | Unavailable in headless mode | 24.48 | 0.35 | 26.23 |
+| 1990 Mazda Miata NA (`content/open-car`) | 1344.77 | 115,107 | Unavailable in headless mode | 80.89 | 56.75 | 113.68 |
+
+## Windowed open-car run
+
+Measured with `tools/measure_open_car_windowed.ps1` and `tools/measure_package.gd` on 2026-12-06. The script starts Godot without `--headless`, loads `content/open-car`, and renders it in a 1600 × 900 window. After a warm-up frame it samples 10 seconds idle, followed by 10 seconds of scripted camera orbit at 0.5 radians per second. The harness renders the loaded model with a camera and directional light; it does not instantiate the viewer UI.
+
+Frame interval is wall time between `SceneTree.process_frame` callbacks. `Engine process` is Godot's `Performance.TIME_PROCESS` monitor, reported separately. Draw calls and primitives are Godot's `Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME` and `Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME`, sampled per frame.
+
+| Phase | Duration | Samples | Frame interval avg (ms) | Frame interval p95 (ms) | Frame interval max (ms) | Engine process avg (ms) | Draw calls avg | Primitives avg | Godot static memory avg / max (MiB) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Idle | 10 s | 1,644 | 6.083 | 6.381 | 66.262 | 15.636 | 249 | 115,107 | 39.68 / 39.84 |
+| Orbiting | 10 s | 1,651 | 6.060 | 6.422 | 13.158 | 8.498 | 249 | 115,107 | 39.68 / 39.84 |
+
+Windowed load time was 1,434.36 ms. The Godot static memory monitor after both phases read 41,781,864 bytes (39.85 MiB). The allocator peak reported immediately after package load was 126,030,004 bytes (120.14 MiB).
+
+## Windowed open-car run on integrated AMD GPU
+
+Measured 2026-12-07 on the same machine, using Godot 4.7.2 and the same 10-second idle followed by 10-second scripted orbit harness. This run was explicitly forced with Godot's GPU-index option:
+
+```text
+& "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --rendering-method forward_plus --gpu-index 1 --path "C:\dev\vehicle-twin" --script res://tools/measure_package.gd -- --windowed "C:\dev\vehicle-twin\content\open-car"
+```
+
+Godot's startup output confirmed: `Vulkan 1.3.217 - Forward+ - Using Device #1: AMD - AMD Radeon(TM) Graphics`. The measured adapter was `AMD Radeon(TM) Graphics` (vendor `AMD`); renderer `forward_plus`, driver `vulkan`, Windows display server. The project normally uses `gl_compatibility`; the temporary `--rendering-method forward_plus` override was needed because `--gpu-index` is supported for Forward+/Mobile, and this run does not represent the project's usual renderer. The actual adapter and renderer reported by Godot are captured by the measurement tool.
+
+I also set Windows' per-application graphics preference for the console executable to `GpuPreference=1;` (Power saving), then ran the OpenGL compatibility configuration. Godot reported `NVIDIA GeForce RTX 3060 Laptop GPU`, so that attempt did not select the integrated GPU. I removed that temporary preference after confirming the result; the successful AMD measurement used the command above.
+
+| Phase | Duration | Samples | Frame interval avg (ms) | Frame interval p95 (ms) | Frame interval max (ms) | Engine process avg (ms; unreliable) | Draw calls avg | Primitives avg | Godot static memory avg / max (MiB) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Idle | 10 s | 1,653 | 6.052 | 6.463 | 8.435 | 8.080 | 257 | 115,107 | 53.85 / 54.01 |
+| Orbiting | 10 s | 1,651 | 6.060 | 6.439 | 8.525 | 7.048 | 257 | 115,107 | 53.86 / 54.02 |
+
+Windowed package load time was 1,684.442 ms; triangles 115,107. The Godot static memory monitor after measurement was 56,644,285 bytes (54.02 MiB). Godot's static allocator after load was 52,243,454 bytes (49.82 MiB), with a reported peak of 199,290,600 bytes (190.06 MiB). Whole-process RSS was not captured.
+
+### Engine process-time discrepancy
+
+The `Engine process` column above and the earlier windowed table sample `Performance.TIME_PROCESS` after each `SceneTree.process_frame` signal. Godot documents `TIME_PROCESS` as the time to complete one frame, and documents `process_frame` as emitted immediately before `Node._process()` runs. The current AMD run still reports an average monitor time above the wall-clock interval between callbacks (8.080 ms vs 6.052 ms idle; 7.048 ms vs 6.060 ms orbiting). The earlier windowed run showed a larger discrepancy. The documented timing points do not explain it, and I could not determine whether the monitor's update timing, frame pacing, or this sampling method causes the mismatch. Treat all `Engine process` figures in these windowed measurements as **unreliable**; use the separately measured callback intervals as the observed frame-interval values. No optimization was performed.
+
+References: [Godot command-line options](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html), [SceneTree signals](https://docs.godotengine.org/en/stable/classes/class_scenetree.html#signals), [Performance monitors](https://docs.godotengine.org/en/stable/classes/class_performance.html).
+
+## Machine
+
+- OS: Microsoft Windows 11 Home Single Language, build 22631
+- System: Lenovo 82JU
+- CPU: AMD Ryzen 7 5800H with Radeon Graphics; 16 logical processors
+- Installed memory: 13.86 GiB
+- GPUs reported by Windows: NVIDIA GeForce RTX 3060 Laptop GPU; AMD Radeon(TM) Graphics
+- Headless baseline: Godot 4.7.2 headless.
+- Windowed run: Godot 4.7.2, Windows display server, `gl_compatibility` renderer with the `opengl3` driver.
+- Integrated GPU run: Godot 4.7.2, `forward_plus` / Vulkan 1.3.217, adapter `AMD Radeon(TM) Graphics`, selected using `--rendering-method forward_plus --gpu-index 1`.
+- The AMD GPU run reported Windows 11 Home Single Language, build 26200; prior measurements in this document were recorded on build 22631.
+
+## Measurement limits
+
+- Draw calls and primitives are unavailable in headless mode; the windowed open-car run captured both from Godot's rendering performance monitors.
+- Memory values are Godot's `OS.get_static_memory_usage()` and `OS.get_static_memory_peak_usage()` allocator counters. The delta compares allocator usage immediately before and after `load_package`; peak includes Godot process startup and loading. These are not whole-process resident-memory figures. Whole-process RSS was not measured.
+- Godot's `Performance` monitor exposes static allocator usage, not OS process RSS/private bytes. Whole-process memory was unavailable through the captured Godot monitor and was not measured separately.
+- Each phase and package has one recorded run. These results are observations from this machine, not acceptance thresholds or a performance guarantee for evaluation hardware. The AMD run's `Engine process` monitor figures are marked unreliable above because their discrepancy from callback intervals is unresolved.
+
+# Architecture
+
+## System boundary
+
+The product consists of a generic Godot 4 viewer and independently replaceable content packages. The viewer owns presentation and interaction. A package supplies a model and approved, package-specific labels and descriptions. Vehicle facts belong to their authoritative sources, not to generic viewer code.
+
+The first demonstration uses an open-licensed car package. A T-90 package is a future customer handoff; no T-90 specifications or component descriptions are authored by this project without approved source data.
+
+## Modules and implementation status
+
+- **Application shell — partially implemented:** Main menu and viewer scenes exist. The menu handler requests a scene change; the new integration test verifies the active scene changes.
+- **Package discovery and validation — partially implemented:** A user folder picker, package validator, and local GLB loader exist. End-to-end selection and display tests cover valid and malformed package flows.
+- **Package content model — partially implemented:** Package name/version/source/licence/approver and versioned component records are read from JSON.
+- **3D viewer — partially implemented:** A selected GLB is added to the viewer scene. Reusable camera logic provides orbit, pan, zoom clamping, reset, damping, and bounds-based auto-framing; input handling is separate. Lighting uses an ambient environment with key and fill directionals. Component selection and section/cutaway controls are not implemented.
+- **Component interaction — planned:** Selecting a model node and resolving it to a component record is not implemented as a trainee interaction. Open-car carries model-derived names and parent links with descriptions pending approval.
+- **Information panel — planned:** Displaying selected component details is not implemented.
+- **Build and verification — partially implemented:** A headless GUT runner and a GitHub Actions workflow for tests and Windows export are configured. The CI workflow and Windows export have not been run in this review.
+
+## Data flow
+
+```text
+Local content package
+        |
+        v
+Package discovery and validation
+        |
+        +---- invalid -> local error message
+        |
+        v
+Viewer loads model and component records
+        |
+        +---- implemented: model appears in viewer
+        |
+        +---- planned: select mapped model component
+                  |
+                  v
+             planned: show approved record
+```
+
+All runtime inputs are local. The application does not request remote content or transmit usage data.
+
+## Content package format
+
+Use a self-contained directory per vehicle package, selected at runtime. The package contract is:
+
+- Required `model.glb`, `components.json`, and `package.json` files.
+- `package.json` fields `name`, `version`, `source`, `licence`, and `approver`.
+- A `components.json` document using schema version 1, with records keyed by unique IDs and mapped to model nodes using `node_path`.
+- Optional local images. License and provenance are recorded with the package.
+
+Validation rejects missing package files, invalid JSON, missing or wrongly typed fields, duplicate component IDs, unsupported schema versions, and component paths absent from the GLB. The viewer does not silently fill missing vehicle facts. Packages load from their selected folder without rebuilding the viewer.
+
+## Deployment qualities
+
+The Windows build must remain usable without a network connection, load only local packages, and disclose missing or invalid package content locally. Performance targets and supported hardware remain unspecified pending an agreed evaluation device.
+
+===== ci-log.txt =====
+ABSENT
+===== last 40 lines overnight log =====
+
+# Overnight build log
+
+Started: 2026-12-07 (Asia/Calcutta). Permissions approved: all listed permissions. Initial verbatim brief saved to docs/overnight-brief.md before other work.
+
