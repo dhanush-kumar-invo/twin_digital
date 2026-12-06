@@ -2,9 +2,9 @@
 
 ## Resume point
 
-- Current phase: Phase 0 (CI), review in progress. **UNVERIFIED** — workflow inspection and a full test run for this phase have not happened yet.
-- Last completed step: the overnight brief was copied verbatim; permissions were approved; the repository was moved from a stale merge state to branch `overnight-build` based on `main` while preserving the index and working-tree diffs. **VERIFIED** — see `docs/evidence/permissions.txt` and `docs/evidence/step0-branch.txt`.
-- Next step: inspect the CI workflow and local runner, run the required checks, then record their raw output before deciding what needs fixing.
+- Current phase: Phase 0 (CI), local verification complete; branch push is pending. **UNVERIFIED** — no workflow run has been observed.
+- Last completed step: the overnight brief was copied verbatim; permissions were approved; the repository was moved from a stale merge state to branch `overnight-build` based on `main` while preserving the index and working-tree diffs. Step 0 setup was committed as `184820f48852f592cd61ec612fe1844bf56dfcae`. **VERIFIED** — see `docs/evidence/permissions.txt`, `docs/evidence/step0-branch.txt`, and the commit.
+- Next step: commit Phase 0 evidence and push `overnight-build`; record the workflow result as unverified because `gh` is absent and no approved GitHub read interface is available. **UNVERIFIED**.
 - Open blockers: `gh` is not installed. **BLOCKED** — GitHub Actions run logs cannot be read with the approved local tooling; workflow execution can only be reported as unverified unless an allowed GitHub read tool becomes available.
 
 Updated: 2026-12-07
