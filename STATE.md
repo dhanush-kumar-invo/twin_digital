@@ -2,7 +2,7 @@
 
 ## Final report — 2026-12-07
 
-The project is **not finished for customer deployment**. Work is on branch `overnight-build`; `main` was not pushed.
+The project is **not finished for customer deployment**. Work is on branch `overnight-build`; `main` was not pushed. Phase 8 commit `b9924d637efdd5f6f3a8e0c95643e945e4a1b9f1` was pushed to `origin/overnight-build` (push exited 0); raw output is `docs/evidence/phase8-push.txt`.
 
 ### Completed and VERIFIED locally
 
@@ -55,7 +55,7 @@ The project is **not finished for customer deployment**. Work is on branch `over
 
 - Current phase: Phase 8 (Final review), local tests/audits and traceability rebuild complete; final branch push pending. **VERIFIED locally** — `docs/evidence/phase8-tests-and-audits.txt`, `docs/evidence/phase8-doc-review.txt`. Commit `8c28ef6838e342602643e67a6fea8185ecce19e2`.
 - Last completed step: all 34 requirement IDs appear in traceability; GUT passed 57/57 with 1,808 assertions; Start and transform restoration checks passed; audits for demo-car, open-car, and test-assembly exited 0. **VERIFIED** — Phase 8 evidence.
-- Next step: commit final review, push only `overnight-build`, record the real push result, and finish. **UNVERIFIED**.
+- Next step: none. The reviewed branch was pushed; GitHub Actions run status remains unobserved. **VERIFIED push** — `docs/evidence/phase8-push.txt`; CI **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.
 
 Updated: 2026-12-07

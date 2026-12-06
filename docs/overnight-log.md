@@ -36,6 +36,11 @@ Result: VERIFIED locally. GUT 57/57 tests, 1,808 assertions; Start transition an
 Evidence: `docs/evidence/phase8-tests-and-audits.txt`; `docs/evidence/phase8-doc-review.txt`; `docs/evidence/phase8-generic-boundary-inspection.txt`.
 Commit: `8c28ef6838e342602643e67a6fea8185ecce19e2` on `overnight-build`.
 
+[2026-12-07 03:31:00 +05:30] Phase 8 review commit pushed to origin.
+Command: `git push origin HEAD:refs/heads/overnight-build`.
+Result: VERIFIED. Push exited 0; remote reported `6a5be75..b9924d6 HEAD -> overnight-build`. No push to main. GitHub Actions status remains UNVERIFIED because `gh` is not installed.
+Evidence: `docs/evidence/phase8-push.txt`.
+
 Correction to the Step 0 entry above: the pending commit was completed as 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build.
 [2026-12-07 01:42:29 +05:30] Phase 0 evidence commit recorded.
 Changed: committed local workflow inspection, confirmed Godot CLI flags, full test output, and Phase 0 Resume point.
