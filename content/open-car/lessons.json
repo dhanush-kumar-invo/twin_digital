@@ -1,0 +1,878 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "id": "lesson-cmp-sketchfab_model",
+      "title": "Locate: Sketchfab_model",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbx"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbx"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbx",
+      "title": "Locate: 48058871dae24957a559d7c0b8a52de6.fbx",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbx"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2",
+      "title": "Locate: Object_2",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnode"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnode"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnode",
+      "title": "Locate: RootNode",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnode"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodehood"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplight"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodefcheeck"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodesidelight"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodefcheeckin"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderearlight"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderearbumper"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetrunk"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeamericanjapaneserearpanel"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeapillar"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodersidelight"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodesidelight001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetophood"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeinsidebed"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeengblock"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeenginebed"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeoctp"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeskrplugs"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeskrplugmain"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderearlightin"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeinrtercoolr"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeintrcoolercap"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeintrcolrfan"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeflaps"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepipe1"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeeng"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegears"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetimingbelt"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegearmch"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebox002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebox003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrew"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebox004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeblkprt"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeline001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeheadlightwist"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecapheadlighttwist"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebrace"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebrace001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebox005"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegearmch001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegears001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetimingbelt001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebox006"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodesprklpugcable00"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodesprklpugcable01"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodesprklpugcable02"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodesprklpugcable03"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebrace002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebrace003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeplate"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeseats"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderearfender"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodefrontbumper"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeffender"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetire"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderim"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodespokes"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodesideskirt"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderim001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodespokes001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetire001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderim002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderim003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodespokes002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodespokes003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetire002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetire003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeobject001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebox007"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetube003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoor"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeeuropeanrearpanel"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeline002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeplane008"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeinsid001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeinsid002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeinsid003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeoutsd003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeinsblk004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeinsid004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebox008"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadio"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebutton"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebutton001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegaugeout"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeingaugeglass"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegaugeplastic"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegaugescreen"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetexture"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegaugscrew"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder005"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegaugscrew001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder006"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegaugscrew002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder007"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegaugscrew003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder008"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegaugscrew004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegsug"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegsug001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegsug002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegsug003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodegsug004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeobject004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeobject005"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeobject006"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeobject007"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeslvring"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodemidsectioninside"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrn"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebox011"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodesteeringwheel"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeinsidebottns"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder012"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeaccontrols"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeacbutton"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeacmain"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebutton002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebutton003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebutton004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeline003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadio001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebutton005"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodebutton006"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn005"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn006"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn007"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn008"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn009"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadiobttn010"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderadioscreen"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeline004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodehandbrake"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleather"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder016"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepedals"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepodl"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodemetalbox"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrews"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetrunkinside"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder017"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecblwire"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeoilcap"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecoolndbox"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeintrcoolercap001"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor",
+      "title": "Locate: rigthdoor",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorobject_5"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorleather002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorleather001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoormirrorbox"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoormirror"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorsidright"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorsidewin2"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorwinright"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorindoor2"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorpiece003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorpiece005"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorpiece004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorpiece006"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorpiece2"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorpouch2"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorspeaker2"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorleather003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorleather004"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplight"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplight",
+      "title": "Locate: popuplight",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplight"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplightobject_44"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplightflightin"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplightflight"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplightlightin"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeamericanjapaneserearpanel"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeamericanjapaneserearpanel",
+      "title": "Locate: americanjapaneserearpanel",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeamericanjapaneserearpanel"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeamericanjapaneserearpanelamericanjapaneserearpanel_material71_0"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeamericanjapaneserearpanelbwhlightamericanjapanese"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoor"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoor",
+      "title": "Locate: leftdoor",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoor"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorobject_202"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorspeakr"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorindoor1"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorpiece1"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorplsthandlein"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorhdninsid"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorinhandle"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorredint"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorpouch"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorhndl"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorhandle"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorsidewin1"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorsidleft"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorwinleft"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoormirrorl"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoormirrhousingl"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorobject003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoorbolt1"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeeuropeanrearpanel"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeeuropeanrearpanel",
+      "title": "Locate: europeanrearpanel",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeeuropeanrearpanel"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeeuropeanrearpaneleuropeanrearpanel_material70_0"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeeuropeanrearpanelbwhlighteuropean"
+        }
+      ],
+      "next_lesson_id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrews"
+    },
+    {
+      "id": "lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrews",
+      "title": "Locate: screws",
+      "steps": [
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrews"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrews_material227_0"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew001"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew002"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew003"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew004"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew005"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew006"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew007"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew008"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew009"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew010"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew011"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew012"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew013"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew014"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew015"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew016"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew017"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew018"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew019"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew020"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew021"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew022"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew023"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew024"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew025"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew026"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew027"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew028"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew029"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew030"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew031"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew032"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew033"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew034"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew035"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew036"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew037"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew038"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew039"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew040"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew041"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew042"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew043"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew044"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew045"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew046"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew047"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew048"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew049"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew050"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew051"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew052"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew053"
+        },
+        {
+          "component_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrewsscrew054"
+        }
+      ]
+    }
+  ]
+}

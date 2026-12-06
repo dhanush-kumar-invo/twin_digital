@@ -3,6 +3,7 @@ extends Node3D
 const ContentPackageLoaderScript = preload("res://core/content_package_loader.gd")
 
 signal package_ready(model_root: Node3D, components: Array, package_folder: String)
+signal lessons_ready(lessons: Array, components: Array)
 
 @onready var _package_picker: FileDialog = $PackagePicker
 @onready var _package_status: Label = $Overlay/PackageStatus
@@ -26,6 +27,7 @@ func _on_package_folder_selected(folder_path: String) -> void:
 		push_error(message)
 		return
 	package_ready.emit(result.model, result.components, result.folder)
+	lessons_ready.emit(result.get("lessons", []), result.components)
 	_package_status.text = "Loaded: %s (version %s)" % [result.manifest.name, result.manifest.version]
 
 

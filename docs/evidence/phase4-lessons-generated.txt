@@ -1,0 +1,38 @@
+COMMAND: python .godot/generate_open_car_lessons.py
+SCRIPT_SOURCE:
+import json
+from pathlib import Path
+package = Path('content/open-car')
+rows = json.loads((package / 'components.json').read_text(encoding='utf-8'))['components']
+assemblies = [row for row in rows if row.get('kind') == 'assembly']
+lessons = []
+for index, assembly in enumerate(assemblies):
+    steps = [{'component_id': assembly['id']}]
+    steps.extend({'component_id': child['id']} for child in rows if child.get('parent_id') == assembly['id'])
+    lesson = {
+        'id': 'lesson-' + assembly['id'],
+        'title': 'Locate: ' + assembly['name'],
+        'steps': steps,
+    }
+    if index + 1 < len(assemblies):
+        lesson['next_lesson_id'] = 'lesson-' + assemblies[index + 1]['id']
+    lessons.append(lesson)
+(package / 'lessons.json').write_text(json.dumps({'schema_version': 1, 'lessons': lessons}, indent=2) + '\n', encoding='utf-8')
+print('Generated lessons from component structural records:')
+for lesson in lessons:
+    print('{} | {} | {} steps'.format(lesson['id'], lesson['title'], len(lesson['steps'])))
+print('TOTAL={}'.format(len(lessons)))
+
+Generated lessons from component structural records:
+lesson-cmp-sketchfab_model | Locate: Sketchfab_model | 2 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbx | Locate: 48058871dae24957a559d7c0b8a52de6.fbx | 2 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2 | Locate: Object_2 | 2 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnode | Locate: RootNode | 157 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor | Locate: rigthdoor | 19 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodepopuplight | Locate: popuplight | 5 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeamericanjapaneserearpanel | Locate: americanjapaneserearpanel | 3 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeleftdoor | Locate: leftdoor | 19 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeeuropeanrearpanel | Locate: europeanrearpanel | 3 steps
+lesson-cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodescrews | Locate: screws | 56 steps
+TOTAL=10
+EXIT_CODE=0

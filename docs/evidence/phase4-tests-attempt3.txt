@@ -1,0 +1,170 @@
+COMMAND: $env:APPDATA="C:\dev\vehicle-twin\.godot\test-data\roaming"; $env:LOCALAPPDATA="C:\dev\vehicle-twin\.godot\test-data\local"; "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe" --headless --editor --path . --quit
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (2 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | LessonValidator[39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | LessonLibrary[39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+IMPORT_EXIT_CODE=0
+
+COMMAND: $env:APPDATA="C:\dev\vehicle-twin\.godot\test-data\roaming"; $env:LOCALAPPDATA="C:\dev\vehicle-twin\.godot\test-data\local"; "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe" --headless --path . --script res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [C:/dev/vehicle-twin/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_component_info_panel.gd
+[0m* test_pending_description_shows_no_approved_data_state
+* test_approved_metadata_displays_only_component_json_values
+* test_missing_component_entry_shows_empty_data_state
+* test_reference_image_is_loaded_only_from_package_relative_path
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/test_component_manager.gd
+[0m* test_tree_data_is_nested_and_preserves_structural_kinds
+* test_tree_hides_helpers_until_toggled_and_filters_search
+* test_selection_highlights_and_clear_restores_original_overlay
+* test_visibility_show_all_and_reset_restore_original_state
+* test_isolation_and_restore_preserve_visibility
+* test_explode_moves_assemblies_and_reset_restores_exact_transforms
+* test_exterior_toggle_hides_selected_top_level_assembly_and_restores_visibility
+* test_explode_request_uses_smooth_tween
+* test_component_focus_bounds_are_derived_from_component_subtree
+* test_viewport_ray_selects_nearest_mesh_component
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/test_content_package_validator.gd
+[0m* test_valid_components_and_manifest_are_accepted
+* test_missing_required_fields_fail_with_field_names
+* test_duplicate_component_ids_fail_with_both_locations
+* test_bad_json_field_types_fail_clearly
+* test_unknown_component_kind_is_rejected
+* test_assembly_explode_metadata_accepts_direction_and_distance
+* test_explode_metadata_rejects_bad_direction_distance_and_non_assembly
+* test_component_kinds_follow_mesh_descendants_and_child_count
+* test_demo_package_loads_from_its_folder
+* test_open_car_package_passes_validator
+* test_component_optional_metadata_types_and_paths_are_validated
+[1m11/11 passed.
+[0m[4m
+
+res://tests/unit/test_exterior_controls.gd
+[0m* test_explode_slider_emits_amount_request
+* test_exterior_control_uses_selected_top_level_ids
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/test_lesson_library.gd
+[0m* test_lesson_navigation_selects_component_and_requests_camera_focus
+* test_lesson_library_lists_package_titles
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/test_lesson_validator.gd
+[0m* test_valid_lessons_accept_component_steps_and_reserved_media_path
+* test_missing_component_reference_fails_with_step_location
+* test_duplicate_lesson_ids_fail_with_both_locations
+* test_unknown_next_lesson_id_fails_clearly
+* test_unsafe_reserved_media_path_is_rejected_without_loading_media
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_model_camera.gd
+[0m* test_framing_centers_model_and_fits_bounding_box
+* test_reset_restores_framed_camera_pose
+* test_zoom_clamps_to_configured_limits
+* test_orbit_and_pan_update_camera_targets_with_damping
+* test_separate_input_script_routes_camera_controls
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_package_auditor.gd
+[0m* test_complete_fixture_reports_triangle_counts_and_text_report
+* test_model_node_without_data_entry_is_a_hard_failure
+* test_data_entry_without_model_node_is_a_hard_failure
+* test_duplicate_ids_are_a_hard_failure
+* test_missing_reference_image_is_a_hard_failure
+* test_missing_approvers_are_reported_as_warnings
+* test_pending_descriptions_are_reported_without_failure
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/test_project_smoke.gd
+[0m* test_menu_start_action_is_wired_to_loadable_viewer
+* test_viewer_has_a_folder_picker_for_runtime_packages
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/test_viewer_package_flow.gd
+[0m* test_selecting_valid_package_displays_model_and_name
+* test_malformed_package_shows_local_error
+ERROR: Package could not be loaded:
+Package is missing required file 'model.glb'.
+package.json: invalid JSON at line 0: Expected key
+Package is missing required file 'components.json'.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _on_package_folder_selected (res://viewer/viewer_controller.gd:27)
+       [1] test_malformed_package_shows_local_error (res://tests/unit/test_viewer_package_flow.gd:20)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected push_error error containing 'Package could not be loaded'.  
+* test_failed_package_load_keeps_previously_loaded_model
+ERROR: Package could not be loaded:
+Package is missing required file 'model.glb'.
+package.json: invalid JSON at line 0: Expected key
+Package is missing required file 'components.json'.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _on_package_folder_selected (res://viewer/viewer_controller.gd:27)
+       [1] test_failed_package_load_keeps_previously_loaded_model (res://tests/unit/test_viewer_package_flow.gd:37)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected push_error error containing 'Package could not be loaded'.  
+* test_open_car_package_loads_with_complete_component_mapping
+* test_open_car_package_loads_through_picker_and_is_framed
+* test_open_car_package_loads_lessons_from_picker
+* test_selecting_component_updates_information_panel_from_package_record
+[1m7/7 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts              10
+Tests                55
+Passing Tests        55
+Asserts            1796
+Time              7.53s
+
+
+[32m---- All tests passed! ----
+[0m
+GUT_EXIT_CODE=0

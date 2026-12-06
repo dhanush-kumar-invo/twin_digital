@@ -2,6 +2,7 @@ extends GutTest
 
 const ManagerScript = preload("res://viewer/component_manager.gd")
 const TreeScript = preload("res://ui/component_tree.gd")
+const CameraScript = preload("res://viewer/model_camera.gd")
 
 var _host: Node3D
 var _slot: Node3D
@@ -174,6 +175,16 @@ func test_explode_request_uses_smooth_tween() -> void:
 	_manager.set_explode_amount(0.0, true)
 	await get_tree().create_timer(0.6).timeout
 	assert_eq(_manager.get_explode_amount(), 0.0)
+
+
+func test_component_focus_bounds_are_derived_from_component_subtree() -> void:
+	var camera: ModelCamera = CameraScript.new()
+	_host.add_child(camera)
+	_manager.component_focus_ready.connect(camera.frame_bounds)
+	var expected: AABB = _manager._subtree_bounds(_manager._component_nodes["assembly"])
+	assert_true(_manager.focus_component("assembly"))
+	assert_eq(camera._wanted_target, expected.get_center())
+	assert_eq(camera._home_target, expected.get_center())
 
 
 func test_viewport_ray_selects_nearest_mesh_component() -> void:

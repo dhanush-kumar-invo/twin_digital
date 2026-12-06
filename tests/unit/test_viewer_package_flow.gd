@@ -74,6 +74,27 @@ func test_open_car_package_loads_through_picker_and_is_framed() -> void:
 	assert_true(camera._home_distance > 0.0)
 
 
+func test_open_car_package_loads_lessons_from_picker() -> void:
+	var viewer: Node3D = (load("res://scenes/viewer.tscn") as PackedScene).instantiate()
+	add_child_autofree(viewer)
+	var folder := ProjectSettings.globalize_path("res://content/open-car")
+	viewer._on_package_folder_selected(folder)
+	var library: LessonLibrary = viewer.get_node("Overlay/LessonLibrary")
+	assert_eq(library._lessons.size(), 10)
+	assert_eq(library._library.get_child_count(), 10)
+	library.open_library()
+	assert_true(library.visible)
+	assert_eq((library._library.get_child(0) as Button).text, "Locate: Sketchfab_model")
+	var first_lesson: Dictionary = library._lessons[0]
+	var focus_id := String(first_lesson.steps[0].component_id)
+	var manager: ComponentManager = viewer.get_node("ComponentManager")
+	var camera: ModelCamera = viewer.get_node("Camera3D")
+	var focus_bounds: AABB = manager._subtree_bounds(manager._component_nodes[focus_id])
+	assert_true(library.start_lesson(String(first_lesson.id)))
+	assert_eq(manager.selected_component_id, focus_id)
+	assert_eq(camera._wanted_target, focus_bounds.get_center())
+
+
 func test_selecting_component_updates_information_panel_from_package_record() -> void:
 	var viewer: Node3D = (load("res://scenes/viewer.tscn") as PackedScene).instantiate()
 	add_child_autofree(viewer)

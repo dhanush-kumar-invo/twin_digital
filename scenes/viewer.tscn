@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://viewer/viewer_controller.gd" id="1_viewer"]
 [ext_resource type="Script" path="res://viewer/model_camera.gd" id="2_camera"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://ui/component_tree.gd" id="5_tree"]
 [ext_resource type="Script" path="res://ui/component_info_panel.gd" id="6_info"]
 [ext_resource type="Script" path="res://ui/exterior_controls.gd" id="7_exterior"]
+[ext_resource type="Script" path="res://ui/lesson_library.gd" id="8_lessons"]
 
 [sub_resource type="Environment" id="Environment_viewer"]
 background_mode = 1
@@ -52,6 +53,13 @@ offset_right = 220.0
 offset_bottom = 64.0
 text = "Load content package..."
 
+[node name="LessonsButton" type="Button" parent="Overlay"]
+offset_left = 230.0
+offset_top = 20.0
+offset_right = 330.0
+offset_bottom = 64.0
+text = "Lessons"
+
 [node name="PackageStatus" type="Label" parent="Overlay"]
 offset_left = 20.0
 offset_top = 76.0
@@ -78,6 +86,17 @@ offset_top = 20.0
 offset_right = -20.0
 offset_bottom = 620.0
 script = ExtResource("5_tree")
+
+[node name="LessonLibrary" type="PanelContainer" parent="Overlay"]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -340.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 620.0
+script = ExtResource("8_lessons")
 
 [node name="ComponentInfoPanel" type="PanelContainer" parent="Overlay"]
 offset_left = 20.0
@@ -119,3 +138,8 @@ access = 2
 [connection signal="explode_amount_changed" from="ComponentManager" to="Overlay/ExteriorControls" method="set_explode_amount"]
 [connection signal="exterior_visibility_requested" from="Overlay/ExteriorControls" to="ComponentManager" method="set_exterior_hidden"]
 [connection signal="explode_amount_requested" from="Overlay/ExteriorControls" to="ComponentManager" method="set_explode_amount"]
+[connection signal="pressed" from="Overlay/LessonsButton" to="Overlay/LessonLibrary" method="open_library"]
+[connection signal="lessons_ready" from="." to="Overlay/LessonLibrary" method="set_lessons"]
+[connection signal="lesson_component_selected" from="Overlay/LessonLibrary" to="ComponentManager" method="select_component"]
+[connection signal="lesson_focus_requested" from="Overlay/LessonLibrary" to="ComponentManager" method="focus_component"]
+[connection signal="component_focus_ready" from="ComponentManager" to="Camera3D" method="frame_bounds"]

@@ -9,6 +9,7 @@ signal component_info_changed(component_data: Dictionary, package_folder: String
 signal top_level_assemblies_changed(assemblies: Array)
 signal exterior_visibility_changed(component_ids: Array, hidden: bool)
 signal explode_amount_changed(amount: float)
+signal component_focus_ready(bounds: AABB)
 
 @onready var _model_slot: Node3D = get_node("../ModelSlot")
 
@@ -183,6 +184,19 @@ func set_explode_amount(amount: float, animate: bool = true) -> void:
 
 func get_explode_amount() -> float:
 	return _explode_amount
+
+
+func focus_component(component_id: String) -> bool:
+	if not _component_nodes.has(component_id):
+		return false
+	var node: Node = _component_nodes[component_id]
+	if not node is Node3D:
+		return false
+	var bounds := _subtree_bounds(node)
+	if bounds.size.length_squared() <= 0.000001:
+		return false
+	component_focus_ready.emit(bounds)
+	return true
 
 
 func set_exterior_hidden(component_ids: Array, hidden: bool) -> bool:
