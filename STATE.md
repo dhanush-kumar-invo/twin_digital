@@ -2,7 +2,7 @@
 
 ## Resume point
 
-- Current phase: Phase 6 (Compliance and documentation), complete locally. **VERIFIED** — `docs/evidence/phase6-static-network-scan.txt`, `docs/evidence/phase6-runtime-network-check.txt`, and `docs/evidence/phase6-tests.txt`.
+- Current phase: Phase 6 (Compliance and documentation), complete locally. **VERIFIED** — `docs/evidence/phase6-static-network-scan.txt`, `docs/evidence/phase6-runtime-network-check.txt`, and `docs/evidence/phase6-tests.txt`. Commit `e208db49edd8619a4e641d7cfee1a7593e2360cb`.
 - Last completed step: wrote the dependency/content licence inventory, bounded static and runtime network audit, and DRAFT user, instructor, and technical guides. Static scan found no network-related tokens in the inventoried application scripts; one runtime process snapshot found no TCP/UDP endpoint. GUT passed 56/56 tests with 1,807 assertions; Start transition and transform restoration checks passed; full runner exit 0. **VERIFIED** — evidence paths above.
 - Next step: Phase 7 release preparation — check installed export templates and attempt Windows export; inspect installed installer tooling, then record portable-release instructions if none is available. **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.

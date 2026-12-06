@@ -8,7 +8,7 @@ Changed: copied the attached brief verbatim; created append-only log and evidenc
 Commands: Copy-Item attachment to docs/overnight-brief.md; harmless PowerShell/Python/Godot/Git permission checks; git merge --quit; git switch -c overnight-build main.
 Result: VERIFIED. Godot 4.7.2, Python 3.13.0a6 and PowerShell 7.7.0 ran; branch points to the same base commit as main; gh is absent. The pre-existing staged README and all unstaged changes were preserved.
 Evidence: docs/evidence/permissions.txt; docs/evidence/step0-branch.txt; docs/evidence/step0-docs-read.txt.
-Commit: pending.
+Commit: `e208db49edd8619a4e641d7cfee1a7593e2360cb` on `overnight-build`.
 [2026-12-07 01:38:11 +05:30] Step 0 commit recorded.
 Changed: committed the brief preservation, permission checks, initial documentation read evidence, branch evidence, and Resume point.
 Commands: git add -- STATE.md docs/overnight-brief.md docs/overnight-log.md docs/evidence; git commit --only -m "phase 0: preserve brief and establish evidence" -- <listed Step 0 paths>; git rev-parse HEAD.
