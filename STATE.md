@@ -2,7 +2,7 @@
 
 ## Resume point
 
-- Current phase: Phase 7 (Release preparation), complete locally with export and installer **BLOCKED**. **VERIFIED** — `docs/evidence/phase7-release-check.txt`, `docs/evidence/phase7-export-attempt.txt`, and `docs/evidence/phase7-tests.txt`.
+- Current phase: Phase 7 (Release preparation), complete locally with export and installer **BLOCKED**. **VERIFIED** — `docs/evidence/phase7-release-check.txt`, `docs/evidence/phase7-export-attempt.txt`, and `docs/evidence/phase7-tests.txt`. Commit `d079e148889cd4d925b08c871b3ad4d261db8aef`.
 - Last completed step: added the in-app version label (`0.1.0`) and `CHANGELOG.md`. The Windows export was attempted and failed because both matching 4.7.2 Windows templates are absent; no installer compiler was found. Wrote manual template installation and portable ZIP steps to `docs/portable-release.md`. GUT passed 57/57 tests with 1,808 assertions; Start transition and transform restoration checks passed; full runner exit 0. **VERIFIED** — evidence paths above.
 - Next step: Phase 8 final review — run full suite and package audits, rebuild traceability with statuses/evidence, write final summary at top of STATE.md, then push `overnight-build` only. **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.

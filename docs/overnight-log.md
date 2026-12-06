@@ -27,7 +27,7 @@ Changed: added project version 0.1.0 to the main-menu display with a smoke test,
 Commands: Godot 4.7.2 `--headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe`; PowerShell template-root and installer-tool checks; `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; `git diff --check`.
 Result: export **BLOCKED** with exit code 1 because the matching Windows templates were absent; no output executable was produced. Installer **BLOCKED** because no installer compiler was installed. GUT passed 57/57 tests with 1,808 assertions; Start transition and transform-restoration integration checks passed; full runner exit 0. Version label test passed. **VERIFIED** locally for these observations.
 Evidence: docs/evidence/phase7-release-check.txt; docs/evidence/phase7-export-attempt.txt; docs/evidence/phase7-tests.txt.
-Commit: pending.
+Commit: `d079e148889cd4d925b08c871b3ad4d261db8aef` on `overnight-build`.
 
 Correction to the Step 0 entry above: the pending commit was completed as 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build.
 [2026-12-07 01:42:29 +05:30] Phase 0 evidence commit recorded.
