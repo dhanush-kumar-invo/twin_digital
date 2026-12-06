@@ -101,3 +101,10 @@ Commands: git commit --only -m "phase 5: add generated test package" -- <Phase 5
 Result: VERIFIED. Commit 1b49f993ecb9ec143e0580c8a2e39bbe24d340d7 on overnight-build.
 Evidence: docs/evidence/phase5-tests.txt; docs/evidence/phase5-no-app-diff.txt.
 Commit: 1b49f993ecb9ec143e0580c8a2e39bbe24d340d7.
+
+[2026-12-07 03:16:05 +05:30] Phase 6 — compliance and documentation completed locally.
+Changed: added docs/licences.md with repository-supported dependency and asset licence evidence plus UNKNOWN labels; docs/network-audit.md with an exact static scan of 12 application scripts and one process-scoped TCP/UDP snapshot; and DRAFT user, instructor, and technical guides. Updated STATE.md.
+Commands: `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; `Select-String -Path $files -Pattern $pattern -CaseSensitive:$false` against the saved runtime script inventory; Godot 4.7.2 GUI `--path C:\dev\vehicle-twin --quit-after 600` with project-scoped APPDATA/LOCALAPPDATA and `Get-NetTCPConnection`/`Get-NetUDPEndpoint` for its PID; `git diff --check`.
+Result: VERIFIED locally. Static scan found no matching network tokens in application scripts. At the recorded process snapshot no TCP connections or UDP endpoints were observed; this does not establish machine-wide network inactivity. GUT passed 56/56 tests with 1,807 assertions; Start transition and 526-transform restoration integration checks passed; runner exit code 0. The exact certificate-store warning text was unavailable, so its cause and association with any request remain UNKNOWN. CI/export remain UNVERIFIED.
+Evidence: docs/evidence/phase6-static-network-scan.txt; docs/evidence/phase6-runtime-script-inventory.txt; docs/evidence/phase6-runtime-network-check.txt; docs/evidence/phase6-runtime.stdout.txt; docs/evidence/phase6-runtime.stderr.txt; docs/evidence/phase6-tests.txt; docs/evidence/phase6-doc-review.txt.
+Commit: pending.

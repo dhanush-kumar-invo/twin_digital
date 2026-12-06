@@ -1,0 +1,13 @@
+COMMAND: Start-Process -FilePath "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe" -ArgumentList @('--path','C:\dev\vehicle-twin','--quit-after','600') -WindowStyle Hidden; sample Get-NetTCPConnection/Get-NetUDPEndpoint by owned process ID; stop launched process
+APPDATA=C:\dev\vehicle-twin\.godot\test-data\roaming
+LOCALAPPDATA=C:\dev\vehicle-twin\.godot\test-data\local
+
+GODOT_PID=22220
+TCP_CONNECTIONS:
+(none observed)
+UDP_ENDPOINTS:
+(none observed)
+PROCESS_EXITED=True
+GODOT_STDOUT:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+GODOT_STDERR:

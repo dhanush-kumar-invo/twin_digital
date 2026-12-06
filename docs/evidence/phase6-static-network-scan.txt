@@ -1,0 +1,19 @@
+COMMAND 1: Get-Content docs/evidence/phase6-runtime-script-inventory.txt
+COMMAND 2: $pattern = 'HTTPRequest|HTTPClient|WebSocket|StreamPeerTCP|TCPServer|PacketPeer|UDP|TLS|SSL|https?://|connect_to_host|put_packet|sendto|socket'
+COMMAND 3: Select-String -Path $files -Pattern $pattern -CaseSensitive:$false
+FILES:
+viewer\viewer_input.gd
+viewer\viewer_controller.gd
+viewer\model_camera.gd
+viewer\component_manager.gd
+ui\main_menu.gd
+ui\lesson_library.gd
+ui\exterior_controls.gd
+ui\component_tree.gd
+ui\component_info_panel.gd
+core\lesson_validator.gd
+core\content_package_validator.gd
+core\content_package_loader.gd
+MATCHES:
+(none)
+Select-String found no matches; its no-match return is recorded as no matches, not a command failure.
