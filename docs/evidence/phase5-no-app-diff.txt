@@ -1,0 +1,3 @@
+COMMAND: git diff --stat -- core viewer ui scenes
+
+(no output: no application script or scene diff)

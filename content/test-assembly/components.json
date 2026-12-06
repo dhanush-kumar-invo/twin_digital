@@ -1,0 +1,83 @@
+{
+	"components": [
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-alpha",
+			"kind": "assembly",
+			"name": "Assembly Alpha",
+			"node_path": "Assembly Alpha"
+		},
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-alpha-component-alpha-1",
+			"kind": "part",
+			"name": "Component Alpha 1",
+			"node_path": "Assembly Alpha/Component Alpha 1",
+			"parent_id": "cmp-assembly-alpha"
+		},
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-alpha-component-alpha-2",
+			"kind": "part",
+			"name": "Component Alpha 2",
+			"node_path": "Assembly Alpha/Component Alpha 2",
+			"parent_id": "cmp-assembly-alpha"
+		},
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-beta",
+			"kind": "assembly",
+			"name": "Assembly Beta",
+			"node_path": "Assembly Beta"
+		},
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-beta-component-beta-1",
+			"kind": "part",
+			"name": "Component Beta 1",
+			"node_path": "Assembly Beta/Component Beta 1",
+			"parent_id": "cmp-assembly-beta"
+		},
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-beta-component-beta-2",
+			"kind": "part",
+			"name": "Component Beta 2",
+			"node_path": "Assembly Beta/Component Beta 2",
+			"parent_id": "cmp-assembly-beta"
+		},
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-gamma",
+			"kind": "assembly",
+			"name": "Assembly Gamma",
+			"node_path": "Assembly Gamma"
+		},
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-gamma-component-gamma-1",
+			"kind": "part",
+			"name": "Component Gamma 1",
+			"node_path": "Assembly Gamma/Component Gamma 1",
+			"parent_id": "cmp-assembly-gamma"
+		},
+		{
+			"approver": "",
+			"description": "pending approval",
+			"id": "cmp-assembly-gamma-component-gamma-2",
+			"kind": "part",
+			"name": "Component Gamma 2",
+			"node_path": "Assembly Gamma/Component Gamma 2",
+			"parent_id": "cmp-assembly-gamma"
+		}
+	],
+	"schema_version": 1
+}

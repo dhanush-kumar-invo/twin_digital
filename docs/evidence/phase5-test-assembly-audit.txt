@@ -1,0 +1,43 @@
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe" --headless --path . --script res://tools/audit_package.gd -- content/test-assembly
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Package audit: test-assembly
+Result: PASS
+Total triangles: 12696
+Model nodes without data entry: 0
+Data entries without model node: 0
+Duplicate IDs: 0
+Missing images: 0
+Missing approver fields (warning): 10
+  - package.json
+  - components.json.components[0] [cmp-assembly-alpha]
+  - components.json.components[1] [cmp-assembly-alpha-component-alpha-1]
+  - components.json.components[2] [cmp-assembly-alpha-component-alpha-2]
+  - components.json.components[3] [cmp-assembly-beta]
+  - components.json.components[4] [cmp-assembly-beta-component-beta-1]
+  - components.json.components[5] [cmp-assembly-beta-component-beta-2]
+  - components.json.components[6] [cmp-assembly-gamma]
+  - components.json.components[7] [cmp-assembly-gamma-component-gamma-1]
+  - components.json.components[8] [cmp-assembly-gamma-component-gamma-2]
+Descriptions pending approval (warning): 9
+  - Assembly Alpha [cmp-assembly-alpha]
+  - Component Alpha 1 [cmp-assembly-alpha-component-alpha-1]
+  - Component Alpha 2 [cmp-assembly-alpha-component-alpha-2]
+  - Assembly Beta [cmp-assembly-beta]
+  - Component Beta 1 [cmp-assembly-beta-component-beta-1]
+  - Component Beta 2 [cmp-assembly-beta-component-beta-2]
+  - Assembly Gamma [cmp-assembly-gamma]
+  - Component Gamma 1 [cmp-assembly-gamma-component-gamma-1]
+  - Component Gamma 2 [cmp-assembly-gamma-component-gamma-2]
+Triangles per component node subtree:
+  - Assembly Alpha [cmp-assembly-alpha] (Assembly Alpha): 4236
+  - Component Alpha 1 [cmp-assembly-alpha-component-alpha-1] (Assembly Alpha/Component Alpha 1): 12
+  - Component Alpha 2 [cmp-assembly-alpha-component-alpha-2] (Assembly Alpha/Component Alpha 2): 4224
+  - Assembly Beta [cmp-assembly-beta] (Assembly Beta): 780
+  - Component Beta 1 [cmp-assembly-beta-component-beta-1] (Assembly Beta/Component Beta 1): 768
+  - Component Beta 2 [cmp-assembly-beta-component-beta-2] (Assembly Beta/Component Beta 2): 12
+  - Assembly Gamma [cmp-assembly-gamma] (Assembly Gamma): 7680
+  - Component Gamma 1 [cmp-assembly-gamma-component-gamma-1] (Assembly Gamma/Component Gamma 1): 3456
+  - Component Gamma 2 [cmp-assembly-gamma-component-gamma-2] (Assembly Gamma/Component Gamma 2): 4224
+EXIT_CODE=0

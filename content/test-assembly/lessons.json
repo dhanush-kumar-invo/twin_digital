@@ -1,0 +1,52 @@
+{
+	"lessons": [
+		{
+			"id": "lesson-cmp-assembly-alpha",
+			"next_lesson_id": "lesson-cmp-assembly-beta",
+			"steps": [
+				{
+					"component_id": "cmp-assembly-alpha"
+				},
+				{
+					"component_id": "cmp-assembly-alpha-component-alpha-1"
+				},
+				{
+					"component_id": "cmp-assembly-alpha-component-alpha-2"
+				}
+			],
+			"title": "Locate: Assembly Alpha"
+		},
+		{
+			"id": "lesson-cmp-assembly-beta",
+			"next_lesson_id": "lesson-cmp-assembly-gamma",
+			"steps": [
+				{
+					"component_id": "cmp-assembly-beta"
+				},
+				{
+					"component_id": "cmp-assembly-beta-component-beta-1"
+				},
+				{
+					"component_id": "cmp-assembly-beta-component-beta-2"
+				}
+			],
+			"title": "Locate: Assembly Beta"
+		},
+		{
+			"id": "lesson-cmp-assembly-gamma",
+			"steps": [
+				{
+					"component_id": "cmp-assembly-gamma"
+				},
+				{
+					"component_id": "cmp-assembly-gamma-component-gamma-1"
+				},
+				{
+					"component_id": "cmp-assembly-gamma-component-gamma-2"
+				}
+			],
+			"title": "Locate: Assembly Gamma"
+		}
+	],
+	"schema_version": 1
+}
