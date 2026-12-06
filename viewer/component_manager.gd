@@ -5,16 +5,27 @@ signal tree_data_changed(tree_data: Array)
 signal selection_changed(component_id: String)
 signal isolation_changed(active: bool)
 signal model_bounds_ready(bounds: AABB)
+signal component_info_changed(component_data: Dictionary, package_folder: String)
+signal top_level_assemblies_changed(assemblies: Array)
+signal exterior_visibility_changed(component_ids: Array, hidden: bool)
+signal explode_amount_changed(amount: float)
 
 @onready var _model_slot: Node3D = get_node("../ModelSlot")
 
 var selected_component_id := ""
 var _model_root: Node3D
+var _package_folder := ""
 var _components: Dictionary = {}
 var _component_nodes: Dictionary = {}
 var _component_order: Array[String] = []
 var _children_by_id: Dictionary = {}
 var _original_visibility: Dictionary = {}
+var _original_transforms: Dictionary = {}
+var _assembly_explode_deltas: Dictionary = {}
+var _hidden_exterior_ids: Array[String] = []
+var _exterior_visibility: Dictionary = {}
+var _explode_amount := 0.0
+var _explode_tween: Tween
 var _isolation_visibility: Dictionary = {}
 var _isolation_active := false
 var _highlighted_meshes: Dictionary = {}
@@ -31,7 +42,7 @@ func _ready() -> void:
 	_highlight_material.emission = Color(1.0, 0.4, 0.02)
 
 
-func accept_package(model_root: Node3D, component_records: Array) -> void:
+func accept_package(model_root: Node3D, component_records: Array, package_folder: String) -> void:
 	if model_root == null:
 		return
 	clear_selection()
@@ -41,12 +52,18 @@ func accept_package(model_root: Node3D, component_records: Array) -> void:
 			_model_root.get_parent().remove_child(_model_root)
 		_model_root.free()
 	_model_root = model_root
+	_package_folder = package_folder
 	_model_slot.add_child(_model_root)
 	_components.clear()
 	_component_nodes.clear()
 	_component_order.clear()
 	_children_by_id.clear()
 	_original_visibility.clear()
+	_original_transforms.clear()
+	_assembly_explode_deltas.clear()
+	_hidden_exterior_ids.clear()
+	_exterior_visibility.clear()
+	_explode_amount = 0.0
 	_pickables.clear()
 
 	for raw_record in component_records:
@@ -72,9 +89,16 @@ func accept_package(model_root: Node3D, component_records: Array) -> void:
 		var parent_id := String(record.get("parent_id", ""))
 		if not parent_id.is_empty() and _children_by_id.has(parent_id):
 			_children_by_id[parent_id].append(component_id)
+		if _component_nodes[component_id] is Node3D:
+			_original_transforms[component_id] = (_component_nodes[component_id] as Node3D).global_transform
+
+	_prepare_assembly_explode_deltas()
 
 	tree_data_changed.emit(get_tree_data())
-	model_bounds_ready.emit(_model_bounds(_model_root))
+	var bounds := _model_bounds(_model_root)
+	model_bounds_ready.emit(bounds)
+	top_level_assemblies_changed.emit(_get_top_level_assemblies())
+	component_info_changed.emit({}, _package_folder)
 
 
 func get_tree_data() -> Array:
@@ -97,14 +121,15 @@ func select_component(component_id: String) -> void:
 	selected_component_id = component_id
 	_apply_highlight(component_id)
 	selection_changed.emit(selected_component_id)
+	component_info_changed.emit(_components[component_id].duplicate(true), _package_folder)
 
 
 func clear_selection() -> void:
-	if selected_component_id.is_empty():
-		return
-	_restore_highlight()
-	selected_component_id = ""
-	selection_changed.emit("")
+	if not selected_component_id.is_empty():
+		_restore_highlight()
+		selected_component_id = ""
+		selection_changed.emit("")
+	component_info_changed.emit({}, _package_folder)
 
 
 func set_component_visibility(component_id: String, visible: bool) -> bool:
@@ -124,6 +149,7 @@ func set_component_visibility(component_id: String, visible: bool) -> bool:
 func show_all() -> void:
 	if _isolation_active:
 		restore_isolation()
+	_restore_exterior_visibility()
 	for component_id in _component_order:
 		var node: Node = _component_nodes[component_id]
 		if node is Node3D:
@@ -134,12 +160,149 @@ func show_all() -> void:
 func reset_visual_state() -> void:
 	if _isolation_active:
 		restore_isolation()
+	_restore_exterior_visibility()
+	set_explode_amount(0.0, false)
 	for component_id in _component_order:
 		var node: Node = _component_nodes[component_id]
 		if node is Node3D:
 			(node as Node3D).visible = bool(_original_visibility.get(component_id, true))
 	clear_selection()
 	tree_data_changed.emit(get_tree_data())
+
+
+func set_explode_amount(amount: float, animate: bool = true) -> void:
+	var target := clampf(amount, 0.0, 1.0)
+	if _explode_tween != null and _explode_tween.is_running():
+		_explode_tween.kill()
+	if animate and is_inside_tree() and not is_equal_approx(_explode_amount, target):
+		_explode_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		_explode_tween.tween_method(_apply_explode_amount, _explode_amount, target, 0.45)
+	else:
+		_apply_explode_amount(target)
+
+
+func get_explode_amount() -> float:
+	return _explode_amount
+
+
+func set_exterior_hidden(component_ids: Array, hidden: bool) -> bool:
+	if _isolation_active:
+		return false
+	_restore_exterior_visibility(false)
+	if hidden:
+		for raw_id in component_ids:
+			var component_id := String(raw_id)
+			if not _components.has(component_id) or not _is_top_level_assembly(component_id):
+				continue
+			var node: Node = _component_nodes[component_id]
+			if not node is Node3D:
+				continue
+			_exterior_visibility[component_id] = (node as Node3D).visible
+			(node as Node3D).visible = false
+			_hidden_exterior_ids.append(component_id)
+	exterior_visibility_changed.emit(_hidden_exterior_ids.duplicate(), hidden)
+	tree_data_changed.emit(get_tree_data())
+	return true
+
+
+func _apply_explode_amount(amount: float) -> void:
+	_explode_amount = clampf(amount, 0.0, 1.0)
+	for component_id in _component_order:
+		if not _original_transforms.has(component_id):
+			continue
+		var node: Node = _component_nodes[component_id]
+		if not node is Node3D:
+			continue
+		var base_transform: Transform3D = _original_transforms[component_id]
+		if is_zero_approx(_explode_amount):
+			(node as Node3D).global_transform = base_transform
+			continue
+		var offset := Vector3.ZERO
+		var cursor_id := component_id
+		while _components.has(cursor_id):
+			if _assembly_explode_deltas.has(cursor_id):
+				offset += _assembly_explode_deltas[cursor_id]
+			var parent_id := String(_components[cursor_id].get("parent_id", ""))
+			if parent_id.is_empty():
+				break
+			cursor_id = parent_id
+		var target_transform := base_transform
+		target_transform.origin += offset * _explode_amount
+		(node as Node3D).global_transform = target_transform
+	explode_amount_changed.emit(_explode_amount)
+
+
+func _prepare_assembly_explode_deltas() -> void:
+	_assembly_explode_deltas.clear()
+	if not is_instance_valid(_model_root):
+		return
+	var model_bounds := _model_bounds(_model_root)
+	var model_center := model_bounds.get_center()
+	var default_distance := maxf(model_bounds.size.length() * 0.12, 0.01)
+	for component_id in _component_order:
+		if String(_components[component_id].get("kind", "")) != "assembly":
+			continue
+		var record: Dictionary = _components[component_id]
+		var node: Node = _component_nodes[component_id]
+		if not node is Node3D:
+			continue
+		var direction := _subtree_bounds(node).get_center() - model_center
+		var custom_explode: Variant = record.get("explode", null)
+		var distance := default_distance
+		if typeof(custom_explode) == TYPE_DICTIONARY:
+			var direction_data: Variant = custom_explode.get("direction", null)
+			if typeof(direction_data) == TYPE_ARRAY and direction_data.size() == 3:
+				var model_direction := Vector3(float(direction_data[0]), float(direction_data[1]), float(direction_data[2]))
+				direction = _model_root.global_transform.basis * model_direction
+			if custom_explode.has("distance"):
+				distance = float(custom_explode.distance)
+		if direction.length_squared() < 0.000001:
+			direction = (node as Node3D).global_position - model_center
+		if direction.length_squared() < 0.000001:
+			direction = Vector3.UP
+		_assembly_explode_deltas[component_id] = direction.normalized() * distance
+
+
+func _get_top_level_assemblies() -> Array:
+	var result: Array = []
+	for component_id in _component_order:
+		if _is_top_level_assembly(component_id):
+			result.append({"id": component_id, "name": String(_components[component_id].get("name", component_id))})
+	return result
+
+
+func _is_top_level_assembly(component_id: String) -> bool:
+	if not _components.has(component_id) or String(_components[component_id].get("kind", "")) != "assembly":
+		return false
+	var parent_id := String(_components[component_id].get("parent_id", ""))
+	return parent_id.is_empty() or not _components.has(parent_id)
+
+
+func _restore_exterior_visibility(emit_change: bool = true) -> void:
+	for component_id in _exterior_visibility:
+		if _component_nodes.has(component_id) and _component_nodes[component_id] is Node3D:
+			(_component_nodes[component_id] as Node3D).visible = bool(_exterior_visibility[component_id])
+	_exterior_visibility.clear()
+	_hidden_exterior_ids.clear()
+	if emit_change:
+		exterior_visibility_changed.emit([], false)
+
+
+func _subtree_bounds(root: Node) -> AABB:
+	var found := false
+	var combined := AABB()
+	var pending: Array[Node] = [root]
+	while not pending.is_empty():
+		var current: Node = pending.pop_back()
+		if current is MeshInstance3D:
+			var mesh_instance := current as MeshInstance3D
+			if mesh_instance.mesh != null:
+				var bounds: AABB = mesh_instance.global_transform * mesh_instance.get_aabb()
+				combined = bounds if not found else combined.merge(bounds)
+				found = true
+		for child in current.get_children():
+			pending.append(child)
+	return combined if found else AABB((root as Node3D).global_position, Vector3.ZERO)
 
 
 func isolate_selected_assembly() -> bool:
@@ -152,7 +315,7 @@ func isolate_selected_assembly() -> bool:
 		var node: Node = _component_nodes[component_id]
 		if node is Node3D:
 			_isolation_visibility[component_id] = (node as Node3D).visible
-			(node as Node3D).visible = component_id == selected_component_id or _is_descendant_of(component_id, selected_component_id)
+			(node as Node3D).visible = component_id == selected_component_id or _is_descendant_of(component_id, selected_component_id) or _is_descendant_of(selected_component_id, component_id)
 	_isolation_active = true
 	isolation_changed.emit(true)
 	tree_data_changed.emit(get_tree_data())
@@ -218,6 +381,9 @@ func _snapshot_node(component_id: String) -> Dictionary:
 	result["children"] = []
 	for child_id in _children_by_id.get(component_id, []):
 		result.children.append(_snapshot_node(child_id))
+	var has_own_mesh := node is MeshInstance3D and (node as MeshInstance3D).mesh != null
+	if node.get_child_count() == 1 and not has_own_mesh and result.children.size() == 1:
+		return result.children[0]
 	return result
 
 

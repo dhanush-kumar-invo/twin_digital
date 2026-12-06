@@ -56,7 +56,7 @@ func test_open_car_package_loads_with_complete_component_mapping() -> void:
 			if component.has("parent_id"):
 				assert_true(ids.has(component.parent_id), "Missing parent id %s" % component.parent_id)
 			var mapped_node: Node = result.model.get_node(component.node_path)
-			var expected_kind := "assembly" if _has_children(mapped_node) else ("part" if mapped_node is MeshInstance3D else "helper")
+			var expected_kind := ContentPackageValidator.classify_component_node(mapped_node)
 			assert_eq(component.kind, expected_kind, "kind must be derived from structure for %s" % component.node_path)
 		result.model.free()
 
@@ -74,6 +74,25 @@ func test_open_car_package_loads_through_picker_and_is_framed() -> void:
 	assert_true(camera._home_distance > 0.0)
 
 
+func test_selecting_component_updates_information_panel_from_package_record() -> void:
+	var viewer: Node3D = (load("res://scenes/viewer.tscn") as PackedScene).instantiate()
+	add_child_autofree(viewer)
+	var folder := ProjectSettings.globalize_path("res://content/open-car")
+	viewer._on_package_folder_selected(folder)
+	var manager: ComponentManager = viewer.get_node("ComponentManager")
+	var component_id: String = manager._component_order[0]
+	var expected: Dictionary = manager._components[component_id]
+	manager.select_component(component_id)
+	var panel: Node = viewer.get_node("Overlay/ComponentInfoPanel")
+	var name_label: Label = panel.get("_name")
+	var description_label: Label = panel.get("_description")
+	var approval_state: Label = panel.get("_approval_state")
+	assert_eq(name_label.text, expected.name)
+	assert_eq(description_label.text, expected.description)
+	assert_true(approval_state.visible)
+	assert_eq(approval_state.text, "No approved data")
+
+
 func _count_nodes(root: Node) -> int:
 	var count := 0
 	for child in root.get_children():
@@ -81,14 +100,9 @@ func _count_nodes(root: Node) -> int:
 			count += _count_model_nodes(child)
 	return count
 
-
 func _count_model_nodes(node: Node3D) -> int:
 	var count := 1
 	for child in node.get_children():
 		if child is Node3D:
 			count += _count_model_nodes(child)
 	return count
-
-
-func _has_children(node: Node) -> bool:
-	return not node.get_children().is_empty()

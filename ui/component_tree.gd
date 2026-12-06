@@ -43,7 +43,7 @@ func _ready() -> void:
 	_tree.item_edited.connect(_on_item_edited)
 	layout.add_child(_tree, true)
 	var row := HBoxContainer.new()
-	for item in [["Show all", _on_show_all], ["Reset", _on_reset], ["Clear", _on_clear], ["Isolate", _on_isolate], ["Restore", _on_restore]]:
+	for item in [["Show all", _on_show_all], ["Reset all", _on_reset], ["Clear", _on_clear], ["Isolate", _on_isolate], ["Restore", _on_restore]]:
 		var button := Button.new()
 		button.text = item[0]
 		button.pressed.connect(item[1])

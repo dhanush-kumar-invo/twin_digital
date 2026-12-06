@@ -1,10 +1,12 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://viewer/viewer_controller.gd" id="1_viewer"]
 [ext_resource type="Script" path="res://viewer/model_camera.gd" id="2_camera"]
 [ext_resource type="Script" path="res://viewer/viewer_input.gd" id="3_input"]
 [ext_resource type="Script" path="res://viewer/component_manager.gd" id="4_manager"]
 [ext_resource type="Script" path="res://ui/component_tree.gd" id="5_tree"]
+[ext_resource type="Script" path="res://ui/component_info_panel.gd" id="6_info"]
+[ext_resource type="Script" path="res://ui/exterior_controls.gd" id="7_exterior"]
 
 [sub_resource type="Environment" id="Environment_viewer"]
 background_mode = 1
@@ -77,6 +79,20 @@ offset_right = -20.0
 offset_bottom = 620.0
 script = ExtResource("5_tree")
 
+[node name="ComponentInfoPanel" type="PanelContainer" parent="Overlay"]
+offset_left = 20.0
+offset_top = 390.0
+offset_right = 420.0
+offset_bottom = 690.0
+script = ExtResource("6_info")
+
+[node name="ExteriorControls" type="PanelContainer" parent="Overlay"]
+offset_left = 20.0
+offset_top = 140.0
+offset_right = 340.0
+offset_bottom = 380.0
+script = ExtResource("7_exterior")
+
 [node name="PackagePicker" type="FileDialog" parent="."]
 title = "Choose a vehicle content package folder"
 file_mode = 2
@@ -97,3 +113,9 @@ access = 2
 [connection signal="isolate_requested" from="Overlay/ComponentTree" to="ComponentManager" method="isolate_selected_assembly"]
 [connection signal="restore_isolation_requested" from="Overlay/ComponentTree" to="ComponentManager" method="restore_isolation"]
 [connection signal="package_ready" from="." to="ComponentManager" method="accept_package"]
+[connection signal="component_info_changed" from="ComponentManager" to="Overlay/ComponentInfoPanel" method="show_component_data"]
+[connection signal="top_level_assemblies_changed" from="ComponentManager" to="Overlay/ExteriorControls" method="set_top_level_assemblies"]
+[connection signal="exterior_visibility_changed" from="ComponentManager" to="Overlay/ExteriorControls" method="set_exterior_hidden"]
+[connection signal="explode_amount_changed" from="ComponentManager" to="Overlay/ExteriorControls" method="set_explode_amount"]
+[connection signal="exterior_visibility_requested" from="Overlay/ExteriorControls" to="ComponentManager" method="set_exterior_hidden"]
+[connection signal="explode_amount_requested" from="Overlay/ExteriorControls" to="ComponentManager" method="set_explode_amount"]

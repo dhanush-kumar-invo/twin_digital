@@ -60,6 +60,63 @@ func test_unknown_component_kind_is_rejected() -> void:
 	assert_string_contains("\n".join(result.errors), "kind: expected one of assembly, part, helper")
 
 
+func test_assembly_explode_metadata_accepts_direction_and_distance() -> void:
+	var result := ValidatorScript.new().validate_components_data({
+		"schema_version": 1,
+		"components": [{"id": "assembly", "name": "Assembly", "node_path": "Assembly", "kind": "assembly", "explode": {"direction": [1, 0, 0], "distance": 0.5}}]
+	})
+	assert_true(result.valid, "\n".join(result.errors))
+
+
+func test_explode_metadata_rejects_bad_direction_distance_and_non_assembly() -> void:
+	var result := ValidatorScript.new().validate_components_data({
+		"schema_version": 1,
+		"components": [{"id": "part", "name": "Part", "node_path": "Part", "kind": "part", "explode": {"direction": [0, false], "distance": -1}}]
+	})
+	assert_false(result.valid)
+	var message := "\n".join(result.errors)
+	assert_string_contains(message, "allowed only for an assembly")
+	assert_string_contains(message, "expected exactly 3 numbers")
+	assert_string_contains(message, "must be greater than zero")
+
+
+func test_component_kinds_follow_mesh_descendants_and_child_count() -> void:
+	var container := Node3D.new()
+	var wrapper := Node3D.new()
+	container.add_child(wrapper)
+	var lone_mesh := MeshInstance3D.new()
+	lone_mesh.mesh = BoxMesh.new()
+	wrapper.add_child(lone_mesh)
+	assert_eq(ValidatorScript.classify_component_node(wrapper), "helper")
+	assert_eq(ValidatorScript.classify_component_node(lone_mesh), "part")
+	var assembly := Node3D.new()
+	assembly.name = "AssemblyTest"
+	container.add_child(assembly)
+	var mesh_parent := Node3D.new()
+	mesh_parent.name = "MeshParent"
+	assembly.add_child(mesh_parent)
+	var mesh_a := MeshInstance3D.new()
+	mesh_a.name = "MeshA"
+	mesh_a.mesh = BoxMesh.new()
+	mesh_parent.add_child(mesh_a)
+	var mesh_b := MeshInstance3D.new()
+	mesh_b.name = "MeshB"
+	mesh_b.mesh = BoxMesh.new()
+	mesh_parent.add_child(mesh_b)
+	assert_eq(ValidatorScript.classify_component_node(assembly), "assembly", "Two mesh descendants classify as assembly even through one child.")
+	var multiple_children := Node3D.new()
+	multiple_children.add_child(Node3D.new())
+	multiple_children.add_child(Node3D.new())
+	assert_eq(ValidatorScript.classify_component_node(multiple_children), "assembly", "Multiple children classify as assembly even when they have no meshes.")
+	var mismatch := ValidatorScript.new().validate_component_structure(container, [
+		{"node_path": "AssemblyTest", "kind": "helper"}
+	])
+	assert_false(mismatch.valid)
+	assert_string_contains("\n".join(mismatch.errors), "expected 'assembly'")
+	container.free()
+	multiple_children.free()
+
+
 func test_demo_package_loads_from_its_folder() -> void:
 	var folder := ProjectSettings.globalize_path("res://content/demo-car")
 	var result: Dictionary = load("res://core/content_package_loader.gd").new().load_package(folder)
@@ -81,6 +138,21 @@ func test_open_car_package_passes_validator() -> void:
 		var counts := {"assembly": 0, "part": 0, "helper": 0}
 		for component in result.components:
 			counts[component.kind] += 1
-		assert_true(counts.assembly > 0)
-		assert_true(counts.part > 0)
-		assert_eq(counts.helper, 0, "The source model contains no structurally classified helper nodes.")
+		assert_eq(counts.assembly, 10)
+		assert_eq(counts.part, 249)
+		assert_eq(counts.helper, 267)
+
+
+func test_component_optional_metadata_types_and_paths_are_validated() -> void:
+	var valid_result := ValidatorScript.new().validate_components_data({
+		"schema_version": 1,
+		"components": [{"id": "metadata-part", "name": "Part", "node_path": "Part", "kind": "part", "category": "source category", "description": "approved source text", "reference_image": "images/part.png", "approver": "Reviewer", "approval_date": "2026-12-06"}]
+	})
+	assert_true(valid_result.valid, "\n".join(valid_result.errors))
+	var invalid_result := ValidatorScript.new().validate_components_data({
+		"schema_version": 1,
+		"components": [{"id": "metadata-part", "name": "Part", "node_path": "Part", "kind": "part", "reference_image": "../outside.png", "approver": "", "approval_date": "yesterday"}]
+	})
+	assert_false(invalid_result.valid)
+	assert_string_contains("\n".join(invalid_result.errors), "safe relative path")
+	assert_string_contains("\n".join(invalid_result.errors), "expected YYYY-MM-DD")

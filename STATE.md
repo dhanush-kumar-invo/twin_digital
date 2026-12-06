@@ -2,9 +2,9 @@
 
 ## Resume point
 
-- Current phase: Phase 2 (Asset checker CLI), complete locally. **VERIFIED** — `docs/evidence/phase2-tests.txt`, `docs/evidence/phase2-demo-car-audit.txt`, and `docs/evidence/phase2-open-car-audit.txt`.
-- Last completed step: the Godot 4.7.2 headless import completed, GUT passed 39/39 tests with 1,737 assertions, and the Start scene-transition integration check passed. Demo-car and open-car package audits both exited 0 with no hard errors. Phase 2 implementation commit: `2c29eb60b4b22afca9652a98816243a47b8fc0b2`. **VERIFIED** — evidence files above.
-- Next step: begin Phase 3 (exploded view and cutaway) after rereading the phase instructions, Resume point, and log tail. **UNVERIFIED**.
+- Current phase: Phase 3 (Exploded view and cutaway), complete locally. **VERIFIED** — `docs/evidence/phase3-tests.txt`, `docs/evidence/phase3-transform-restore.txt`, `docs/evidence/phase3-start.txt`, `docs/evidence/phase3-demo-car-audit.txt`, and `docs/evidence/phase3-open-car-audit.txt`.
+- Last completed step: Phase 3 added validated optional assembly explode vectors/distances, an animated explode slider, top-level exterior assembly selection/toggle, and Reset all restoration. GUT passed 46/46 tests with 1,768 assertions; the Start transition and headless transform integration check passed. The integration check restored all 526 mapped transforms within 0.00001 units. Phase 3 changes are not yet committed. **VERIFIED** — evidence files above.
+- Next step: begin Phase 4 (Lessons) after rereading the phase instructions, Resume point, and log tail. **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.
 
 Updated: 2026-12-07
@@ -12,8 +12,8 @@ Updated: 2026-12-07
 ## Current baseline
 
 - Godot 4.7.2 project for an offline generic vehicle viewer with swappable local packages. **VERIFIED** — `docs/evidence/phase0-godot-help.txt` and `docs/evidence/phase0-tests.txt`.
-- `content/demo-car` and `content/open-car` are present; open-car mappings and local loading are exercised by the test suite. **VERIFIED** — `docs/evidence/phase1-tests.txt`.
-- Package validation, structural component classification, package loading, information panel, camera, component tree, selection, visibility, and assembly isolation tests passed in the latest full local suite. **VERIFIED** — `docs/evidence/phase1-tests.txt`.
+- `content/demo-car` and `content/open-car` are present; open-car mappings and local loading are exercised by the test suite and package auditor. **VERIFIED** — `docs/evidence/phase3-tests.txt`, `docs/evidence/phase3-demo-car-audit.txt`, and `docs/evidence/phase3-open-car-audit.txt`.
+- Package validation, package loading, information panel, camera, component tree, selection, visibility, isolation, assembly explosion and exterior hiding passed the latest GUT suite. **VERIFIED** — `docs/evidence/phase3-tests.txt`.
 - The requirements document remains marked Draft because the PDS wording source is not confirmed as the original PDF page. **VERIFIED** — `docs/evidence/step0-docs-read.txt`.
 
 ## Current work

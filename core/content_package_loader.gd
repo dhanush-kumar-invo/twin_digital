@@ -43,6 +43,8 @@ func load_package(folder_path: String) -> Dictionary:
 		for mapped_path in mapped_paths.keys():
 			if not model_paths.has(String(mapped_path)):
 				mapping_errors.append("components.json: component node path '%s' does not resolve to a model node." % mapped_path)
+	var structure_validation: Dictionary = ValidatorScript.new().validate_component_structure(model_root, validation.components)
+	mapping_errors.append_array(structure_validation.errors)
 	if not mapping_errors.is_empty():
 		model_root.free()
 		return {"ok": false, "errors": mapping_errors}
@@ -52,6 +54,7 @@ func load_package(folder_path: String) -> Dictionary:
 		"errors": [],
 		"manifest": validation.manifest,
 		"components": validation.components,
+		"folder": folder_path,
 		"model": model_root
 	}
 
