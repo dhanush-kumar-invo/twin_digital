@@ -3,7 +3,7 @@
 ## Resume point
 
 - Current phase: Phase 2 (Asset checker CLI), complete locally. **VERIFIED** — `docs/evidence/phase2-tests.txt`, `docs/evidence/phase2-demo-car-audit.txt`, and `docs/evidence/phase2-open-car-audit.txt`.
-- Last completed step: the Godot 4.7.2 headless import completed, GUT passed 39/39 tests with 1,737 assertions, and the Start scene-transition integration check passed. Demo-car and open-car package audits both exited 0 with no hard errors. Phase 2 changes are not yet committed. **VERIFIED** — evidence files above.
+- Last completed step: the Godot 4.7.2 headless import completed, GUT passed 39/39 tests with 1,737 assertions, and the Start scene-transition integration check passed. Demo-car and open-car package audits both exited 0 with no hard errors. Phase 2 implementation commit: `2c29eb60b4b22afca9652a98816243a47b8fc0b2`. **VERIFIED** — evidence files above.
 - Next step: begin Phase 3 (exploded view and cutaway) after rereading the phase instructions, Resume point, and log tail. **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.
 
