@@ -35,3 +35,15 @@ Command: git push origin HEAD:refs/heads/overnight-build.
 Result: push exit code 0; remote created branch overnight-build. CI is UNVERIFIED because gh is not installed and the brief prohibits other network reads.
 Evidence: docs/evidence/phase0-push.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/permissions.txt.
 Commit: push includes 6a5be7561995cb4c208cdfab9e379a8417aa66f4 and 184820f48852f592cd61ec612fe1844bf56dfcae.
+[2026-12-07 01:44:37 +05:30] Phase 0 push-evidence commit recorded.
+Changed: committed the successful branch-push output and updated Resume point.
+Commands: git add -- STATE.md docs/overnight-log.md docs/evidence/phase0-push.txt; git commit --only -m "phase 0: record branch push result" -- <listed paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit 776673f65779bece3d7b3ff3e1f36f9dd3b73443 on overnight-build. Remote CI remains UNVERIFIED because gh is absent.
+Evidence: docs/evidence/phase0-push.txt.
+Commit: 776673f65779bece3d7b3ff3e1f36f9dd3b73443.
+[2026-12-07 02:03:58 +05:30] Phase 1 — uncapped OpenGL Compatibility measurements completed.
+Changed: the measurement runner now starts and waits for the selected executable, disables Godot VSync and frame caps, and reports adapter, VSync mode, max FPS, memory and rendering counters. Performance documentation now records the confirmed NVIDIA and AMD OpenGL runs; REQ-014 traceability points to the measurements and remains unverified against unspecified target hardware.
+Commands: Godot help confirmed --disable-vsync and --max-fps 0; the Windows per-app preference was set to GpuPreference=2; for NVIDIA and GpuPreference=1; for AMD; pwsh tools/measure_open_car_windowed.ps1; pwsh scripts/run_tests.ps1.
+Result: VERIFIED. Godot startup named NVIDIA GeForce RTX 3060 Laptop GPU and AMD Radeon(TM) Graphics. Both reported VSync mode 0 and Engine max FPS 0. Frame values are in docs/performance.md. TIME_PROCESS discrepancy remains UNKNOWN and marked unreliable. Full suite: 32/32 GUT tests, 1,704 assertions, plus Start transition PASS.
+Evidence: docs/evidence/phase1-settings-and-machine.txt; docs/evidence/phase1-nvidia-run.txt; docs/evidence/phase1-amd-run.txt; docs/evidence/phase1-tests.txt.
+Commit: pending.

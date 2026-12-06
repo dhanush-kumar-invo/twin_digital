@@ -2,28 +2,29 @@
 
 ## Resume point
 
-- Current phase: Phase 1 (Honest performance), not started. **UNVERIFIED**.
-- Last completed step: Phase 0 inspected the CI workflow and ran the local suite: 32/32 GUT tests passed with 1,704 assertions, followed by a passing Start transition check. The branch push succeeded. **VERIFIED** — see `docs/evidence/phase0-workflow-inspection.txt`, `docs/evidence/phase0-tests.txt`, and `docs/evidence/phase0-push.txt`; commits `6a5be7561995cb4c208cdfab9e379a8417aa66f4` and `184820f48852f592cd61ec612fe1844bf56dfcae`.
-- Next step: disable vsync/frame caps for the measurement harness and run the project's OpenGL Compatibility renderer on both GPUs, capturing the adapter identity from Godot. **UNVERIFIED**.
-- Open blockers: `gh` is not installed. **BLOCKED** — the CI run triggered by the branch push cannot be read with available local tooling; report it as unverified.
+- Current phase: Phase 2 (Asset checker CLI), not started. **UNVERIFIED**.
+- Last completed step: Phase 1 measured open-car with Godot 4.7.2 `gl_compatibility` on NVIDIA and AMD, with Godot VSync disabled and `max_fps=0`; Godot startup output confirmed both adapters. The full test script passed 32/32 GUT tests with 1,704 assertions and the Start transition check. **VERIFIED** — see `docs/evidence/phase1-nvidia-run.txt`, `docs/evidence/phase1-amd-run.txt`, and `docs/evidence/phase1-tests.txt`.
+- Next step: implement the package audit CLI, add fixture tests for each requested check, and include both content packages in CI. **UNVERIFIED**.
+- Open blockers: the CI workflow run from the branch push is **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`.
 
 Updated: 2026-12-07
 
 ## Current baseline
 
-- Godot 4.7.2 project for an offline generic vehicle viewer with swappable local packages.
-- `content/demo-car` is the display-only demo package; `content/open-car` contains the Miata GLB, attribution, and model-derived component mappings.
-- Package loading, structural component classification, a data-driven information panel, a damped camera controller, component tree, manager-mediated selection and visibility, and assembly isolation are present. `content/open-car` currently classifies as 10 assemblies, 249 parts, and 267 helpers. The latest local GUT suite reports 32/32 tests passing with 1,704 assertions, followed by a passing Start scene-transition check. CI has not been run.
-- `docs/requirements.md` remains marked Draft because the PDS wording source has not been confirmed as the original PDF.
+- Godot 4.7.2 project for an offline generic vehicle viewer with swappable local packages. **VERIFIED** — `docs/evidence/phase0-godot-help.txt` and `docs/evidence/phase0-tests.txt`.
+- `content/demo-car` and `content/open-car` are present; open-car mappings and local loading are exercised by the test suite. **VERIFIED** — `docs/evidence/phase1-tests.txt`.
+- Package validation, structural component classification, package loading, information panel, camera, component tree, selection, visibility, and assembly isolation tests passed in the latest full local suite. **VERIFIED** — `docs/evidence/phase1-tests.txt`.
+- The requirements document remains marked Draft because the PDS wording source is not confirmed as the original PDF page. **VERIFIED** — `docs/evidence/step0-docs-read.txt`.
 
 ## Current work
 
-Component `kind` validation from node structure, single-child meshless wrapper collapse in the component tree, the components.json-driven information panel, measurement tooling, tests, and traceability are implemented. No exploded view, lessons, or video features are in scope.
-
-`docs/performance.md` records headless load measurements for both packages, a strictly windowed `gl_compatibility` baseline, and a windowed open-car run explicitly forced onto `AMD Radeon(TM) Graphics` with Godot 4.7.2 `--rendering-method forward_plus --gpu-index 1` (Vulkan). The AMD run captured 10 seconds idle and 10 seconds scripted orbit, callback frame intervals, draw calls, primitives, adapter identity, and Godot static-memory counters. Godot did not expose whole-process RSS/private bytes through the captured monitors; those were not measured separately. The `Performance.TIME_PROCESS` averages exceed the callback interval averages; the cause could not be determined, so those monitor figures are documented as unreliable. A Windows per-application Power saving preference was tried with the OpenGL executable but selected the NVIDIA GPU; that temporary preference was removed. No optimization was performed.
+- The windowed measurement tool disables VSync and frame caps, records renderer/adapter identity, and captures 10 seconds idle plus 10 seconds scripted orbit. **VERIFIED** — `docs/evidence/phase1-nvidia-run.txt` and `docs/evidence/phase1-amd-run.txt`.
+- `docs/performance.md` records the NVIDIA and AMD OpenGL Compatibility results and machine details. **VERIFIED** — raw outputs in `docs/evidence/phase1-nvidia-run.txt`, `docs/evidence/phase1-amd-run.txt`, and `docs/evidence/phase1-settings-and-machine.txt`.
+- Godot did not capture whole-process RSS/private bytes; only Godot allocator counters are recorded. **VERIFIED** — measurement JSON in both Phase 1 output files.
+- The `TIME_PROCESS` monitor exceeds callback interval averages, and its cause could not be determined. The figure is marked **UNKNOWN** and unreliable in `docs/performance.md`.
 
 ## Verification note
 
-Inspecting or editing the GitHub Actions workflow does not establish that CI has executed. Report CI status as unrun unless a workflow result is directly available.
-
-The workflow checks out submodules recursively. Its test script performs `godot --headless --editor --path <project> --quit` before launching GUT, so local GLB imports (including embedded textures) are generated before test execution. The workflow itself has not been run in this task.
+- The workflow checks out submodules recursively, configures Godot 4.7.2, and runs a headless editor import before GUT. **VERIFIED by inspection** — `docs/evidence/phase0-workflow-inspection.txt`.
+- The local test runner completed successfully. **VERIFIED** — `docs/evidence/phase1-tests.txt`.
+- GitHub Actions execution after pushing `overnight-build` is **UNVERIFIED** because `gh` is absent and no run log was accessible using the approved tools; see `docs/evidence/phase0-push.txt` and `docs/evidence/permissions.txt`.

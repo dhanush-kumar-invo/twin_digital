@@ -1,0 +1,87 @@
+HARD RULES
+HARD RULES
+1. Never push to main. Never force push. Never rewrite history. Never delete
+   branches.
+2. Never delete, skip, loosen or weaken a test to make it pass. Fix the code, or
+   record BLOCKED.
+3. Never modify content/open-car/model.glb or incoming files.
+4. No network access except git push and gh reads. No API keys, no Higgsfield,
+   no video generation, no VR or OpenXR work. Do not read or write .env files.
+5. No new third party dependency unless it is MIT, BSD, Apache 2.0 or CC0, and
+   record it in docs/dependencies.md with its licence and source.
+6. Stay inside the phases. No extra features.
+7. Small commits, one per logical step, message format "phase N: what".
+8. Run the full test suite after every phase and save the raw output.
+9. Failure limit: three genuine attempts per problem, then log BLOCKED with the
+   error text, leave the code in a clean working state, and move on. Timebox
+   each phase to about 90 minutes.
+
+
+PHASE 1
+Phase 1: Honest performance
+Goal: remove the vsync artefact. Earlier frame intervals were about 6.05 ms on
+two different GPUs, which looks like a 165 Hz refresh cap.
+1. Find a way to disable vsync and any frame cap for the measurement run
+   (confirm the flag or setting by godot --help or a project setting test; do not
+   guess).
+2. Re measure open-car windowed, with the project's own renderer (OpenGL
+   Compatibility), on the NVIDIA GPU and on the AMD GPU. Record exactly how each
+   GPU was selected and prove it from Godot's startup output.
+3. Record frame time average, p95 and max, draw calls, primitives and memory
+   counters, plus the machine spec, in docs/performance.md. Replace the
+   unreliable figures. Explain the Engine process discrepancy, or keep it marked
+   UNKNOWN.
+Done when: both GPUs have results in docs/performance.md with evidence files,
+and the vsync question is answered.
+
+
+RESUME POINT
+## Resume point
+
+- Current phase: Phase 1 (Honest performance), not started. **UNVERIFIED**.
+- Last completed step: Phase 0 inspected the CI workflow and ran the local suite: 32/32 GUT tests passed with 1,704 assertions, followed by a passing Start transition check. The branch push succeeded. **VERIFIED locally** — see `docs/evidence/phase0-workflow-inspection.txt`, `docs/evidence/phase0-tests.txt`, and `docs/evidence/phase0-push.txt`; commits `776673f65779bece3d7b3ff3e1f36f9dd3b73443`, `6a5be7561995cb4c208cdfab9e379a8417aa66f4`, and `184820f48852f592cd61ec612fe1844bf56dfcae`. The remote CI result is **UNVERIFIED**.
+- Next step: disable vsync/frame caps for the measurement harness and run the project's OpenGL Compatibility renderer on both GPUs, capturing the adapter identity from Godot. **UNVERIFIED**.
+- Open blockers: `gh` is not installed. **BLOCKED** — the CI run triggered by the branch push cannot be read with available local tooling; report it as unverified.
+
+
+LAST 40 LOG LINES
+Started: 2026-12-07 (Asia/Calcutta). Permissions approved: all listed permissions. Initial verbatim brief saved to docs/overnight-brief.md before other work.
+
+[2026-12-07 01:37:22 +05:30] Step 0 — preserve brief and establish working branch.
+Changed: copied the attached brief verbatim; created append-only log and evidence folder; recorded permissions and doc-read evidence; cleared stale merge-operation metadata without changing index/worktree diffs; created branch overnight-build from main.
+Commands: Copy-Item attachment to docs/overnight-brief.md; harmless PowerShell/Python/Godot/Git permission checks; git merge --quit; git switch -c overnight-build main.
+Result: VERIFIED. Godot 4.7.2, Python 3.13.0a6 and PowerShell 7.7.0 ran; branch points to the same base commit as main; gh is absent. The pre-existing staged README and all unstaged changes were preserved.
+Evidence: docs/evidence/permissions.txt; docs/evidence/step0-branch.txt; docs/evidence/step0-docs-read.txt.
+Commit: pending.
+[2026-12-07 01:38:11 +05:30] Step 0 commit recorded.
+Changed: committed the brief preservation, permission checks, initial documentation read evidence, branch evidence, and Resume point.
+Commands: git add -- STATE.md docs/overnight-brief.md docs/overnight-log.md docs/evidence; git commit --only -m "phase 0: preserve brief and establish evidence" -- <listed Step 0 paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build; the pre-existing staged README remained staged and was not included.
+Evidence: docs/evidence/permissions.txt; docs/evidence/step0-branch.txt; docs/evidence/step0-docs-read.txt.
+Commit: 184820f48852f592cd61ec612fe1844bf56dfcae.
+[2026-12-07 01:41:47 +05:30] Phase 0 — CI workflow inspected and local suite run.
+Changed: no workflow change was needed. The existing workflow uses recursive submodule checkout, sets up Godot 4.7.2 with export templates, and calls scripts/run_tests.ps1, which runs a headless editor import before GUT and the Start scene-transition integration check.
+Commands: Godot 4.7.2 console executable --help; pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <discovered Godot 4.7.2 console executable>; read .github/workflows/ci.yml, scripts/run_tests.ps1, scripts/prepare_gut.ps1, .gitmodules, and git submodule status.
+Result: VERIFIED locally. 32/32 GUT tests passed with 1,704 assertions; Start transition printed PASS. CI remains UNVERIFIED because gh is absent; no workflow run could be read. Branch push is pending.
+Evidence: docs/evidence/phase0-start.txt; docs/evidence/phase0-godot-help.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/phase0-tests.txt.
+Commit: pending.
+
+Correction to the Step 0 entry above: the pending commit was completed as 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build.
+[2026-12-07 01:42:29 +05:30] Phase 0 evidence commit recorded.
+Changed: committed local workflow inspection, confirmed Godot CLI flags, full test output, and Phase 0 Resume point.
+Commands: git add -- <Phase 0 evidence>; git commit --only -m "phase 0: verify workflow and local suite" -- <Phase 0 paths>; git rev-parse HEAD.
+Result: VERIFIED locally. Commit 6a5be7561995cb4c208cdfab9e379a8417aa66f4 on overnight-build. Workflow run observation remains UNVERIFIED because gh is absent.
+Evidence: docs/evidence/phase0-tests.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/phase0-godot-help.txt.
+Commit: 6a5be7561995cb4c208cdfab9e379a8417aa66f4.
+[2026-12-07 01:44:11 +05:30] Phase 0 — branch pushed; CI run not observable.
+Changed: pushed overnight-build to origin after Phase 0 local verification. No workflow file correction was needed because inspection confirmed the required configuration.
+Command: git push origin HEAD:refs/heads/overnight-build.
+Result: push exit code 0; remote created branch overnight-build. CI is UNVERIFIED because gh is not installed and the brief prohibits other network reads.
+Evidence: docs/evidence/phase0-push.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/permissions.txt.
+Commit: push includes 6a5be7561995cb4c208cdfab9e379a8417aa66f4 and 184820f48852f592cd61ec612fe1844bf56dfcae.
+[2026-12-07 01:44:37 +05:30] Phase 0 push-evidence commit recorded.
+Changed: committed the successful branch-push output and updated Resume point.
+Commands: git add -- STATE.md docs/overnight-log.md docs/evidence/phase0-push.txt; git commit --only -m "phase 0: record branch push result" -- <listed paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit 776673f65779bece3d7b3ff3e1f36f9dd3b73443 on overnight-build. Remote CI remains UNVERIFIED because gh is absent.
+Evidence: docs/evidence/phase0-push.txt.
+Commit: 776673f65779bece3d7b3ff3e1f36f9dd3b73443.

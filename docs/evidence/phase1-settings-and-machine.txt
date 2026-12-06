@@ -1,0 +1,29 @@
+COMMANDS: Godot_v4.7.2-stable_win64.exe --help; rg -n "vsync|max_fps|fps" project.godot scripts tools viewer; Get-CimInstance Win32_OperatingSystem,Win32_ComputerSystem,Win32_Processor,Win32_VideoController; inspect UserGpuPreferences for Godot exe.
+=== Confirmed Godot help flags (from saved Godot 4.7.2 --help output) ===
+  [92m                                   [0m  [90m--disable-vsync can speed up movie writing but makes interaction more difficult.
+  [92m--max-fps [95m<fps>[0m                   [1;92mR[0m  Set a maximum number of frames per second rendered (can be used to limit power usage). A value of 0 results in unlimited framerate.
+  [92m--frame-delay [95m<ms>[0m                [1;92mR[0m  Simulate high CPU load (delay each frame by <ms> milliseconds). Do not use as a FPS limiter; use --max-fps instead.
+  [92m--disable-vsync                   [1;92mR[0m  Forces disabling of vertical synchronization, even if enabled in the project settings. Does not override driver-level V-Sync enforcement.
+=== Project/script cap search ===
+rg exit code: 0
+tools\measure_open_car_windowed.ps1:17:	"--disable-vsync",
+tools\measure_open_car_windowed.ps1:18:	"--max-fps", "0",
+tools\measure_open_car_windowed.ps1:78:"VSync mode: $($Measurement.vsync_mode) (0 = disabled); Engine maximum FPS: $($Measurement.engine_max_fps) (0 = unlimited)"
+tools\measure_package.gd:86:		"vsync_mode": DisplayServer.window_get_vsync_mode() if windowed else null,
+tools\measure_package.gd:87:		"engine_max_fps": Engine.max_fps,
+=== Machine ===
+OS: Microsoft Windows 11 Home Single Language (build 26200)
+System: LENOVO 82JU
+CPU: AMD Ryzen 7 5800H with Radeon Graphics
+LogicalProcessors: 16
+RAM_GiB: 13.86
+GPU controllers:
+
+Name                               DriverVersion PNPDeviceID
+----                               ------------- -----------
+NVIDIA GeForce RTX 3060 Laptop GPU 31.0.15.4630  PCI\VEN_10DE&DEV_2560&SUBSYS_3A8017AA&REV_A1\4&2CAE475F&0&0009
+AMD Radeon(TM) Graphics            31.0.12044.3  PCI\VEN_1002&DEV_1638&SUBSYS_3A8017AA&REV_C5\4&1185D5E4&0&0041
+
+
+=== Post-run graphics preference ===
+No per-app value remains for the standard Godot executable.
