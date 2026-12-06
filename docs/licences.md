@@ -10,6 +10,7 @@ This inventory records licence evidence available in the repository as of 2026-1
 | GUT | 9.7.1 pinned submodule; development tests only | MIT | `vendor/Gut/addons/gut/LICENSE.md`; pin and role in `docs/dependencies.md` | VERIFIED from repository files |
 | `actions/checkout` | v4; CI checkout and recursive submodules | MIT per `docs/dependencies.md` | `.github/workflows/ci.yml`, `docs/dependencies.md` | **UNKNOWN** independently; official licence source not inspected |
 | `chickensoft-games/setup-godot` | v2; CI Godot setup | MIT per `docs/dependencies.md` | `.github/workflows/ci.yml`, `docs/dependencies.md` | **UNKNOWN** independently; official licence source not inspected |
+| Git | Local source control and approved branch push | **UNKNOWN** in this repository; local executable licence was not inspected | Local tool availability and branch operations recorded in `docs/evidence/permissions.txt` | **UNKNOWN** |
 
 GUT includes an update detector implementation (`vendor/Gut/addons/gut/update_detector.gd`) with HTTP-related code. GUT is development-only and is copied to the local `addons/gut` directory for tests; the application does not call it. The workflow does not install runtime services. See [network audit](network-audit.md).
 

@@ -29,6 +29,13 @@ Result: export **BLOCKED** with exit code 1 because the matching Windows templat
 Evidence: docs/evidence/phase7-release-check.txt; docs/evidence/phase7-export-attempt.txt; docs/evidence/phase7-tests.txt.
 Commit: `d079e148889cd4d925b08c871b3ad4d261db8aef` on `overnight-build`.
 
+[2026-12-07 03:28:26 +05:30] Phase 8 — final local verification and traceability rebuild completed.
+Changed: reran the full runner, directly audited demo-car, open-car, and test-assembly; rebuilt the requirement verification table for all 34 IDs; checked evidence paths and markdown links; added a generic/content boundary inspection record; added Git to the licence inventory as UNKNOWN; wrote the final report at the top of STATE.md.
+Commands: `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; Godot 4.7.2 headless `tools/audit_package.gd` for each of the three package folders; PowerShell REQ-ID/evidence reference comparison; local Markdown-link check; `git diff --check`.
+Result: VERIFIED locally. GUT 57/57 tests, 1,808 assertions; Start transition and 526 mapped transform restoration integration checks passed; runner exit 0. Each package audit result PASS and exit 0. Traceability contains 34/34 requirement rows; all cited evidence exists; documentation links resolve; diff check exit 0. CI run remains UNVERIFIED; export and installer remain BLOCKED.
+Evidence: `docs/evidence/phase8-tests-and-audits.txt`; `docs/evidence/phase8-doc-review.txt`; `docs/evidence/phase8-generic-boundary-inspection.txt`.
+Commit: pending.
+
 Correction to the Step 0 entry above: the pending commit was completed as 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build.
 [2026-12-07 01:42:29 +05:30] Phase 0 evidence commit recorded.
 Changed: committed local workflow inspection, confirmed Godot CLI flags, full test output, and Phase 0 Resume point.
