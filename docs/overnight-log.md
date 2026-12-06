@@ -83,3 +83,9 @@ Commands: Python structural generation script at .godot/generate_open_car_lesson
 Result: VERIFIED. Final GUT run passed 55/55 tests with 1,796 assertions; the full runner exited 0 and both lesson JSON files parsed. Attempts 1 and 2 failed before fixes: attempt 1 reported an uninferable lessons_path type and a stale queued UI label; attempt 2 rejected the JSON numeric schema version as non-integer. These were corrected and the third run passed. Lesson media paths are validated as safe relative strings but ignored by the player.
 Evidence: docs/evidence/phase4-lessons-generated.txt; docs/evidence/phase4-tests-attempt1.txt; docs/evidence/phase4-tests-attempt2.txt; docs/evidence/phase4-tests-attempt3.txt; docs/evidence/phase4-tests.txt; docs/evidence/phase4-runner.txt.
 Commit: pending.
+[2026-12-07 02:47:55 +05:30] Phase 4 implementation commit recorded.
+Changed: committed the lesson schema, validator, open-car sample lesson package data, lesson library/player UI, camera focus wiring, requirements/traceability updates, and raw test evidence including failed attempts and the passing rerun.
+Commands: git commit --only -m "phase 4: add package lessons and tour player" -- <Phase 4 paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit 3b3fce76a70c02a6ef2d224371158ed075548218 on overnight-build.
+Evidence: docs/evidence/phase4-tests.txt; docs/evidence/phase4-runner.txt.
+Commit: 3b3fce76a70c02a6ef2d224371158ed075548218.

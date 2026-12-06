@@ -3,7 +3,7 @@
 ## Resume point
 
 - Current phase: Phase 4 (Lessons), complete locally. **VERIFIED** — `docs/evidence/phase4-tests.txt` and `docs/evidence/phase4-runner.txt`.
-- Last completed step: optional `lessons.json` schema/validation and package loading are implemented. Open-car lessons use only model-derived names and component IDs; the lesson library/player selects components and derives camera focus from component bounds. GUT passed 55/55 tests with 1,796 assertions; the full test runner exited 0. Phase 4 changes are not yet committed. **VERIFIED** — evidence files above.
+- Last completed step: optional `lessons.json` schema/validation and package loading are implemented. Open-car lessons use only model-derived names and component IDs; the lesson library/player selects components and derives camera focus from component bounds. GUT passed 55/55 tests with 1,796 assertions; the full test runner exited 0. Phase 4 commit: `3b3fce76a70c02a6ef2d224371158ed075548218`. **VERIFIED** — evidence files above.
 - Next step: begin Phase 5 (Second package) after rereading the phase instructions, Resume point, and log tail. **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.
 
