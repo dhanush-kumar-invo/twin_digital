@@ -71,3 +71,9 @@ Commands: Godot 4.7.2 headless editor import; GUT command --headless --path . --
 Result: VERIFIED locally. GUT 46/46 passed with 1,768 assertions; full test runner exit code 0; Start transition PASS; the headless integration check restored 526 mapped transforms within 0.00001 units (maximum reported axis error 0.000000434); both package audits exited 0. No model files were changed. A physical cutaway plane/shader is not implemented; the tested internal view mechanism is exterior assembly hiding.
 Evidence: docs/evidence/phase3-tests.txt; docs/evidence/phase3-runner.txt; docs/evidence/phase3-transform-restore.txt; docs/evidence/phase3-start.txt; docs/evidence/phase3-demo-car-audit.txt; docs/evidence/phase3-open-car-audit.txt.
 Commit: pending.
+[2026-12-07 02:35:34 +05:30] Phase 3 implementation commit recorded.
+Changed: committed explode metadata validation, reversible animated transforms, exterior visibility controls, docs, tests, and evidence. The commit also includes the already-dirty viewer/package mapping and information-panel foundation required by the integrated project.
+Commands: git commit --only -m "phase 3: add exploded view and exterior controls" -- <Phase 3 paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit 039e9ccf4d521baa7fc7d19d79348d175a87ca23 on overnight-build.
+Evidence: docs/evidence/phase3-tests.txt; docs/evidence/phase3-transform-restore.txt.
+Commit: 039e9ccf4d521baa7fc7d19d79348d175a87ca23.
