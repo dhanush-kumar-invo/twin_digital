@@ -20,6 +20,13 @@ Changed: no workflow change was needed. The existing workflow uses recursive sub
 Commands: Godot 4.7.2 console executable --help; pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <discovered Godot 4.7.2 console executable>; read .github/workflows/ci.yml, scripts/run_tests.ps1, scripts/prepare_gut.ps1, .gitmodules, and git submodule status.
 Result: VERIFIED locally. 32/32 GUT tests passed with 1,704 assertions; Start transition printed PASS. CI remains UNVERIFIED because gh is absent; no workflow run could be read. Branch push is pending.
 Evidence: docs/evidence/phase0-start.txt; docs/evidence/phase0-godot-help.txt; docs/evidence/phase0-workflow-inspection.txt; docs/evidence/phase0-tests.txt.
+Commit: `e208db49edd8619a4e641d7cfee1a7593e2360cb` on `overnight-build`.
+
+[2026-12-07 03:19:39 +05:30] Phase 7 — release preparation evidence and version metadata completed locally.
+Changed: added project version 0.1.0 to the main-menu display with a smoke test, added CHANGELOG.md, and wrote draft portable ZIP/manual export-template instructions. The export template check found no files in the Godot 4.7.2 template directory; a real Windows export attempt failed due to missing debug/release templates. Checked installer compiler commands and standard install paths; none were found.
+Commands: Godot 4.7.2 `--headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe`; PowerShell template-root and installer-tool checks; `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; `git diff --check`.
+Result: export **BLOCKED** with exit code 1 because the matching Windows templates were absent; no output executable was produced. Installer **BLOCKED** because no installer compiler was installed. GUT passed 57/57 tests with 1,808 assertions; Start transition and transform-restoration integration checks passed; full runner exit 0. Version label test passed. **VERIFIED** locally for these observations.
+Evidence: docs/evidence/phase7-release-check.txt; docs/evidence/phase7-export-attempt.txt; docs/evidence/phase7-tests.txt.
 Commit: pending.
 
 Correction to the Step 0 entry above: the pending commit was completed as 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build.

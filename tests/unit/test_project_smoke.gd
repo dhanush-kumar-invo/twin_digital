@@ -9,6 +9,12 @@ func test_menu_start_action_is_wired_to_loadable_viewer() -> void:
 	assert_not_null(load("res://scenes/viewer.tscn"))
 
 
+func test_main_menu_displays_configured_project_version() -> void:
+	var menu: Control = (load("res://scenes/main_menu.tscn") as PackedScene).instantiate()
+	add_child_autofree(menu)
+	assert_eq(menu.get_node("VersionLabel").text, "Version 0.1.0")
+
+
 func test_viewer_has_a_folder_picker_for_runtime_packages() -> void:
 	var viewer: Node3D = (load("res://scenes/viewer.tscn") as PackedScene).instantiate()
 	add_child_autofree(viewer)

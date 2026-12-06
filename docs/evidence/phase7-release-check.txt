@@ -1,0 +1,6 @@
+COMMAND: $root=Join-Path $env:APPDATA 'Godot\export_templates'; $dir=Join-Path $root '4.7.2.stable'; Get-ChildItem -LiteralPath $root -Recurse -File; Test-Path $dir\windows_release_x86_64.exe; Test-Path $dir\windows_debug_x86_64.exe
+ROOT: C:\Users\Dhanush Kumar S\AppData\Roaming\Godot\export_templates
+TEMPLATE FILES:
+(none)
+EXPECTED RELEASE TEMPLATE: False
+EXPECTED DEBUG TEMPLATE: False
