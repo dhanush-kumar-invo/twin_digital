@@ -29,26 +29,26 @@ excluding regenerated `.import` sidecars and the size report itself)
 32,540,750 bytes; and scripts 2,062 bytes. Source file counts and byte totals
 are in `docs/evidence/phase14-export-content-sizes.txt`.
 
-The final export log contains one duplicate-UID warning for
-`content/open-car/model.glb` and its local verification copy at
-`build/windows/open-car/model.glb`. No excluded source category was stored in
-the PCK. An earlier filtered trial was 21,599,988 bytes, versus 16,690,740
-bytes for the final export. The two logs list the same 74 resource paths; the
-size difference's cause is undetermined. The reported final size is from the
-export after the complete PNG/cache delete-and-reimport check. Comparison output
-is in `docs/evidence/phase14-export-compare.txt`.
+The final export log recorded duplicate-UID warnings while the verification
+copy was under `build/windows/open-car`. That generated copy has since been
+moved outside the repository to `C:\dev\twin-runtime-test\open-car`; a fresh
+headless editor scan after the move reported zero duplicate-UID warnings. No
+excluded source category was stored in the PCK. An earlier filtered trial was
+21,599,988 bytes, versus 16,690,740 bytes for the final export. The two logs
+list the same 74 resource paths; the size difference's cause is **UNKNOWN**.
+See `docs/pck-size-investigation.md` and its evidence.
 
 ## Runtime-selected packages
 
 The package picker uses a filesystem folder dialog and passes the selected
-directory to `ContentPackageLoader`. A copy of `content/open-car` placed beside
-the intended executable location was loaded by the same loader through
-`tools/verify_external_package.gd`; output is in
-`docs/evidence/phase14-external-package.txt`. This verifies the loader with an
-adjacent external package in the editor project process. The exported Windows
+directory to `ContentPackageLoader`. A copy of `content/open-car` placed outside
+the project was loaded by the same loader through
+`tools/verify_external_package.gd`; exact output is in
+`docs/evidence/phase15-external-package.txt`. This verifies the loader with an
+external package in the editor project process. The exported Windows
 executable could not be produced locally because the Godot 4.7.2 Windows
 debug and release export templates are not installed, so the packaged
-executable's runtime behavior remains unverified here.
+executable's runtime behavior remains **UNVERIFIED** here.
 
 ## Generated PNG import data
 

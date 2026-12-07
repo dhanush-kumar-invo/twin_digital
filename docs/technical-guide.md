@@ -26,6 +26,8 @@ The locally used engine version and complete test evidence are recorded in `docs
 
 `.github/workflows/ci.yml` configures recursive submodule checkout, Godot 4.7.2 setup, test execution, package audits and a Windows Desktop release export. A GitHub workflow run and Windows export have **not** been observed in this review; CI status is **UNVERIFIED**. The workflow configuration is not proof that an installer exists. No clean-machine install verification is recorded.
 
+The application supports a verification-only smoke mode. See `docs/windows-smoke-test.md` for exact arguments and exit behavior. The source-project headless test passed locally; the exported executable remains **UNVERIFIED** until CI output and the portable archive are reviewed.
+
 ## Offline and network boundary
 
 The application source static scan found no network-related call tokens in the inventoried runtime scripts, and one local Godot process snapshot observed no TCP/UDP endpoint. These bounded checks do not establish machine-wide inactivity; see `docs/network-audit.md`. GUT's update-detector code is development-only. The certificate-store warning's exact text/cause is unavailable and marked **UNKNOWN**.

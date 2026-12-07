@@ -1,0 +1,238 @@
+COMMAND: pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe"
+Prepared GUT from the pinned vendor/Gut submodule.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [C:/dev/vehicle-twin/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/unit/test_about_panel.gd
+* test_about_panel_shows_version_attribution_licence_and_content_status
+* test_about_panel_reports_missing_package_attribution_file
+2/2 passed.
+
+
+res://tests/unit/test_component_curation_importer.gd
+* test_valid_row_imports_only_listed_component_and_preserves_focus_groups
+* test_unknown_component_id_is_rejected
+* test_blank_description_is_rejected
+* test_blank_source_url_is_rejected
+* test_blank_approver_is_rejected
+* test_malformed_or_impossible_approval_date_is_rejected
+* test_approved_entry_requires_explicit_overwrite_flag
+* test_wrong_node_name_and_duplicate_csv_ids_are_rejected
+8/8 passed.
+
+
+res://tests/unit/test_component_info_panel.gd
+* test_pending_description_shows_no_approved_data_state
+* test_approved_metadata_displays_only_component_json_values
+* test_missing_component_entry_shows_empty_data_state
+* test_package_status_has_a_visible_banner
+* test_selection_id_and_node_path_are_visible_and_id_can_be_copied
+* test_copy_button_is_disabled_without_a_selected_component_id
+* test_reference_image_is_loaded_only_from_package_relative_path
+7/7 passed.
+
+
+res://tests/unit/test_component_manager.gd
+* test_tree_data_is_nested_and_preserves_structural_kinds
+* test_selected_tree_item_expands_ancestors_and_scrolls_into_visible_rows
+* test_tree_hides_helpers_until_toggled_and_filters_search
+* test_tree_uses_approved_display_name_and_filters_to_approved_entries
+* test_selection_highlights_and_clear_restores_original_overlay
+* test_visibility_show_all_and_reset_restore_original_state
+* test_isolation_and_restore_preserve_visibility
+* test_explode_moves_assemblies_and_reset_restores_exact_transforms
+* test_exterior_toggle_hides_selected_top_level_assembly_and_restores_visibility
+* test_hide_list_accepts_nested_structural_assemblies_only_when_user_selected
+* test_exploded_bounds_update_camera_and_reset_bounds_to_original
+* test_explode_request_uses_smooth_tween
+* test_component_focus_bounds_are_derived_from_component_subtree
+* test_focus_group_frames_isolates_and_restores_prior_visibility
+* test_empty_focus_group_does_not_change_visibility
+* test_tree_lists_focus_group_labels_and_emits_selected_id
+* test_viewport_ray_selects_nearest_mesh_component
+17/17 passed.
+
+
+res://tests/unit/test_content_package_inventory.gd
+* test_every_content_package_loads_and_passes_the_asset_auditor
+PASS: Runtime loader and asset auditor accepted demo-car
+PASS: Runtime loader and asset auditor accepted open-car
+PASS: Runtime loader and asset auditor accepted test-assembly
+PASS: audited 3 content packages
+1/1 passed.
+
+
+res://tests/unit/test_content_package_validator.gd
+* test_valid_components_and_manifest_are_accepted
+* test_missing_required_fields_fail_with_field_names
+* test_duplicate_component_ids_fail_with_both_locations
+* test_bad_json_field_types_fail_clearly
+* test_unknown_component_kind_is_rejected
+* test_assembly_explode_metadata_accepts_direction_and_distance
+* test_explode_metadata_rejects_bad_direction_distance_and_non_assembly
+* test_component_kinds_follow_mesh_descendants_and_child_count
+* test_demo_package_loads_from_its_folder
+* test_open_car_package_passes_validator
+* test_component_optional_metadata_types_and_paths_are_validated
+* test_source_url_and_focus_group_ids_are_validated
+* test_manifest_requires_a_known_content_status
+13/13 passed.
+
+
+res://tests/unit/test_curation_tooling.gd
+* test_visible_export_writes_only_effectively_visible_mesh_ids_and_names
+* test_selected_export_writes_only_current_selected_mesh_id_and_name
+* test_helper_mode_is_off_unless_setting_or_flag_enables_it
+3/3 passed.
+
+
+res://tests/unit/test_engine_bay_export_applier.gd
+* test_valid_export_fills_engine_group_and_adds_blank_curation_rows
+* test_export_rejects_unknown_component_id_without_changes
+* test_export_rejects_name_mismatch_and_duplicate_ids
+* test_export_rejects_malformed_row_and_missing_engine_bay_group
+* test_existing_curation_row_is_not_duplicated
+5/5 passed.
+
+
+res://tests/unit/test_exterior_controls.gd
+* test_explode_slider_emits_amount_request
+* test_exterior_control_uses_only_the_assembly_ids_selected_in_its_list
+2/2 passed.
+
+
+res://tests/unit/test_lesson_library.gd
+* test_lesson_navigation_selects_component_and_requests_camera_focus
+* test_lesson_library_lists_package_titles
+* test_library_open_and_close_signals_track_panel_visibility
+3/3 passed.
+
+
+res://tests/unit/test_lesson_validator.gd
+* test_valid_lessons_accept_component_steps_and_reserved_media_path
+* test_missing_component_reference_fails_with_step_location
+* test_duplicate_lesson_ids_fail_with_both_locations
+* test_unknown_next_lesson_id_fails_clearly
+* test_unsafe_reserved_media_path_is_rejected_without_loading_media
+5/5 passed.
+
+
+res://tests/unit/test_model_camera.gd
+* test_framing_centers_model_and_fits_bounding_box
+* test_reset_restores_framed_camera_pose
+* test_zoom_clamps_to_configured_limits
+* test_orbit_and_pan_update_camera_targets_with_damping
+* test_separate_input_script_routes_camera_controls
+5/5 passed.
+
+
+res://tests/unit/test_package_auditor.gd
+* test_complete_fixture_reports_triangle_counts_and_text_report
+* test_model_node_without_data_entry_is_a_hard_failure
+* test_data_entry_without_model_node_is_a_hard_failure
+* test_duplicate_ids_are_a_hard_failure
+* test_missing_reference_image_is_a_hard_failure
+* test_missing_approvers_are_reported_as_warnings
+* test_pending_descriptions_are_reported_without_failure
+7/7 passed.
+
+
+res://tests/unit/test_package_smoke_test.gd
+* test_smoke_arguments_without_flag_leave_normal_startup_enabled
+* test_smoke_arguments_accept_flag_and_package_folder
+* test_smoke_arguments_reject_missing_folder
+* test_smoke_arguments_reject_extra_or_misordered_values
+4/4 passed.
+
+
+res://tests/unit/test_project_smoke.gd
+* test_menu_start_action_is_wired_to_loadable_viewer
+* test_main_menu_displays_configured_project_version
+* test_viewer_has_a_folder_picker_for_runtime_packages
+3/3 passed.
+
+
+res://tests/unit/test_viewer_layout.gd
+* test_viewer_controls_fit_and_visible_panels_do_not_overlap_at_1920x1080
+* test_viewer_controls_fit_and_visible_panels_do_not_overlap_at_1366x768
+2/2 passed.
+
+
+res://tests/unit/test_viewer_package_flow.gd
+* test_selecting_valid_package_displays_model_and_name
+* test_malformed_package_shows_local_error
+ERROR: Package could not be loaded:
+Package is missing required file 'model.glb'.
+package.json: invalid JSON at line 0: Expected key
+Package is missing required file 'components.json'.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _on_package_folder_selected (res://viewer/viewer_controller.gd:56)
+       [1] test_malformed_package_shows_local_error (res://tests/unit/test_viewer_package_flow.gd:21)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+[ExpectedError]Expected push_error error containing 'Package could not be loaded'.  
+* test_failed_package_load_keeps_previously_loaded_model
+ERROR: Package could not be loaded:
+Package is missing required file 'model.glb'.
+package.json: invalid JSON at line 0: Expected key
+Package is missing required file 'components.json'.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _on_package_folder_selected (res://viewer/viewer_controller.gd:56)
+       [1] test_failed_package_load_keeps_previously_loaded_model (res://tests/unit/test_viewer_package_flow.gd:38)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+[ExpectedError]Expected push_error error containing 'Package could not be loaded'.  
+* test_open_car_package_loads_with_complete_component_mapping
+* test_open_car_package_loads_through_picker_and_is_framed
+* test_open_car_package_loads_lessons_from_picker
+* test_selecting_component_updates_information_panel_from_package_record
+7/7 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+Totals
+------
+Scripts              17
+Tests                94
+Passing Tests        94
+Asserts            2096
+Time              13.134s
+
+
+---- All tests passed! ----
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Start changes the active scene to res://scenes/viewer.tscn
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: restored 526 mapped transforms within 0.00001 units; maximum axis error 0.000000434
+EXIT_CODE=0
