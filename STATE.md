@@ -2,10 +2,10 @@
 
 ## Resume point
 
-- Current phase: Phase 13 UI defect repair. Code/test commit `4fcb1c1cb205eae52a29ca1b199ca999c67e65ea` is local on `overnight-build`; evidence/docs commit and push are pending. **VERIFIED** — `git rev-parse HEAD` output and commit record.
+- Current phase: Phase 13 UI defect repair. Code/test commit `4fcb1c1cb205eae52a29ca1b199ca999c67e65ea` and evidence/docs commit `3dff3fb` are on `overnight-build`; push is pending. **VERIFIED** — commit records and local branch history.
 - Last completed step: reproduced the listed UI defects with real input events before fixes; applied the scoped repairs; recaptured and inspected all 20 screenshots across 1920x1080 and 1366x768. The empty Engine Bay group was skipped. **VERIFIED** — `docs/evidence/phase13-repro-before-1920.txt`, `docs/evidence/phase13-repro-before-1366.txt`, `docs/evidence/phase13-ui-1920-final4.txt`, `docs/evidence/phase13-ui-1366-final2.txt`, `docs/evidence/screenshots/MANIFEST.md`, `OBSERVATIONS.md`, `DEFECTS.md`.
 - Last local verification: GUT 90/90 with 2,086 assertions; Start transition and exact transform restoration integration checks passed. Integrity guard passed at 90 test functions/372 assert calls vs main 25/95. **VERIFIED** — `docs/evidence/phase13-full-tests.txt`, `docs/evidence/phase13-integrity.txt`.
-- Next step: commit screenshot/docs evidence and state/log updates, then push only `overnight-build` and record the exact push output.
+- Next step: push only `overnight-build`, record exact push output and verify the remote tip.
 - Open blockers: hide selection exposes only structure-selected geometry; this pass does not semantically identify interior/exterior. Static images cannot establish flicker. Windows export artifacts/installer, clean-machine install, and customer T-90 assets/approvals remain outstanding. **PARTIAL / UNKNOWN / UNVERIFIED** — details in `docs/evidence/screenshots/DEFECTS.md` and existing release records.
 
 ## Phase 12 CI observation
