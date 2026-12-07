@@ -243,3 +243,7 @@ Result: exit 0; remote advanced `f49264e..623a02f`, `HEAD -> overnight-build`. `
 Changed: recorded the successful push of `623a02f` in State and the overnight log; added commit inspection output for that record commit. Commit `b3056fa7d421994b6e921ecfb7349e840b5c98e0` is on `overnight-build`.
 Command: `git show --format=fuller --stat --no-renames b3056fa7d421994b6e921ecfb7349e840b5c98e0`; raw output is in `docs/evidence/phase14-commit-inspection.txt`.
 Result: local push-record commit verified. Branch push for this record commit remains pending.
+
+[2026-12-07 17:27:34 +05:30] Phase 14 — final local branch synchronization verified.
+Command: `git push origin HEAD:refs/heads/overnight-build`.
+Result: exit 0; remote advanced `623a02f..b819f08`, `HEAD -> overnight-build`. No main push. Raw output: `docs/evidence/phase14-final-push.txt`. The subsequent State/log record commit is being synchronized separately; GitHub CI status remains unobservable without a PR number for the available diagnostics connector.
