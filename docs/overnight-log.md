@@ -234,3 +234,7 @@ Result: final filtered PCK export exit 0, 16,690,740 bytes, 74 stored resources,
 Changed: added evidence comparing the first filtered PCK and the final PCK, plus a local check for CI-status tooling/PR identity.
 Commands: PowerShell comparison of `Storing File: res://` paths in `phase14-export-filter-test.txt` and `phase14-export-final.txt`; `Get-Command gh -ErrorAction SilentlyContinue`; `rg -n "PR #|pull request|pull_request|/pull/" docs STATE.md`.
 Result: both PCK logs list 74 identical resource paths while their PCK byte sizes differ (21,599,988 vs 16,690,740); cause is UNKNOWN. `gh` is not installed; the connected diagnostics tool requires a PR number, and no PR number was found in local project records. CI status cannot be read from the available context. **VERIFIED / UNKNOWN** — `docs/evidence/phase14-export-compare.txt`, `docs/evidence/phase14-ci-observability.txt`.
+
+[2026-12-07 17:23:50 +05:30] Phase 14 — export audit/evidence commit pushed to the feature branch.
+Command: `git push origin HEAD:refs/heads/overnight-build`.
+Result: exit 0; remote advanced `f49264e..623a02f`, `HEAD -> overnight-build`. `main` was not pushed. Exact raw output: `docs/evidence/phase14-push.txt`. CI status was not read: `gh` is absent and the connected PR diagnostics tool requires a PR number, which was not available from local records. **VERIFIED / UNOBSERVABLE** — `docs/evidence/phase14-push.txt`, `phase14-ci-observability.txt`.
