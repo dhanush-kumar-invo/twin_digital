@@ -2,10 +2,10 @@
 
 ## Resume point
 
-- Current phase: Phase 12 screenshot capture and Unity project comparison; CI artifact workflow commit `e5cf512f1a557e7c5d31eead591b38b12296540b` is on `overnight-build`. **VERIFIED** — local commit; see phase 12 log entry.
+- Current phase: Phase 12 screenshot capture and Unity project comparison; CI artifact workflow commit `e5cf512f1a557e7c5d31eead591b38b12296540b` and visual/Unity evidence commit `6796f1c` are on local `overnight-build`. **VERIFIED** — local commits; see phase 12 log entry.
 - Last completed step: Actions runs #1–#8 were observed green on the GitHub Actions page, labeled **VERIFIED by human observation**, not command output. The workflow contains an unconditional Windows release export and a newly configured PCK export/artifact upload. Actual export log output and downloadable files remain **UNVERIFIED**. **VERIFIED by human observation / UNVERIFIED export artifact** — `docs/evidence/phase12-actions-human-observation.txt`, `docs/evidence/phase12-workflow-inspection.txt`.
 - Last local verification: Godot windowed capture API probe passed; 10 screenshots were captured, opened, and inspected; the empty Engine Bay group was skipped. Total PNG size is 1,532,388 bytes. GUT passed 84/84 tests with 1,929 assertions; Start and transform restoration checks passed; test-integrity guard passed 84 functions/334 assertions vs main 25/95; all three package audits exited 0. The Unity project was inspected read-only. **VERIFIED** — `docs/evidence/phase12-capture-api-probe.txt`, `docs/evidence/phase12-capture-run.txt`, `docs/evidence/phase12-full-tests.txt`, `docs/evidence/phase12-integrity.txt`, `docs/evidence/phase12-package-audits.txt`, `docs/evidence/phase12-unity-inspection.txt`, `docs/evidence/screenshots/OBSERVATIONS.md`.
-- Next step: commit the screenshot and Unity review on `overnight-build`, then push only that branch and record the exact push output.
+- Next step: push the two Phase 12 commits only to `overnight-build` and record the exact push output.
 - Open blockers: export artifact availability is **UNVERIFIED** pending a workflow run that publishes the newly configured artifacts; the offline Windows installer and clean-machine installation remain outstanding; customer T-90 assets and approvals remain outstanding.
 
 ## Phase 12 CI observation
