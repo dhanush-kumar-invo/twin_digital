@@ -238,3 +238,8 @@ Result: both PCK logs list 74 identical resource paths while their PCK byte size
 [2026-12-07 17:23:50 +05:30] Phase 14 — export audit/evidence commit pushed to the feature branch.
 Command: `git push origin HEAD:refs/heads/overnight-build`.
 Result: exit 0; remote advanced `f49264e..623a02f`, `HEAD -> overnight-build`. `main` was not pushed. Exact raw output: `docs/evidence/phase14-push.txt`. CI status was not read: `gh` is absent and the connected PR diagnostics tool requires a PR number, which was not available from local records. **VERIFIED / UNOBSERVABLE** — `docs/evidence/phase14-push.txt`, `phase14-ci-observability.txt`.
+
+[2026-12-07 17:25:39 +05:30] Phase 14 — push-record commit prepared for branch synchronization.
+Changed: recorded the successful push of `623a02f` in State and the overnight log; added commit inspection output for that record commit. Commit `b3056fa7d421994b6e921ecfb7349e840b5c98e0` is on `overnight-build`.
+Command: `git show --format=fuller --stat --no-renames b3056fa7d421994b6e921ecfb7349e840b5c98e0`; raw output is in `docs/evidence/phase14-commit-inspection.txt`.
+Result: local push-record commit verified. Branch push for this record commit remains pending.
