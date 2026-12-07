@@ -1,0 +1,37 @@
+COMMAND: pwsh -File tools/run_render_references.ps1 -Godot 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' -Mode probe
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "label" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tools/render_references.gd:40)
+ERROR: Failed to load script "res://tools/render_references.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+EXIT=1
+COMMAND: pwsh -File tools/run_render_references.ps1 -Godot 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' -Mode probe
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+CAPTURED C:\dev\twin-video-output\references/probe.png 1920x1080 foreground_samples=543
+EXIT=0
+COMMAND: pwsh -File tools/run_render_references.ps1 -Godot 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' -Mode all
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+CAPTURED C:\dev\twin-video-output\references/demo-car-front-three-quarter.png 1920x1080 foreground_samples=543
+CAPTURED C:\dev\twin-video-output\references/demo-car-side.png 1920x1080 foreground_samples=444
+CAPTURED C:\dev\twin-video-output\references/demo-car-rear-three-quarter.png 1920x1080 foreground_samples=541
+CAPTURED C:\dev\twin-video-output\references/demo-car-top.png 1920x1080 foreground_samples=548
+CAPTURED C:\dev\twin-video-output\references/demo-car-low.png 1920x1080 foreground_samples=467
+CAPTURED C:\dev\twin-video-output\references/test-assembly-front-three-quarter.png 1920x1080 foreground_samples=348
+CAPTURED C:\dev\twin-video-output\references/test-assembly-side.png 1920x1080 foreground_samples=151
+CAPTURED C:\dev\twin-video-output\references/test-assembly-rear-three-quarter.png 1920x1080 foreground_samples=381
+CAPTURED C:\dev\twin-video-output\references/test-assembly-top.png 1920x1080 foreground_samples=292
+CAPTURED C:\dev\twin-video-output\references/test-assembly-low.png 1920x1080 foreground_samples=348
+CAPTURED C:\dev\twin-video-output\references/open-car-front-three-quarter.png 1920x1080 foreground_samples=257
+CAPTURED C:\dev\twin-video-output\references/open-car-side.png 1920x1080 foreground_samples=146
+CAPTURED C:\dev\twin-video-output\references/open-car-rear-three-quarter.png 1920x1080 foreground_samples=181
+CAPTURED C:\dev\twin-video-output\references/open-car-top.png 1920x1080 foreground_samples=295
+CAPTURED C:\dev\twin-video-output\references/open-car-low.png 1920x1080 foreground_samples=185
+CAPTURED C:\dev\twin-video-output\references/open-car-exploded-50.png 1920x1080 foreground_samples=225
+SKIPPED Engine Bay: focus group could not be activated
+EXIT=0

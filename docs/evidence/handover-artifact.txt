@@ -1,0 +1,53 @@
+COMMAND: gh run download 47862929789 --name VehicleTrainingViewer-windows-portable --dir C:\dev\twin-artifact
+COMMAND: Get-ChildItem C:\dev\twin-artifact -Recurse -File | Select-Object FullName,Length
+88724692 C:\dev\twin-artifact\VehicleTrainingViewer-windows.zip
+109513728 C:\dev\twin-artifact\run22\VehicleTrainingViewer.exe
+21603600 C:\dev\twin-artifact\run22\VehicleTrainingViewer.pck
+2 C:\dev\twin-artifact\run22\content\.gitkeep
+2764 C:\dev\twin-artifact\run22\content\components.schema.json
+1513 C:\dev\twin-artifact\run22\content\lessons.schema.json
+1954 C:\dev\twin-artifact\run22\content\demo-car\components.json
+359 C:\dev\twin-artifact\run22\content\demo-car\LICENSE.txt
+4708 C:\dev\twin-artifact\run22\content\demo-car\model.glb
+1147 C:\dev\twin-artifact\run22\content\demo-car\model.glb.import
+272 C:\dev\twin-artifact\run22\content\demo-car\package.json
+400 C:\dev\twin-artifact\run22\content\demo-car\README.md
+386 C:\dev\twin-artifact\run22\content\open-car\ATTRIBUTION.md
+232945 C:\dev\twin-artifact\run22\content\open-car\components.json
+3701 C:\dev\twin-artifact\run22\content\open-car\curation.csv
+157 C:\dev\twin-artifact\run22\content\open-car\curation.csv.import
+39079 C:\dev\twin-artifact\run22\content\open-car\lessons.json
+10704796 C:\dev\twin-artifact\run22\content\open-car\model_0.png
+1008 C:\dev\twin-artifact\run22\content\open-car\model_0.png.import
+10800 C:\dev\twin-artifact\run22\content\open-car\model_1.png
+1007 C:\dev\twin-artifact\run22\content\open-car\model_1.png.import
+9320 C:\dev\twin-artifact\run22\content\open-car\model_2.png
+1008 C:\dev\twin-artifact\run22\content\open-car\model_2.png.import
+10375 C:\dev\twin-artifact\run22\content\open-car\model_3.png
+1008 C:\dev\twin-artifact\run22\content\open-car\model_3.png.import
+1225819 C:\dev\twin-artifact\run22\content\open-car\model_4.png
+1008 C:\dev\twin-artifact\run22\content\open-car\model_4.png.import
+54414 C:\dev\twin-artifact\run22\content\open-car\model_5.png
+1008 C:\dev\twin-artifact\run22\content\open-car\model_5.png.import
+78370 C:\dev\twin-artifact\run22\content\open-car\model_6.png
+1007 C:\dev\twin-artifact\run22\content\open-car\model_6.png.import
+554842 C:\dev\twin-artifact\run22\content\open-car\model_7.png
+1008 C:\dev\twin-artifact\run22\content\open-car\model_7.png.import
+311385 C:\dev\twin-artifact\run22\content\open-car\model_8.png
+1008 C:\dev\twin-artifact\run22\content\open-car\model_8.png.import
+52272 C:\dev\twin-artifact\run22\content\open-car\model_9.png
+1007 C:\dev\twin-artifact\run22\content\open-car\model_9.png.import
+19516884 C:\dev\twin-artifact\run22\content\open-car\model.glb
+1147 C:\dev\twin-artifact\run22\content\open-car\model.glb.import
+315 C:\dev\twin-artifact\run22\content\open-car\package.json
+2189 C:\dev\twin-artifact\run22\content\test-assembly\components.json
+1098 C:\dev\twin-artifact\run22\content\test-assembly\lessons.json
+440 C:\dev\twin-artifact\run22\content\test-assembly\LICENSE.txt
+282376 C:\dev\twin-artifact\run22\content\test-assembly\model.glb
+1152 C:\dev\twin-artifact\run22\content\test-assembly\model.glb.import
+250 C:\dev\twin-artifact\run22\content\test-assembly\package.json
+COMMAND: Start-Process -FilePath 'C:\dev\twin-artifact\run22\VehicleTrainingViewer.exe' -ArgumentList '--headless -- --smoke-test C:\dev\twin-artifact\run22\content\open-car ' -Wait -PassThru -WindowStyle Hidden
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+SMOKE_TEST_PASS PACKAGE_NAME=1990 Mazda Miata NA COMPONENT_COUNT=526 TRIANGLE_COUNT=115107
+EXIT=0

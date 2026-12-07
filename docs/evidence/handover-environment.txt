@@ -1,0 +1,15 @@
+COMMAND: Test-Path -LiteralPath C:\dev\unity-team-project
+False
+COMMAND: rg --files docs and the local Godot distribution, filtered for OpenXR or Godot documentation filenames
+SEARCH_EXIT=1
+COMMAND: Test-Path Env:HIGGSFIELD_API_KEY
+False
+COMMAND: python --version
+Python 3.13.0a6
+COMMAND: $PSVersionTable.PSVersion
+
+Major  Minor  Patch  PreReleaseLabel BuildLabel
+-----  -----  -----  --------------- ----------
+7      7      0                      
+
+

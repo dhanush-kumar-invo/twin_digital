@@ -62,13 +62,13 @@ Statuses reflect observed evidence, not assumed acceptance. `VERIFIED` means the
 | REQ-042 | D2 | `test_selection_id_and_node_path_are_visible_and_id_can_be_copied`; package-selection test; windowed clipboard integration check. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-clipboard-integration.txt` |
 | REQ-043 | D1; D2 | `test_helper_mode_is_off_unless_setting_or_flag_enables_it`; visible/selected fixture exports; viewer save-dialog mode/access assertions. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-godot-cli-help.txt` |
 | REQ-044 | D1 | Engine Bay export applier tests cover valid data, unknown IDs, mismatched names, duplicate IDs, malformed rows, missing group, existing rows, and blank new rows; CLI confirms files stay unchanged after unknown-ID rejection. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-applier-cli.txt` |
-| REQ-045 | D3 | Local source-project smoke mode and argument handling are tested, but no exported EXE has been produced or run. CI configuration now assembles and uploads the portable folder archive and attempts the exported-EXE smoke test; artifact contents, size, and runtime result remain UNVERIFIED until a run is observed. | UNVERIFIED | `docs/evidence/phase15-smoke-test-local.txt`; `.github/workflows/ci.yml` |
+| REQ-045 | D3 | Run #22 uploaded the portable ZIP. The downloaded EXE loaded adjacent open-car with --headless and exit 0. GUI rendering remains UNVERIFIED. | VERIFIED for portable ZIP and headless load | docs/evidence/handover-green.txt; docs/evidence/handover-artifact.txt |
 
 ## CI trace links
 
 The GitHub Actions page showed runs #1–#8 green. This is **VERIFIED by human observation**, not by a local command; the evidence note is `docs/evidence/phase12-actions-human-observation.txt`. The CI workflow runs GUT and package audits, so this observation applies to the test-based requirements covered by `scripts/run_tests.ps1`: REQ-003–REQ-010, REQ-015–REQ-016, REQ-018, REQ-025–REQ-034, REQ-036–REQ-039, REQ-040, REQ-042–REQ-044. Test-specific raw output remains in the cited local test evidence; the Actions screenshot does not show individual test totals.
 
-REQ-022 is not satisfied by a green export job: the workflow builds a portable executable/PCK/content archive, not an installer. No new step output or downloadable artifact contents have been reviewed, so all EXE, portable-artifact, and exported-package-load claims are **UNVERIFIED** until CI output and the artifact are inspected; offline installer acceptance remains **BLOCKED**. REQ-041's integrity guard is not a CI step; its verification is local only.
+REQ-022 is not satisfied by a green export job: the workflow builds a portable executable/PCK/content archive, not an installer. CI run #22 and the local smoke run verify the portable artifact and headless load. Offline installer acceptance remains **BLOCKED**. REQ-041's integrity guard is not a CI step; its verification is local only.
 
 ## Final verification run
 
@@ -107,3 +107,4 @@ GUT passed 74/74 tests with 1,884 assertions; Start and transform-restoration in
 | Test integrity | Function/assert counts compared to main; no count drop. | VERIFIED | `docs/evidence/phase13-integrity.txt` |
 
 The visible review of 20 screenshots (10 per resolution; Engine Bay skipped because its group has no IDs) is recorded in `docs/evidence/screenshots/MANIFEST.md` and `OBSERVATIONS.md`. PNG total is 3,309,296 bytes. Still-image review cannot determine flicker or confirm z-fighting; unresolved observations are explicitly labeled in `DEFECTS.md`.
+

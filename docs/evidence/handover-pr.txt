@@ -1,0 +1,4 @@
+COMMAND: gh pr create --draft --base main --head overnight-build --title "Windows viewer verification" --body-file .godot/handover-pr.md
+https://github.com/dhanush-kumar-invo/twin_digital/pull/1
+COMMAND: gh pr checks 1
+verify	pass	1m48s	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47862929789/job/146781549056	
