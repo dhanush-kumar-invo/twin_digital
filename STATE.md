@@ -146,3 +146,8 @@ Updated: 2026-12-07
 - The candidate search report lists 30 node-name matches. Fifteen have meshes; their total is 9,894 triangles. No semantic identification was applied. **VERIFIED** — `docs/evidence/phase11-engine-candidate-report.txt`.
 - `docs/curation-guide.md` records the tested helper launch, visibility export workflow, export applier command, CSV import command, and exact validation messages. Commands were exercised on temporary fixtures; the guide does not authorize or add any component descriptions. **VERIFIED** — `docs/evidence/phase11-gui-launch.txt`, `docs/evidence/phase11-user-args.txt`, `docs/evidence/phase11-guide-commands.txt`, `docs/evidence/phase11-csv-rejection-messages.txt`.
 - Full GUT suite: 84/84 passing, 1,929 assertions; Start and transform-restoration integration checks passed. Integrity guard: current 84 test functions and 334 assert calls, versus main 25/95; passed. **VERIFIED** — `docs/evidence/phase11-full-tests.txt`, `docs/evidence/phase11-integrity.txt`.
+
+## Phase 13 push
+
+- UI defect repair and visual evidence commits were pushed to origin/overnight-build; the remote tip matched local commit d06c5b7b40ed3cb5c0d6d992d0f070fde981cfe at verification. main was not pushed. **VERIFIED** — docs/evidence/phase13-push.txt.
+
