@@ -2,6 +2,10 @@
 
 ## Resume point
 
+- Phase 18 is on video-tool. Four existing generated clips counted, no new jobs submitted. Cost UNKNOWN. S9 sample recorded with the original loaded Miata. Course CSV is empty. S4b and S5–S8 BLOCKED pending approved course content and node mappings. Evidence: docs/evidence/video-course-inventory.txt, video-course-nodes.txt, video-course-recording.txt and video-course-tests.txt.
+
+- Phase 17 is on tutorial-flow. VERIFIED: local Tutorial entry and same-model handover at both capture sizes, local OGV recording and decoded sample frames, 94 passing GUT tests and passing integrity guard. See docs/tutorial-verification.md and its raw evidence. UNVERIFIED: released tutorial playback. BLOCKED: oil-change content pending author choice and approved script; Higgsfield key absent. Draft PR targets overnight-build.
+
 - Current phase: Phase 16 on overnight-build. CI run #22 passed at a897cca. Downloaded ZIP 88,724,692 bytes, EXE 109,513,728 bytes, PCK 21,603,600 bytes. Exported EXE accepted --headless and loaded adjacent open-car with exit 0. VERIFIED — docs/evidence/handover-green.txt and handover-artifact.txt.
 - Last completed step: compared the two PCK records, moved the generated verification copy to `C:\dev\twin-runtime-test\open-car`, added application smoke-test argument handling and unit coverage, and updated CI to assemble/smoke/package the portable Windows artifact. Preset settings match the earlier recorded preset; both export logs list the same 74 paths. PCK size cause is **UNKNOWN**. External package load passed and a fresh import scan reported zero duplicate-UID warnings. **VERIFIED locally** — `docs/pck-size-investigation.md`; `docs/evidence/phase15-pck-settings.txt`, `phase15-external-package.txt`, `phase15-headless-import.txt`.
 - Latest local suite: GUT 94/94 tests, 2,096 assertions; Start transition and 526 transform restoration checks passed. Integrity guard: 94 test functions / 382 assertion calls versus main 25 / 95. **VERIFIED** — `docs/evidence/phase15-full-tests.txt`, `phase15-integrity.txt`.
@@ -174,5 +178,7 @@ Updated: 2026-12-07
 - Commit `330eae2e51b72096f86616be98960cd94891441b` was pushed successfully to `origin/overnight-build`; raw command output is `docs/evidence/phase15-push.txt`. No push to `main` occurred. **VERIFIED**.
 - The updated workflow has not been inspected in a GitHub run. Exported EXE execution and portable artifact size/content remain **UNVERIFIED**. `gh` is unavailable locally.
 - Follow-up state/log record commit `8c05f555fcbe21829bc2b0d49d0dd0dbc7f76b1d` is also confirmed at the remote `overnight-build` tip. Exact push and `ls-remote` output is appended in `docs/evidence/phase15-push.txt`. **VERIFIED**.
+
+
 
 

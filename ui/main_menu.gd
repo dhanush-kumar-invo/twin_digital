@@ -14,6 +14,10 @@ func _ready() -> void:
 
 
 func _on_start_button_pressed() -> void:
+	_open_viewer(false)
+
+func _open_viewer(tutorial: bool) -> void:
+	get_tree().set_meta("tutorial_entry", tutorial)
 	var error := get_tree().change_scene_to_file("res://scenes/viewer.tscn")
 	if error != OK:
 		push_error("Could not open the viewer scene (error %s)." % error)
@@ -36,3 +40,7 @@ func _run_smoke_test(request: Dictionary) -> void:
 		int(result.triangle_count)
 	])
 	get_tree().quit(0)
+
+func _on_tutorial_button_pressed() -> void:
+	_open_viewer(true)
+

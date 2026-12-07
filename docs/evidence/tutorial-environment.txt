@@ -1,0 +1,4 @@
+COMMAND: Test-Path Env:HIGGSFIELD_API_KEY
+False
+COMMAND: Get-Command ffmpeg -ErrorAction SilentlyContinue
+FFMPEG_ON_PATH=False
