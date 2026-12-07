@@ -261,3 +261,5 @@ Result: exit 0; remote advanced `f6f5fe3..330eae2`, `HEAD -> overnight-build`. N
 [2026-12-07 18:22:00 +05:30] Phase 15 — push-record commit synchronized.
 Command: `git push origin HEAD:refs/heads/overnight-build`; remote-tip confirmation: `git ls-remote origin refs/heads/overnight-build`.
 Result: push exited 0; remote advanced `330eae2..8c05f55`, and local/remote feature tips matched at `8c05f555fcbe21829bc2b0d49d0dd0dbc7f76b1d`. Output appended to `docs/evidence/phase15-push.txt`. No push to `main`. CI status is unobservable because `gh` is absent and other network reads are restricted. **VERIFIED push / UNVERIFIED CI**.
+
+[2026-12-07] Phase 16 — cb08cf4 pushed to overnight-build. Run #20 evidence: handover-run.txt and handover-failure.txt. Corrected Windows console selection and created the export directory. Push output: 8f1c745..cb08cf4 HEAD -> overnight-build. Retry #21.

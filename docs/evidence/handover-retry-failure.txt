@@ -1,0 +1,28 @@
+COMMAND: gh run view 47862259794 --log-failed
+verify	Smoke test exported Windows application	﻿2026-12-07T16:08:29.3156713Z ##[group]Run $releaseRoot = Join-Path $PWD "build/release/VehicleTrainingViewer"
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3157407Z ^[[36;1m$releaseRoot = Join-Path $PWD "build/release/VehicleTrainingViewer"^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3157928Z ^[[36;1m$packagePath = (Resolve-Path (Join-Path $releaseRoot "content/open-car")).Path^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3158520Z ^[[36;1m$smokeExe = Join-Path $releaseRoot "VehicleTrainingViewer.console.exe"^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3159089Z ^[[36;1mif (-not (Test-Path $smokeExe)) { $smokeExe = Join-Path $releaseRoot "VehicleTrainingViewer.exe" }^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3159550Z ^[[36;1mPush-Location $releaseRoot^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3159813Z ^[[36;1mtry {^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3160081Z ^[[36;1m  & $smokeExe --headless -- --smoke-test $packagePath^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3160583Z ^[[36;1m  if ($LASTEXITCODE -ne 0) { throw "Exported application smoke test exited $LASTEXITCODE." }^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3161013Z ^[[36;1m} finally {^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3161258Z ^[[36;1m  Pop-Location^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3161542Z ^[[36;1m}^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3224458Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3224829Z env:
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3225035Z   GODOT: C:\Users\runneradmin\bin\godot
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3225312Z   GODOT4: C:\Users\runneradmin\bin\godot
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3225788Z   GODOT_CONSOLE: C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe
+verify	Smoke test exported Windows application	2026-12-07T16:08:29.3226286Z ##[endgroup]
+verify	Smoke test exported Windows application	2026-12-07T16:08:30.1438644Z Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+verify	Smoke test exported Windows application	2026-12-07T16:08:30.1705845Z 
+verify	Smoke test exported Windows application	2026-12-07T16:08:30.3233710Z ^[[31;1mException: ^[[0mD:\a\_temp\be614375-1dc4-4dc1-be78-93a430f2c43f.ps1:9^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:30.3234919Z ^[[31;1m^[[0m^[[36;1mLine |^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:30.3235967Z ^[[31;1m^[[0m^[[36;1m^[[36;1m   9 | ^[[0m … DE -ne 0) { ^[[36;1mthrow "Exported application smoke test exited $LASTEXITCO^[[0m …^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:30.3237146Z ^[[31;1m^[[0m^[[36;1m^[[36;1m^[[0m^[[36;1m^[[0m^[[36;1m     | ^[[31;1m               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:30.3238192Z ^[[31;1m^[[0m^[[36;1m^[[36;1m^[[0m^[[36;1m^[[0m^[[36;1m^[[31;1m^[[31;1m^[[36;1m     | ^[[31;1mExported application smoke test exited .^[[0m
+verify	Smoke test exported Windows application	2026-12-07T16:08:31.8855000Z SMOKE_TEST_PASS PACKAGE_NAME=1990 Mazda Miata NA COMPONENT_COUNT=526 TRIANGLE_COUNT=115107
+verify	Smoke test exported Windows application	2026-12-07T16:08:31.9545881Z ##[error]Process completed with exit code 1.

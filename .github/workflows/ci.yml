@@ -58,8 +58,10 @@ jobs:
           if (-not (Test-Path $smokeExe)) { $smokeExe = Join-Path $releaseRoot "VehicleTrainingViewer.exe" }
           Push-Location $releaseRoot
           try {
-            & $smokeExe --headless -- --smoke-test $packagePath
-            if ($LASTEXITCODE -ne 0) { throw "Exported application smoke test exited $LASTEXITCODE." }
+            $arguments = @("--headless", "--", "--smoke-test", ('"{0}"' -f $packagePath))
+            $process = Start-Process -FilePath $smokeExe -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
+            Write-Output "SMOKE_EXIT_CODE=$($process.ExitCode)"
+            if ($process.ExitCode -ne 0) { throw "Exported application smoke test exited $($process.ExitCode)." }
           } finally {
             Pop-Location
           }
@@ -80,4 +82,5 @@ jobs:
           path: build/VehicleTrainingViewer-windows.zip
           if-no-files-found: error
           retention-days: 14
+
 
