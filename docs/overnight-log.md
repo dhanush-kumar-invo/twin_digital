@@ -142,3 +142,10 @@ Commands: git diff --name-status main..HEAD; git status --short; git diff --chec
 Result: inventory captured after review commit a43a79f49d04b84f58ce67f40a9c0710616447ae; no new paths were introduced by this inventory-only commit. No push performed.
 Evidence: docs/evidence/review-git-and-content-inventory.txt.
 Commit: a4419b2e1352709c4786eabf47b2719983c1c363.
+
+[2026-12-07 11:52:16 +05:30] Phase 9 — engine-bay curation workflow completed and pushed.
+Changed: added the name-only engine candidate report tool, blank curation CSV, guarded curation importer, source URL validation, content status banner, empty Engine Bay focus group, approved-only tree filter, About panel, tests, and traceability. No component descriptions were authored; open-car remains `demo`, all 526 descriptions are pending, and the focus group has no IDs.
+Commands: `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; three `Godot --headless --path . --script res://tools/audit_package.gd -- <package>` audits; `pwsh -NoLogo -NoProfile -File .\tools\check_test_integrity.ps1 -BaseRef main`; `git push origin HEAD:refs/heads/overnight-build`.
+Result: GUT 74/74, 1,884 assertions; Start and transform restoration integrations passed; all package audits PASS with exit code 0; integrity check 74 test functions / 289 assert calls vs main 25 / 95 passed; push exited 0. Main was not pushed.
+Evidence: `docs/evidence/phase9-final-tests.txt`; `docs/evidence/phase9-final-package-audits.txt`; `docs/evidence/phase9-test-integrity.txt`; `docs/evidence/engine-candidate-report.txt`; `docs/evidence/phase9-curation-csv-check.txt`; `docs/evidence/phase9-push.txt`.
+Commit: 41828a1ea3e7ce651c025b61ab4361873585783b.

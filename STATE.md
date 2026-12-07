@@ -2,9 +2,9 @@
 
 ## Resume point
 
-- Current phase: Phase 9 engine-bay curation workflow is implemented and verified locally on `overnight-build`; phase 9 changes await commit and push. **VERIFIED locally** — `docs/evidence/phase9-final-tests.txt`; push is pending.
+- Current phase: Phase 9 engine-bay curation workflow is committed and pushed on `overnight-build` as `41828a1ea3e7ce651c025b61ab4361873585783b`; no push to `main`. **VERIFIED** — `docs/evidence/phase9-final-tests.txt`, `docs/evidence/phase9-push.txt`.
 - Last completed step: GUT passed 74/74 tests with 1,884 assertions; Start and transform integration checks passed; all three package audits passed; curation importer CLI and test-integrity check exited 0. **VERIFIED** — `docs/evidence/phase9-final-tests.txt`, `docs/evidence/phase9-final-package-audits.txt`, `docs/evidence/phase9-importer-cli.txt`, `docs/evidence/phase9-test-integrity.txt`.
-- Next step: commit the Phase 9 work on `overnight-build`, then push only `overnight-build` and capture the actual push result.
+- Next step: human curation of the 30 candidate rows after source and description approval; the Engine Bay focus group remains empty until IDs are approved.
 - Open blockers: GitHub Actions execution remains **UNVERIFIED**; Windows export remains **BLOCKED** because matching Godot export templates are absent; customer T-90 assets and approvals remain outstanding.
 
 ## Final report — 2026-12-07
@@ -53,7 +53,11 @@ The project is **not finished for customer deployment**. Work is on branch `over
 5. Launch the application and manually exercise the viewer on target hardware; approve performance limits.
 6. Confirm the supplied PDS text against its original PDF page.
 
-### Commit history
+### Phase 9 delivery
+
+- Implementation commit `41828a1ea3e7ce651c025b61ab4361873585783b` was pushed to `origin/overnight-build`; push exited 0. **VERIFIED** — `docs/evidence/phase9-push.txt`.
+
+## Commit history
 
 - Phase 0: `184820f48852f592cd61ec612fe1844bf56dfcae`, `6a5be7561995cb4c208cdfab9e379a8417aa66f4`, `776673f65779bece3d7b3ff3e1f36f9dd3b73443`
 - Phase 1: `a022ed597082d8fe74cff6ae3b2f12a22e39e815`
