@@ -1,0 +1,56 @@
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --path . --script res://tools/reproduce_ui_defects.gd -- 1366x768 res://docs/evidence/ui-defects-before-1366
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+UI_DEFECT_REPRO resolution=1366x768 input=Input.parse_input_event
+FAIL about-button-opens-panel — About panel visible after real click
+CAPTURE C:/dev/vehicle-twin/docs/evidence/ui-defects-before-1366/01-about-button-baseline.png size=1366x768 save_error=0
+PACKAGE_PICKER_OPEN: choose the current open-car folder with the visible Select Current Folder button.
+PACKAGE_STATUS_VISIBLE_TEXT=Loaded: 1990 Mazda Miata NA (version 1.0.0)
+FAIL loaded-package-tree-status — visible tree status: No package loaded
+FAIL tree-text-is-loaded-state — visible tree status: No package loaded
+CAPTURE C:/dev/vehicle-twin/docs/evidence/ui-defects-before-1366/02-package-loaded-baseline.png size=1366x768 save_error=0
+VIEWPORT_CLICK mesh_id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorobject_5rigthdoor_material71_0 node_path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor/Object_5/rigthdoor_Material #71_0 screen=(624.1154, 384.179) selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeingaugeglassingaugeglass_glass_0
+PASS selected-component-visible-text — ID=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeingaugeglassingaugeglass_glass_0 path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/ingaugeglass/ingaugeglass_glass_0 state=No approved data
+PASS selected-pending-text — visible approval-state text=No approved data
+FAIL selected-tree-row-visible — selected ID=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeingaugeglassingaugeglass_glass_0; tree selected ID=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeingaugeglassingaugeglass_glass_0
+SELECTED_TREE_DEBUG text=ingaugeglass_glass_0 id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeingaugeglassingaugeglass_glass_0 collapsed=false rect=[P: (0.0, 4220.0), S: (340.0, 31.0)]
+SELECTED_TREE_DEBUG text=RootNode id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnode collapsed=false rect=[P: (0.0, 35.0), S: (340.0, 31.0)]
+SELECTED_TREE_DEBUG text= id=<null> collapsed=false rect=[P: (0.0, 35.0), S: (340.0, 4.0)]
+CAPTURE C:/dev/vehicle-twin/docs/evidence/ui-defects-before-1366/03-component-selected-baseline.png size=1366x768 save_error=0
+FAIL selected-id-single-line — visible label line count=104 width=1.0
+FAIL selected-node-path-single-line — visible label line count=105 width=1.0
+CAPTURE C:/dev/vehicle-twin/docs/evidence/ui-defects-before-1366/04-lesson-library-baseline.png size=1366x768 save_error=0
+FAIL lesson-tree-not-overlapped — tree and lesson rectangles are disjoint while lesson is shown
+CAPTURE C:/dev/vehicle-twin/docs/evidence/ui-defects-before-1366/05-lesson-step-baseline.png size=1366x768 save_error=0
+CAPTURE C:/dev/vehicle-twin/docs/evidence/ui-defects-before-1366/06-about-overlay-baseline.png size=1366x768 save_error=0
+FAIL about-panel-disjoint-from-model — About panel rect does not intersect projected model bounds
+EXPLODE_SLIDER_RECT=[P: (20.0, 167.0), S: (320.0, 16.0)]
+EXPLODE_SLIDER_VISIBLE_VALUE=0.0
+FAIL explode-slider-can-reach-midpoint — slider value after real drag=0.0
+CAPTURE C:/dev/vehicle-twin/docs/evidence/ui-defects-before-1366/07-exploded-baseline.png size=1366x768 save_error=0
+PASS exploded-model-within-viewport — all current model AABB corners project inside the viewport
+FAIL exterior-hide-list-offers-nested-groups — UI list item count=1; package top-level assembly count=1
+TOP_LEVEL_ASSEMBLIES count=1
+TOP_LEVEL id=cmp-sketchfab_model name=Sketchfab_model path=Sketchfab_model
+VISIBLE_MESHES_AFTER_USER_HIDE_SELECTION hidden_ids=["cmp-sketchfab_model"] count=0
+CAPTURE C:/dev/vehicle-twin/docs/evidence/ui-defects-before-1366/08-hide-selection-baseline.png size=1366x768 save_error=0
+LAYOUT_OUT_OF_BOUNDS control=ComponentInfoPanel rect=[P: (20.0, 390.0), S: (400.0, 1554.0)] viewport=(1366, 768)
+FAIL layout-control-bounds — all fixed overlay controls fit inside window
+LAYOUT_OVERLAP first=ComponentTree second=LessonLibrary
+FAIL layout-active-panels-do-not-overlap — active panel rects are disjoint
+VISIBLE_MESHES_AFTER_PACKAGE_LOAD_AND_NO_HIDE count=0
+BASELINE_FAIL_COUNT=12
+BASELINE_FAIL about-button-opens-panel
+BASELINE_FAIL loaded-package-tree-status
+BASELINE_FAIL tree-text-is-loaded-state
+BASELINE_FAIL selected-tree-row-visible
+BASELINE_FAIL selected-id-single-line
+BASELINE_FAIL selected-node-path-single-line
+BASELINE_FAIL lesson-tree-not-overlapped
+BASELINE_FAIL about-panel-disjoint-from-model
+BASELINE_FAIL explode-slider-can-reach-midpoint
+BASELINE_FAIL exterior-hide-list-offers-nested-groups
+BASELINE_FAIL layout-control-bounds
+BASELINE_FAIL layout-active-panels-do-not-overlap
+EXIT_CODE: 1

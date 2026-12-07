@@ -186,3 +186,8 @@ Commit: `7c2f084` (`docs: record phase 12 evidence commit`), on `overnight-build
 [2026-12-07 14:38:00 +05:30] Phase 12 commits pushed to the feature branch.
 Command: `git push origin HEAD:refs/heads/overnight-build`.
 Result: push exited 0; remote `overnight-build` advanced from `2439192` to `7c2f084`. `main` was not pushed. Exact output: `docs/evidence/phase12-push.txt`.
+[2026-12-07 16:18:00 +05:30] Phase 13 — UI defect fixes and regression checks committed locally.
+Changed: fixed About toggling and model visibility while open; component info wrapping and pending-state text; selection reveal in tree; loaded package tree status; lesson panel title/layout; exploded bounds and reset framing; structural hide labels; selection highlight. Added windowed real-input reproduction/capture tooling and layout/control regression coverage. Commit `4fcb1c1cb205eae52a29ca1b199ca999c67e65ea`.
+Commands: `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe"`; `pwsh -NoLogo -NoProfile -File .\tools\check_test_integrity.ps1 -BaseRef main`.
+Result: GUT 90/90 tests, 2,086 assertions; Start scene transition and exact transform-restoration integrations passed. Integrity guard passed at 90 test functions / 372 assert calls vs main 25 / 95. **VERIFIED** — `docs/evidence/phase13-full-tests.txt`, `docs/evidence/phase13-integrity.txt`.
+Evidence: before-fix real-input runs `docs/evidence/phase13-repro-before-1920.txt`, `phase13-repro-before-1366.txt`; after-fix runs `docs/evidence/phase13-ui-1920-final4.txt`, `phase13-ui-1366-final2.txt`; code/test commit only. Screenshot metadata/review docs and PNG evidence are prepared for the next commit. No push yet.

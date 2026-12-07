@@ -1,18 +1,17 @@
 # Screenshot observations
 
-These are visual notes from opening each PNG in the local image viewer. “No obvious z-fighting” is limited to the still image; flicker cannot be judged from a still.
+I opened and inspected each of the 20 PNG files. Notes describe the still image only; they cannot establish flicker or temporal z-fighting.
 
-| Screenshot | What is visible |
+| Screenshot | Observation |
 |---|---|
-| `01-main-menu.png` | A centered `Open Viewer` button appears on a plain gray background; the version label is at the lower right. |
-| `02-open-car-default.png` | The open-car package name and a red convertible model are visible, with the `CONTENT STATUS: DEMO` banner. The component tree shows its root row and says `No package loaded`. |
-| `03-component-selected.png` | The selected node label reads `rigthdoor_Material #71_0`; the vehicle remains centered. The component ID is wrapped one character per line, the selected tree row is not visible in the collapsed tree, and the panel visibly says `No component data available`. |
-| `04-hide-exterior.png` | The cabin and a front compartment area are exposed after hiding selected exterior-named nodes; several red and light-colored exterior pieces remain visible. |
-| `06-exploded.png` | The red convertible is spread apart at the midpoint explode setting; some geometry extends beyond the lower edge of the viewport. |
-| `07-lesson-library.png` | Lesson titles appear over the right-side tree area; long titles extend past the right edge. The open-car remains visible behind the panel. |
-| `08-lesson-step.png` | `Step 1 of 2` and `Locate: Sketchfab_model` are visible. The selected model is orange-highlighted and the component ID wraps vertically in the information panel. |
-| `09-about-screen.png` | The About panel shows version `0.1.0`, the CC BY 4.0 licence name, demo status, and attribution text. The translucent panel overlays the model. The capture harness had to reveal it because the About button handler left the panel hidden. |
-| `10-test-assembly.png` | The package name `Original Primitive Test Assembly` and its white primitive shapes are visible; the status banner says demo. The component tree says `No package loaded`. |
-| `11-demo-car.png` | The package name `Generic Demo Car` and blue/cyan/gray primitive geometry are visible; the status banner says demo. The component tree says `No package loaded`. |
-
-`05-engine-bay-focus.png` was not generated: the package’s `Engine Bay` group has an empty ID list. The skip is recorded in `MANIFEST.md` and the capture log.
+| `01-main-menu.png` (both sizes) | Plain gray background, centered Open Viewer button, version at lower right; sparse layout. |
+| `02-package-loaded-after.png` (both sizes) | Red Miata model is centered; open-car name, DEMO content banner, populated component tree, and Package ready state are visible. |
+| `03-component-selected-after.png` (both sizes) | rigthdoor tree row is selected and visible; ID and node path are single-line ellipses; info state reads No approved data; cyan highlight is visible. |
+| `04-hide-exterior-after.png` (both sizes) | Model remains visible after the selected structural hide operation; remaining mesh visibility and parent-chain reasons are listed in the UI-run evidence. The still does not establish semantic interior/exterior classification. |
+| `06-exploded-after.png` (both sizes) | Red car geometry is separated at slider midpoint and remains within the viewport. |
+| `07-lesson-library-after.png` (both sizes) | Lesson list is visible beside the component tree; the panels do not overlap in this capture. |
+| `08-lesson-step-after.png` (both sizes) | Lesson step and selected component are visible; info state is No approved data and highlight is cyan; lesson panel does not overlap the tree. |
+| `09-about-screen-after.png` (both sizes) | About panel shows app version, CC BY licence, DEMO status and attribution text; model is hidden while the panel is open. Raw Markdown markers from attribution text are visible. |
+| `10-test-assembly-after.png` (both sizes) | Test assembly package is loaded through the picker; white primitive shapes and DEMO banner are visible. |
+| `11-demo-car-after.png` (both sizes) | Demo-car package is loaded through the picker; blue, cyan and gray primitive geometry and DEMO banner are visible. |
+| `05-engine-bay-focus.png` | SKIPPED at both resolutions: Engine Bay focus group has an empty ID list. |

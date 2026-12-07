@@ -1,23 +1,19 @@
-# Screenshot defects
+# Defect review
 
-Severity meanings: **blocks demo** prevents the requested visible workflow from being demonstrated as represented; **annoying** impairs inspection or navigation; **cosmetic** does not prevent the state from being understood.
+Severity: **blocks demo** prevents use or clear interpretation of a required state; **annoying** impairs but does not prevent use; **cosmetic** is presentational. Fixed claims cite after screenshots and real-input run logs. Open items remain unresolved.
 
-## Blocks demo
+## Fixed
 
-- **About panel does not open from its button.** `09-about-screen.png` shows the About panel only after the capture harness made it visible; the button handler populated its text but left it hidden. The normal button path therefore does not present the attribution panel.
-- **Selected component details are unreadable and tree selection is not visible.** `03-component-selected.png` and `08-lesson-step.png` show the component ID wrapping one character per line and extending below the panel. The tree remains collapsed at `Sketchfab_model`; the selected door row is not visible. The info panel reads `No component data available` in the still although the capture log reports its internal state `No approved data`.
+- **About button did not open/close its panel — fixed.** Real About button clicks opened and closed the panel; opening hides the model and closing restores it. Evidence: `09-about-screen-after.png` at both sizes; `phase13-ui-1920-final4.txt`, `phase13-ui-1366-final2.txt`.
+- **Selected component information was unreadable or inconsistent, and selected tree row was not visible — fixed.** IDs and paths remain one-line ellipses; selected row is visible/scrolled; pending text says exactly “No approved data”. Evidence: `03-component-selected-after.png` at both sizes and corresponding UI-run logs.
+- **Tree displayed stale “No package loaded” after loading — fixed.** Loaded package tree/status is present in open-car, test-assembly and demo-car captures. Evidence: `02-package-loaded-after.png`, `10-test-assembly-after.png`, `11-demo-car-after.png` at both sizes.
+- **Lesson panel overlapped tree and long title handling was defective — fixed for tested layouts.** Tree and lesson panel are disjoint at both target sizes. Evidence: `07-lesson-library-after.png`, `08-lesson-step-after.png`, run assertion `lesson-tree-not-overlapped`.
+- **Exploded view clipped and reset did not prove exact restoration — fixed in tested state.** Midpoint geometry fits the viewport and a real Reset all click restored original transforms. Evidence: `06-exploded-after.png` and UI-run logs.
+- **About attribution text overlapped the model — fixed by hiding the model while About is open.** Evidence: `09-about-screen-after.png` and About open/close assertions in UI-run logs.
+- **Selected highlight was difficult to distinguish — fixed in inspected stills.** Cyan highlight is visible at the tested default camera. Evidence: `03-component-selected-after.png`, `08-lesson-step-after.png` at both sizes.
 
-## Annoying
+## Open / partial
 
-- **Lesson panel overlaps the component tree.** `07-lesson-library.png` and `08-lesson-step.png` show lesson text over the tree area; long lesson titles are cut off at the right edge.
-- **Tree status is stale after package load.** `02-open-car-default.png`, `10-test-assembly.png`, and `11-demo-car.png` show a loaded model and banner, while the tree panel says `No package loaded`.
-- **Exploded model is clipped by the viewport.** `06-exploded.png` shows exploded pieces extending beyond the lower edge of the frame.
-- **Hide-exterior state leaves exterior pieces visible.** `04-hide-exterior.png` exposes the cabin and engine area, but red and light-colored exterior pieces remain around the front and rear; this is a partial exposure state.
-- **About text overlays the model.** `09-about-screen.png` shows the translucent About panel over the model, with attribution text crossing the model silhouette.
-
-## Cosmetic
-
-- **Main menu is sparse.** `01-main-menu.png` shows the centered `Open Viewer` button and version label against a plain background.
-- **Selected mesh highlight is not distinct in the still.** `03-component-selected.png` shows the selected door mesh, but the color change is difficult to distinguish at this zoom.
-
-No black or empty viewport was captured. Static screenshots cannot establish flicker; no obvious z-fighting was visible in the inspected stills. These are still-image observations, not a temporal test.
+- **Hide exterior does not expose a semantically determined interior — partial, annoying.** The package structure and selected hide IDs control visibility; capture logs enumerate meshes still visible because their parent chain does not include the chosen hidden ID. These records do not establish semantic interior/exterior classification. The model was not edited. Evidence: `04-hide-exterior-after.png` and `phase13-ui-1920-final4.txt` / `phase13-ui-1366-final2.txt`.
+- **Main menu remains visually sparse — cosmetic, open.** The screenshots show a centered Open Viewer button and version label on a plain gray background. This was not in the listed fixes. Evidence: `01-main-menu.png` at both sizes.
+- **Dotted seams appear on some car surfaces; source is unknown.** Still screenshots cannot determine whether these are texture/mesh edges, z-fighting, or another cause, and cannot assess flicker. No fix attempted. Severity undetermined. Evidence: car captures, especially `02-package-loaded-after.png`; temporal behavior remains unverified.

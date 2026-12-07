@@ -1,17 +1,28 @@
 # Screenshot manifest
 
-All PNGs were captured in a windowed 1920×1080 Godot run using the project renderer and viewport texture `get_image().save_png()`. Adapter is taken from `RenderingServer.get_video_adapter_name()`. PNG encoding uses Godot's PNG encoder.
+Captured windowed in Godot 4.7.2 with the project renderer (OpenGL Compatibility), viewport texture readback and PNG save. States were driven by UI events; package switches used the package picker. GPU reported by Godot: NVIDIA GeForce RTX 3060 Laptop GPU. Timestamps use Asia/Kolkata (+05:30).
 
-| Filename | Package | State | Command | Resolution | GPU adapter | Timestamp (local) |
+Engine Bay capture is skipped: the group ID list is empty (`SKIPPED: group empty`).
+
+| Filename | Package | State | Command evidence | Resolution | GPU adapter | Timestamp (+05:30) |
 |---|---|---|---|---|---|---|
-| 01-main-menu.png | main-menu | No package — Main menu shown before starting the viewer | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:01 |
-| 02-open-car-default.png | open-car | Default viewer — Loaded package, component tree and content status banner | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:03 |
-| 03-component-selected.png | open-car | A wheel or door selected through ComponentManager — Selection changed through manager signals; selected tree row remains collapsed and the rendered pending state is inconsistent | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:03 |
-| 04-hide-exterior.png | open-car | Selected exterior-named model nodes hidden through ComponentManager — Visibility changes propagated to the component tree; 28 nodes hidden | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:03 |
-| — | open-car | Engine Bay focus — SKIPPED: group empty | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:03 |
-| 06-exploded.png | open-car | Explode amount set to 0.5 through ComponentManager — Midpoint explode state | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:03 |
-| 07-lesson-library.png | open-car | Lesson library opened by the viewer UI signal — Open-car lesson library | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:04 |
-| 08-lesson-step.png | open-car | First open-car lesson started through LessonLibrary — A sample lesson step active | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:04 |
-| 09-about-screen.png | open-car | About button handler populated the panel; harness revealed it because the handler leaves it hidden — Package attribution and licence panel | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:04 |
-| 10-test-assembly.png | test-assembly | Second package loaded through the viewer package-selection handler — Test assembly loaded without application code changes | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:04 |
-| 11-demo-car.png | demo-car | Demo package loaded through the viewer package-selection handler — Demo car package loaded | PowerShell -NoProfile -ExecutionPolicy Bypass -File tools\run_capture_screenshots.ps1 | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 14:32:04 |
+| `1920x1080/01-main-menu.png` | none (main menu) | main menu | `docs/evidence/phase13-main-menu-1920.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:11:39 +05:30 |
+| `1920x1080/02-package-loaded-after.png` | open-car | open-car loaded, tree and DEMO banner | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:05:32 +05:30 |
+| `1920x1080/03-component-selected-after.png` | open-car | open-car component selected | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:05:32 +05:30 |
+| `1920x1080/04-hide-exterior-after.png` | open-car | open-car selected structural hide state | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:05:34 +05:30 |
+| `1920x1080/06-exploded-after.png` | open-car | open-car explode slider midpoint | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:05:33 +05:30 |
+| `1920x1080/07-lesson-library-after.png` | open-car | open-car lesson library | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:05:32 +05:30 |
+| `1920x1080/08-lesson-step-after.png` | open-car | open-car lesson step | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:05:32 +05:30 |
+| `1920x1080/09-about-screen-after.png` | open-car | open-car About panel | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:05:32 +05:30 |
+| `1920x1080/10-test-assembly-after.png` | test-assembly | test-assembly loaded through package picker | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:06:07 +05:30 |
+| `1920x1080/11-demo-car-after.png` | demo-car | demo-car loaded through package picker | `docs/evidence/phase13-ui-1920-final4.txt` | 1920x1080 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:06:38 +05:30 |
+| `1366x768/01-main-menu.png` | none (main menu) | main menu | `docs/evidence/phase13-main-menu-1366.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:11:41 +05:30 |
+| `1366x768/02-package-loaded-after.png` | open-car | open-car loaded, tree and DEMO banner | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:07:32 +05:30 |
+| `1366x768/03-component-selected-after.png` | open-car | open-car component selected | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:07:32 +05:30 |
+| `1366x768/04-hide-exterior-after.png` | open-car | open-car selected structural hide state | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:07:34 +05:30 |
+| `1366x768/06-exploded-after.png` | open-car | open-car explode slider midpoint | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:07:34 +05:30 |
+| `1366x768/07-lesson-library-after.png` | open-car | open-car lesson library | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:07:32 +05:30 |
+| `1366x768/08-lesson-step-after.png` | open-car | open-car lesson step | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:07:32 +05:30 |
+| `1366x768/09-about-screen-after.png` | open-car | open-car About panel | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:07:32 +05:30 |
+| `1366x768/10-test-assembly-after.png` | test-assembly | test-assembly loaded through package picker | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:08:08 +05:30 |
+| `1366x768/11-demo-car-after.png` | demo-car | demo-car loaded through package picker | `docs/evidence/phase13-ui-1366-final2.txt` | 1366x768 | NVIDIA GeForce RTX 3060 Laptop GPU | 2026-12-07 16:08:46 +05:30 |
