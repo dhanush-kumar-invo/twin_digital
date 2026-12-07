@@ -1,0 +1,120 @@
+COMMAND: git status --short
+A  README.md
+ M STATE.md
+ M docs/requirements.md
+ M docs/traceability.md
+ M project.godot
+ M scenes/viewer.tscn
+ M tests/unit/test_component_info_panel.gd
+ M tests/unit/test_viewer_package_flow.gd
+ M ui/component_info_panel.gd
+ M viewer/component_manager.gd
+ M viewer/viewer_controller.gd
+?? content/open-car/curation.csv.import
+?? content/open-car/curation.node.translation
+?? core/curation_export.gd
+?? core/curation_export.gd.uid
+?? docs/curation-helper.md
+?? docs/evidence/engine-test-integrity.txt
+?? docs/evidence/phase10-applier-cli.txt
+?? docs/evidence/phase10-clipboard-integration.txt
+?? docs/evidence/phase10-godot-cli-help.txt
+?? docs/evidence/phase10-integrity.txt
+?? docs/evidence/phase10-package-audits.txt
+?? docs/evidence/phase10-tests-attempt1.txt
+?? docs/evidence/phase10-tests.txt
+?? docs/evidence/phase10-workspace-review.txt
+?? docs/evidence/review-amd-small-window-attempt2.txt
+?? tests/fixtures/curation/approved_update.approval.translation
+?? tests/fixtures/curation/approved_update.approver.translation
+?? tests/fixtures/curation/approved_update.category.translation
+?? tests/fixtures/curation/approved_update.csv.import
+?? tests/fixtures/curation/approved_update.description.translation
+?? tests/fixtures/curation/approved_update.display.translation
+?? tests/fixtures/curation/approved_update.node.translation
+?? tests/fixtures/curation/approved_update.source.translation
+?? tests/fixtures/curation/bad_date.approval.translation
+?? tests/fixtures/curation/bad_date.approver.translation
+?? tests/fixtures/curation/bad_date.category.translation
+?? tests/fixtures/curation/bad_date.csv.import
+?? tests/fixtures/curation/bad_date.description.translation
+?? tests/fixtures/curation/bad_date.display.translation
+?? tests/fixtures/curation/bad_date.node.translation
+?? tests/fixtures/curation/bad_date.source.translation
+?? tests/fixtures/curation/blank_approver.approval.translation
+?? tests/fixtures/curation/blank_approver.category.translation
+?? tests/fixtures/curation/blank_approver.csv.import
+?? tests/fixtures/curation/blank_approver.description.translation
+?? tests/fixtures/curation/blank_approver.display.translation
+?? tests/fixtures/curation/blank_approver.node.translation
+?? tests/fixtures/curation/blank_approver.source.translation
+?? tests/fixtures/curation/blank_description.approval.translation
+?? tests/fixtures/curation/blank_description.approver.translation
+?? tests/fixtures/curation/blank_description.category.translation
+?? tests/fixtures/curation/blank_description.csv.import
+?? tests/fixtures/curation/blank_description.display.translation
+?? tests/fixtures/curation/blank_description.node.translation
+?? tests/fixtures/curation/blank_description.source.translation
+?? tests/fixtures/curation/blank_source_url.approval.translation
+?? tests/fixtures/curation/blank_source_url.approver.translation
+?? tests/fixtures/curation/blank_source_url.category.translation
+?? tests/fixtures/curation/blank_source_url.csv.import
+?? tests/fixtures/curation/blank_source_url.description.translation
+?? tests/fixtures/curation/blank_source_url.display.translation
+?? tests/fixtures/curation/blank_source_url.node.translation
+?? tests/fixtures/curation/duplicate_id.approval.translation
+?? tests/fixtures/curation/duplicate_id.approver.translation
+?? tests/fixtures/curation/duplicate_id.category.translation
+?? tests/fixtures/curation/duplicate_id.csv.import
+?? tests/fixtures/curation/duplicate_id.description.translation
+?? tests/fixtures/curation/duplicate_id.display.translation
+?? tests/fixtures/curation/duplicate_id.node.translation
+?? tests/fixtures/curation/duplicate_id.source.translation
+?? tests/fixtures/curation/node_mismatch.approval.translation
+?? tests/fixtures/curation/node_mismatch.approver.translation
+?? tests/fixtures/curation/node_mismatch.category.translation
+?? tests/fixtures/curation/node_mismatch.csv.import
+?? tests/fixtures/curation/node_mismatch.description.translation
+?? tests/fixtures/curation/node_mismatch.display.translation
+?? tests/fixtures/curation/node_mismatch.node.translation
+?? tests/fixtures/curation/node_mismatch.source.translation
+?? tests/fixtures/curation/unknown_id.approval.translation
+?? tests/fixtures/curation/unknown_id.approver.translation
+?? tests/fixtures/curation/unknown_id.category.translation
+?? tests/fixtures/curation/unknown_id.csv.import
+?? tests/fixtures/curation/unknown_id.description.translation
+?? tests/fixtures/curation/unknown_id.display.translation
+?? tests/fixtures/curation/unknown_id.node.translation
+?? tests/fixtures/curation/unknown_id.source.translation
+?? tests/fixtures/curation/valid_row.approval.translation
+?? tests/fixtures/curation/valid_row.approver.translation
+?? tests/fixtures/curation/valid_row.category.translation
+?? tests/fixtures/curation/valid_row.csv.import
+?? tests/fixtures/curation/valid_row.description.translation
+?? tests/fixtures/curation/valid_row.display.translation
+?? tests/fixtures/curation/valid_row.node.translation
+?? tests/fixtures/curation/valid_row.source.translation
+?? tests/unit/test_curation_tooling.gd
+?? tests/unit/test_curation_tooling.gd.uid
+?? tests/unit/test_engine_bay_export_applier.gd
+?? tests/unit/test_engine_bay_export_applier.gd.uid
+?? tools/apply_engine_bay_export.gd
+?? tools/apply_engine_bay_export.gd.uid
+?? tools/engine_bay_export_applier.gd
+?? tools/engine_bay_export_applier.gd.uid
+?? tools/measure_package.gd.uid
+?? tools/reclassify_components.gd
+?? tools/reclassify_components.gd.uid
+?? ui/curation_helper_panel.gd
+?? ui/curation_helper_panel.gd.uid
+
+CLASSIFICATION OF LEFTOVERS FROM THE PREVIOUS REVIEW:
+A  README.md — staged one-line project title; not tooling and no phase evidence depends on it; left staged and not included in this commit.
+?? docs/evidence/engine-test-integrity.txt — historical raw test-integrity output; evidence only, superseded for this phase by phase10-integrity.txt; left untracked.
+?? docs/evidence/review-amd-small-window-attempt2.txt — historical raw performance attempt; evidence only, outside curation scope; left untracked.
+?? tools/measure_package.gd.uid — Godot resource-ID sidecar for the already tracked performance tool; no evidence depends on the sidecar; left untracked.
+?? tools/reclassify_components.gd — reproducible Godot utility classifying package entries from model structure; its implementation also clears approver values; committed as requested but not executed.
+?? tools/reclassify_components.gd.uid — Godot resource-ID sidecar for that utility; committed with its source.
+
+Godot generated .csv.import and .translation sidecars during headless import for content/open-car/curation.csv and the curation fixture CSVs. They are import artifacts, not required by test code or evidence; left untracked and not deleted, per instruction.
+The new phase10 source, tests, docs, and evidence files are intended phase deliverables and are staged explicitly. No model or incoming path was modified.

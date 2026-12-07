@@ -130,7 +130,9 @@ func select_component(component_id: String) -> void:
 	selected_component_id = component_id
 	_apply_highlight(component_id)
 	selection_changed.emit(selected_component_id)
-	component_info_changed.emit(_components[component_id].duplicate(true), _package_folder)
+	var selected_record: Dictionary = _components[component_id].duplicate(true)
+	selected_record["component_id"] = component_id
+	component_info_changed.emit(selected_record, _package_folder)
 
 
 func clear_selection() -> void:
@@ -139,6 +141,41 @@ func clear_selection() -> void:
 		selected_component_id = ""
 		selection_changed.emit("")
 	component_info_changed.emit({}, _package_folder)
+
+
+func visible_mesh_components() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for component_id in _component_order:
+		var node: Node = _component_nodes[component_id]
+		if node is MeshInstance3D and (node as MeshInstance3D).mesh != null and _visible_through_model_root(node):
+			result.append(_export_record(component_id, node))
+	return result
+
+
+func selected_mesh_component() -> Array[Dictionary]:
+	if selected_component_id.is_empty() or not _component_nodes.has(selected_component_id):
+		return []
+	var node: Node = _component_nodes[selected_component_id]
+	if not node is MeshInstance3D or (node as MeshInstance3D).mesh == null:
+		return []
+	return [_export_record(selected_component_id, node)]
+
+
+func _visible_through_model_root(node: Node) -> bool:
+	var cursor: Node = node
+	while cursor != null:
+		if cursor is CanvasItem and not (cursor as CanvasItem).visible:
+			return false
+		if cursor is Node3D and not (cursor as Node3D).visible:
+			return false
+		if cursor == _model_root:
+			return true
+		cursor = cursor.get_parent()
+	return false
+
+
+func _export_record(component_id: String, node: Node) -> Dictionary:
+	return {"component_id": component_id, "node_name": String(node.name)}
 
 
 func set_component_visibility(component_id: String, visible: bool) -> bool:

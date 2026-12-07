@@ -6,8 +6,8 @@
 
 | PDS deliverable | Requirements covering it | Coverage status |
 |---|---|---|
-| D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | REQ-003, REQ-004, REQ-005, REQ-006, REQ-008, REQ-009, REQ-013, REQ-014, REQ-016, REQ-017, REQ-018, REQ-031, REQ-035, REQ-036, REQ-038 | Covered by requirements. |
-| D2 — “User friendly software module allowing trainees to interact with internal parts.” | REQ-001, REQ-002, REQ-003, REQ-008, REQ-009, REQ-010, REQ-013, REQ-014, REQ-015, REQ-017, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-032, REQ-033, REQ-034, REQ-037, REQ-038, REQ-039 | Covered by requirements. |
+| D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | REQ-003, REQ-004, REQ-005, REQ-006, REQ-008, REQ-009, REQ-013, REQ-014, REQ-016, REQ-017, REQ-018, REQ-031, REQ-035, REQ-036, REQ-038, REQ-043, REQ-044 | Covered by requirements. |
+| D2 — “User friendly software module allowing trainees to interact with internal parts.” | REQ-001, REQ-002, REQ-003, REQ-008, REQ-009, REQ-010, REQ-013, REQ-014, REQ-015, REQ-017, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-032, REQ-033, REQ-034, REQ-037, REQ-038, REQ-039, REQ-042, REQ-043 | Covered by requirements. |
 | D3 — “Technical documentation and software installers for deployment across training institutes.” | REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-040 | Requirements assigned; implementation and verification status appears below. |
 
 No D1–D3 deliverable currently lacks an assigned requirement. “Covered by requirements” indicates trace links exist; it does not mean implementation or acceptance is complete. REQ-007, REQ-011, and REQ-012 are derived constraints, not PDS deliverables.
@@ -59,6 +59,9 @@ Statuses reflect observed evidence, not assumed acceptance. `VERIFIED` means the
 | REQ-039 | D2 | `test_tree_uses_approved_display_name_and_filters_to_approved_entries`. | VERIFIED using fixture records; open-car component descriptions remain pending. | `docs/evidence/phase9-final-tests.txt` |
 | REQ-040 | D3 support | About-panel tests display app version, package attribution, licence and content status, and missing-attribution state; viewer smoke test checks About wiring. | VERIFIED using open-car attribution and package metadata. | `docs/evidence/phase9-final-tests.txt` |
 | REQ-041 | Derived maintainability/test-integrity constraint | `tools/check_test_integrity.ps1 -BaseRef main` compares test-function and assertion-call counts. | VERIFIED for no count decrease against main; failure branch is code-inspected, not separately induced. | `docs/evidence/phase9-test-integrity.txt` |
+| REQ-042 | D2 | `test_selection_id_and_node_path_are_visible_and_id_can_be_copied`; package-selection test; windowed clipboard integration check. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-clipboard-integration.txt` |
+| REQ-043 | D1; D2 | `test_helper_mode_is_off_unless_setting_or_flag_enables_it`; visible/selected fixture exports; viewer save-dialog mode/access assertions. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-godot-cli-help.txt` |
+| REQ-044 | D1 | Engine Bay export applier tests cover valid data, unknown IDs, mismatched names, duplicate IDs, malformed rows, missing group, existing rows, and blank new rows; CLI confirms files stay unchanged after unknown-ID rejection. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-applier-cli.txt` |
 
 ## Final verification run
 
@@ -67,3 +70,7 @@ The Phase 8 evidence contains the full GUT transcript, runner exit code, headles
 ## Phase 9 verification run
 
 GUT passed 74/74 tests with 1,884 assertions; Start and transform-restoration integration checks passed; the curation CLI imported one temporary fixture row without changing open-car; test-integrity comparison passed against `main`; package audit results were PASS for demo-car, open-car, and test-assembly. Exact commands and raw outputs are in the linked `docs/evidence/phase9-*.txt` files. Open-car curation data remains blank and the Engine Bay focus group has an empty ID list.
+
+## Phase 10 curation tooling verification run
+
+GUT passed 84/84 tests with 1,929 assertions; Start and transform-restoration integration checks passed. The test-integrity guard passed at 84 test functions / 334 assert calls against main's 25 / 95. Package audits passed for demo-car, open-car, and test-assembly. The export-application CLI added two ID/name rows and populated a temporary Engine Bay fixture; a second run rejected an unknown ID with exit code 2 and left both files unchanged. A windowed Godot check confirmed the ID copy button writes the ID to the system clipboard. Exact commands and raw output are in `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`, `docs/evidence/phase10-applier-cli.txt`, and `docs/evidence/phase10-clipboard-integration.txt`.

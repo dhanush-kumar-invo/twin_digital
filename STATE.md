@@ -2,9 +2,9 @@
 
 ## Resume point
 
-- Current phase: Phase 9 engine-bay curation workflow is committed and pushed on `overnight-build` as `41828a1ea3e7ce651c025b61ab4361873585783b`; no push to `main`. **VERIFIED** — `docs/evidence/phase9-final-tests.txt`, `docs/evidence/phase9-push.txt`.
-- Last completed step: GUT passed 74/74 tests with 1,884 assertions; Start and transform integration checks passed; all three package audits passed; curation importer CLI and test-integrity check exited 0. **VERIFIED** — `docs/evidence/phase9-final-tests.txt`, `docs/evidence/phase9-final-package-audits.txt`, `docs/evidence/phase9-importer-cli.txt`, `docs/evidence/phase9-test-integrity.txt`.
-- Next step: human curation of the 30 candidate rows after source and description approval; the Engine Bay focus group remains empty until IDs are approved.
+- Current phase: Phase 10 curation tooling is implemented and locally verified on `overnight-build`; no push to `main`. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
+- Last completed step: GUT passed 84/84 tests with 1,929 assertions; Start/transform integration checks, curation export CLI acceptance/rejection, clipboard integration, integrity guard, and all package audits passed. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-applier-cli.txt`, `docs/evidence/phase10-clipboard-integration.txt`, `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
+- Next step: human curates the exported node IDs and approves descriptions/source records before applying them to the Engine Bay group.
 - Open blockers: GitHub Actions execution remains **UNVERIFIED**; Windows export remains **BLOCKED** because matching Godot export templates are absent; customer T-90 assets and approvals remain outstanding.
 
 ## Final report — 2026-12-07
@@ -56,6 +56,13 @@ The project is **not finished for customer deployment**. Work is on branch `over
 ### Phase 9 delivery
 
 - Implementation commit `41828a1ea3e7ce651c025b61ab4361873585783b` was pushed to `origin/overnight-build`; push exited 0. **VERIFIED** — `docs/evidence/phase9-push.txt`.
+
+### Phase 10 local result
+
+- Component ID and node path display; copy-ID button; opt-in curation mode; visible/selected TSV export; and Engine Bay export applier are implemented and tested. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-clipboard-integration.txt`, `docs/evidence/phase10-applier-cli.txt`.
+- Curation helper is disabled by default; the project setting and `--curation-helper` user argument enable it. Godot help confirms `--` forwards user arguments to `OS.get_cmdline_user_args()`. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-godot-cli-help.txt`.
+- No component descriptions were written. The export applier was run only against a temporary package under `.godot/test-data`; open-car package files and model were not changed. **VERIFIED** — `docs/evidence/phase10-applier-cli.txt`; package audits in `docs/evidence/phase10-package-audits.txt`.
+- Current integrity counts are 84 test functions / 334 assert calls versus main at 25 / 95; all three package audits passed. **VERIFIED** — `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
 
 ## Commit history
 

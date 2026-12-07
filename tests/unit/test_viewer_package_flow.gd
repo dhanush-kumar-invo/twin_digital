@@ -109,8 +109,12 @@ func test_selecting_component_updates_information_panel_from_package_record() ->
 	var name_label: Label = panel.get("_name")
 	var description_label: Label = panel.get("_description")
 	var approval_state: Label = panel.get("_approval_state")
+	var component_id_label: Label = panel.get("_component_id")
+	var node_path_label: Label = panel.get("_node_path")
 	assert_eq(name_label.text, expected.name)
 	assert_eq(description_label.text, expected.description)
+	assert_eq(component_id_label.text, component_id)
+	assert_eq(node_path_label.text, expected.node_path)
 	assert_true(approval_state.visible)
 	assert_eq(approval_state.text, "No approved data")
 

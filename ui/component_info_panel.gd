@@ -9,10 +9,15 @@ var _approval_date: Label
 var _approval_state: Label
 var _image: TextureRect
 var _package_status: Label
+var _component_id: Label
+var _node_path: Label
+var _copy_id_button: Button
+var _clipboard_writer: Callable
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(360, 260)
+	_clipboard_writer = Callable(self, "_write_to_clipboard")
+	custom_minimum_size = Vector2(360, 340)
 	var layout := VBoxContainer.new()
 	add_child(layout)
 	_package_status = Label.new()
@@ -25,6 +30,16 @@ func _ready() -> void:
 	_name.add_theme_font_size_override("font_size", 20)
 	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layout.add_child(_name)
+	_component_id = _add_field(layout, "Component ID")
+	_node_path = _add_field(layout, "Node path")
+	_component_id.name = "ComponentID"
+	_node_path.name = "NodePath"
+	_copy_id_button = Button.new()
+	_copy_id_button.name = "CopyComponentID"
+	_copy_id_button.text = "Copy component ID"
+	_copy_id_button.disabled = true
+	_copy_id_button.pressed.connect(_copy_component_id)
+	layout.add_child(_copy_id_button)
 	_category = _add_field(layout, "Category")
 	_description = _add_field(layout, "Description")
 	_description.custom_minimum_size.y = 54
@@ -56,6 +71,9 @@ func show_component_data(component_data: Dictionary, package_folder: String) -> 
 	if _name == null:
 		return
 	var missing := component_data.is_empty()
+	_component_id.text = String(component_data.get("component_id", component_data.get("id", "")))
+	_node_path.text = String(component_data.get("node_path", ""))
+	_copy_id_button.disabled = _component_id.text.is_empty()
 	_name.text = String(component_data.get("name", ""))
 	_category.text = String(component_data.get("category", ""))
 	_description.text = String(component_data.get("description", ""))
@@ -73,6 +91,15 @@ func show_component_data(component_data: Dictionary, package_folder: String) -> 
 		if image != null:
 			_image.texture = ImageTexture.create_from_image(image)
 			_image.visible = true
+
+
+func _copy_component_id() -> void:
+	if not _component_id.text.is_empty() and _clipboard_writer.is_valid():
+		_clipboard_writer.call(_component_id.text)
+
+
+func _write_to_clipboard(value: String) -> void:
+	DisplayServer.clipboard_set(value)
 
 
 func _add_field(layout: VBoxContainer, label_text: String) -> Label:

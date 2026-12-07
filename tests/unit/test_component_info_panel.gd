@@ -56,6 +56,27 @@ func test_package_status_has_a_visible_banner() -> void:
 	assert_eq(_panel._package_status.text, "CONTENT STATUS: DEMO")
 
 
+func test_selection_id_and_node_path_are_visible_and_id_can_be_copied() -> void:
+	_panel.show_component_data({
+		"component_id": "cmp-engine",
+		"name": "EngineNode",
+		"node_path": "Root/EngineNode",
+		"description": "pending approval"
+	}, "")
+	assert_eq(_panel._component_id.text, "cmp-engine")
+	assert_eq(_panel._node_path.text, "Root/EngineNode")
+	assert_false(_panel._copy_id_button.disabled)
+	var copied_ids: Array[String] = []
+	_panel._clipboard_writer = func(value: String) -> void: copied_ids.append(value)
+	_panel._copy_id_button.pressed.emit()
+	assert_eq(copied_ids, ["cmp-engine"])
+
+
+func test_copy_button_is_disabled_without_a_selected_component_id() -> void:
+	_panel.show_component_data({}, "")
+	assert_true(_panel._copy_id_button.disabled)
+
+
 func test_reference_image_is_loaded_only_from_package_relative_path() -> void:
 	var folder := ProjectSettings.globalize_path("user://component-panel-test")
 	DirAccess.make_dir_recursive_absolute(folder)
