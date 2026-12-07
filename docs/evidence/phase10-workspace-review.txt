@@ -118,3 +118,90 @@ A  README.md — staged one-line project title; not tooling and no phase evidenc
 
 Godot generated .csv.import and .translation sidecars during headless import for content/open-car/curation.csv and the curation fixture CSVs. They are import artifacts, not required by test code or evidence; left untracked and not deleted, per instruction.
 The new phase10 source, tests, docs, and evidence files are intended phase deliverables and are staged explicitly. No model or incoming path was modified.
+
+POST-COMMIT STATUS:
+COMMAND: git status --short
+A  README.md
+ M docs/evidence/phase10-workspace-review.txt
+?? content/open-car/curation.csv.import
+?? content/open-car/curation.node.translation
+?? docs/evidence/engine-test-integrity.txt
+?? docs/evidence/phase10-git.txt
+?? docs/evidence/phase10-reclassify-tool.txt
+?? docs/evidence/review-amd-small-window-attempt2.txt
+?? tests/fixtures/curation/approved_update.approval.translation
+?? tests/fixtures/curation/approved_update.approver.translation
+?? tests/fixtures/curation/approved_update.category.translation
+?? tests/fixtures/curation/approved_update.csv.import
+?? tests/fixtures/curation/approved_update.description.translation
+?? tests/fixtures/curation/approved_update.display.translation
+?? tests/fixtures/curation/approved_update.node.translation
+?? tests/fixtures/curation/approved_update.source.translation
+?? tests/fixtures/curation/bad_date.approval.translation
+?? tests/fixtures/curation/bad_date.approver.translation
+?? tests/fixtures/curation/bad_date.category.translation
+?? tests/fixtures/curation/bad_date.csv.import
+?? tests/fixtures/curation/bad_date.description.translation
+?? tests/fixtures/curation/bad_date.display.translation
+?? tests/fixtures/curation/bad_date.node.translation
+?? tests/fixtures/curation/bad_date.source.translation
+?? tests/fixtures/curation/blank_approver.approval.translation
+?? tests/fixtures/curation/blank_approver.category.translation
+?? tests/fixtures/curation/blank_approver.csv.import
+?? tests/fixtures/curation/blank_approver.description.translation
+?? tests/fixtures/curation/blank_approver.display.translation
+?? tests/fixtures/curation/blank_approver.node.translation
+?? tests/fixtures/curation/blank_approver.source.translation
+?? tests/fixtures/curation/blank_description.approval.translation
+?? tests/fixtures/curation/blank_description.approver.translation
+?? tests/fixtures/curation/blank_description.category.translation
+?? tests/fixtures/curation/blank_description.csv.import
+?? tests/fixtures/curation/blank_description.display.translation
+?? tests/fixtures/curation/blank_description.node.translation
+?? tests/fixtures/curation/blank_description.source.translation
+?? tests/fixtures/curation/blank_source_url.approval.translation
+?? tests/fixtures/curation/blank_source_url.approver.translation
+?? tests/fixtures/curation/blank_source_url.category.translation
+?? tests/fixtures/curation/blank_source_url.csv.import
+?? tests/fixtures/curation/blank_source_url.description.translation
+?? tests/fixtures/curation/blank_source_url.display.translation
+?? tests/fixtures/curation/blank_source_url.node.translation
+?? tests/fixtures/curation/duplicate_id.approval.translation
+?? tests/fixtures/curation/duplicate_id.approver.translation
+?? tests/fixtures/curation/duplicate_id.category.translation
+?? tests/fixtures/curation/duplicate_id.csv.import
+?? tests/fixtures/curation/duplicate_id.description.translation
+?? tests/fixtures/curation/duplicate_id.display.translation
+?? tests/fixtures/curation/duplicate_id.node.translation
+?? tests/fixtures/curation/duplicate_id.source.translation
+?? tests/fixtures/curation/node_mismatch.approval.translation
+?? tests/fixtures/curation/node_mismatch.approver.translation
+?? tests/fixtures/curation/node_mismatch.category.translation
+?? tests/fixtures/curation/node_mismatch.csv.import
+?? tests/fixtures/curation/node_mismatch.description.translation
+?? tests/fixtures/curation/node_mismatch.display.translation
+?? tests/fixtures/curation/node_mismatch.node.translation
+?? tests/fixtures/curation/node_mismatch.source.translation
+?? tests/fixtures/curation/unknown_id.approval.translation
+?? tests/fixtures/curation/unknown_id.approver.translation
+?? tests/fixtures/curation/unknown_id.category.translation
+?? tests/fixtures/curation/unknown_id.csv.import
+?? tests/fixtures/curation/unknown_id.description.translation
+?? tests/fixtures/curation/unknown_id.display.translation
+?? tests/fixtures/curation/unknown_id.node.translation
+?? tests/fixtures/curation/unknown_id.source.translation
+?? tests/fixtures/curation/valid_row.approval.translation
+?? tests/fixtures/curation/valid_row.approver.translation
+?? tests/fixtures/curation/valid_row.category.translation
+?? tests/fixtures/curation/valid_row.csv.import
+?? tests/fixtures/curation/valid_row.description.translation
+?? tests/fixtures/curation/valid_row.display.translation
+?? tests/fixtures/curation/valid_row.node.translation
+?? tests/fixtures/curation/valid_row.source.translation
+?? tools/measure_package.gd.uid
+
+The staged README remains staged and was not included in commit c35be85. The reclassify tool and its UID are now committed. The old evidence files and measure_package UID remain untracked. Godot-generated CSV import sidecars remain untracked and were not deleted.
+
+POST-COMMIT CORRECTION:
+The earlier pre-commit inventory said the reclassification utility had not yet been executed. It was subsequently executed only against a temporary test-assembly copy; exact output is in docs/evidence/phase10-reclassify-tool.txt. No shipped package was reclassified.
+The staged README was not included in commit c35be85; git show --stat --summary HEAD confirms the committed file set. The README remains staged in the current working tree.

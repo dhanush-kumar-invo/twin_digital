@@ -2,9 +2,9 @@
 
 ## Resume point
 
-- Current phase: Phase 10 curation tooling is implemented and locally verified on `overnight-build`; no push to `main`. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
+- Current phase: Phase 10 curation tooling is implemented and committed locally as `c35be858295d5186c54453970a71ce9b47eb2111` on `overnight-build`; no push to `main`. **VERIFIED** — `docs/evidence/phase10-git.txt`, `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
 - Last completed step: GUT passed 84/84 tests with 1,929 assertions; Start/transform integration checks, curation export CLI acceptance/rejection, clipboard integration, integrity guard, and all package audits passed. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-applier-cli.txt`, `docs/evidence/phase10-clipboard-integration.txt`, `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
-- Next step: human curates the exported node IDs and approves descriptions/source records before applying them to the Engine Bay group.
+- Next step: human curates the exported node IDs and approves source records before applying them to the Engine Bay group; descriptions remain unwritten.
 - Open blockers: GitHub Actions execution remains **UNVERIFIED**; Windows export remains **BLOCKED** because matching Godot export templates are absent; customer T-90 assets and approvals remain outstanding.
 
 ## Final report — 2026-12-07
@@ -59,10 +59,14 @@ The project is **not finished for customer deployment**. Work is on branch `over
 
 ### Phase 10 local result
 
+- Phase 10 commit `c35be858295d5186c54453970a71ce9b47eb2111` is on local branch `overnight-build`; it has not been pushed. **VERIFIED** — `docs/evidence/phase10-git.txt`.
 - Component ID and node path display; copy-ID button; opt-in curation mode; visible/selected TSV export; and Engine Bay export applier are implemented and tested. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-clipboard-integration.txt`, `docs/evidence/phase10-applier-cli.txt`.
 - Curation helper is disabled by default; the project setting and `--curation-helper` user argument enable it. Godot help confirms `--` forwards user arguments to `OS.get_cmdline_user_args()`. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-godot-cli-help.txt`.
 - No component descriptions were written. The export applier was run only against a temporary package under `.godot/test-data`; open-car package files and model were not changed. **VERIFIED** — `docs/evidence/phase10-applier-cli.txt`; package audits in `docs/evidence/phase10-package-audits.txt`.
 - Current integrity counts are 84 test functions / 334 assert calls versus main at 25 / 95; all three package audits passed. **VERIFIED** — `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
+- The previously untracked structure reclassifier was run against a temporary copy of `content/test-assembly`; it reclassified 9 entries and exited 0. It was not run on a shipped package. **VERIFIED** — `docs/evidence/phase10-reclassify-tool.txt`.
+- Workspace review retained the staged README, historical evidence files, measurement-tool UID, and Godot-generated CSV import sidecars; no files were deleted. The reclassifier source and UID were committed as reproducible tooling. **VERIFIED** — `docs/evidence/phase10-workspace-review.txt`, `docs/evidence/phase10-git.txt`.
+- The initial headless clipboard assertion failed because the headless display server returned an empty clipboard value; the test now checks the button's ID handoff, and a windowed check passed against the actual system clipboard API. **VERIFIED history** — `docs/evidence/phase10-tests-attempt1.txt`; corrected tests and integration — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-clipboard-integration.txt`.
 
 ## Commit history
 

@@ -1,0 +1,148 @@
+COMMAND: git branch --show-current
+overnight-build
+
+COMMAND: git rev-parse HEAD
+c35be858295d5186c54453970a71ce9b47eb2111
+
+COMMAND: git status -sb
+## overnight-build
+A  README.md
+?? content/open-car/curation.csv.import
+?? content/open-car/curation.node.translation
+?? docs/evidence/engine-test-integrity.txt
+?? docs/evidence/phase10-git.txt
+?? docs/evidence/phase10-reclassify-tool.txt
+?? docs/evidence/review-amd-small-window-attempt2.txt
+?? tests/fixtures/curation/approved_update.approval.translation
+?? tests/fixtures/curation/approved_update.approver.translation
+?? tests/fixtures/curation/approved_update.category.translation
+?? tests/fixtures/curation/approved_update.csv.import
+?? tests/fixtures/curation/approved_update.description.translation
+?? tests/fixtures/curation/approved_update.display.translation
+?? tests/fixtures/curation/approved_update.node.translation
+?? tests/fixtures/curation/approved_update.source.translation
+?? tests/fixtures/curation/bad_date.approval.translation
+?? tests/fixtures/curation/bad_date.approver.translation
+?? tests/fixtures/curation/bad_date.category.translation
+?? tests/fixtures/curation/bad_date.csv.import
+?? tests/fixtures/curation/bad_date.description.translation
+?? tests/fixtures/curation/bad_date.display.translation
+?? tests/fixtures/curation/bad_date.node.translation
+?? tests/fixtures/curation/bad_date.source.translation
+?? tests/fixtures/curation/blank_approver.approval.translation
+?? tests/fixtures/curation/blank_approver.category.translation
+?? tests/fixtures/curation/blank_approver.csv.import
+?? tests/fixtures/curation/blank_approver.description.translation
+?? tests/fixtures/curation/blank_approver.display.translation
+?? tests/fixtures/curation/blank_approver.node.translation
+?? tests/fixtures/curation/blank_approver.source.translation
+?? tests/fixtures/curation/blank_description.approval.translation
+?? tests/fixtures/curation/blank_description.approver.translation
+?? tests/fixtures/curation/blank_description.category.translation
+?? tests/fixtures/curation/blank_description.csv.import
+?? tests/fixtures/curation/blank_description.display.translation
+?? tests/fixtures/curation/blank_description.node.translation
+?? tests/fixtures/curation/blank_description.source.translation
+?? tests/fixtures/curation/blank_source_url.approval.translation
+?? tests/fixtures/curation/blank_source_url.approver.translation
+?? tests/fixtures/curation/blank_source_url.category.translation
+?? tests/fixtures/curation/blank_source_url.csv.import
+?? tests/fixtures/curation/blank_source_url.description.translation
+?? tests/fixtures/curation/blank_source_url.display.translation
+?? tests/fixtures/curation/blank_source_url.node.translation
+?? tests/fixtures/curation/duplicate_id.approval.translation
+?? tests/fixtures/curation/duplicate_id.approver.translation
+?? tests/fixtures/curation/duplicate_id.category.translation
+?? tests/fixtures/curation/duplicate_id.csv.import
+?? tests/fixtures/curation/duplicate_id.description.translation
+?? tests/fixtures/curation/duplicate_id.display.translation
+?? tests/fixtures/curation/duplicate_id.node.translation
+?? tests/fixtures/curation/duplicate_id.source.translation
+?? tests/fixtures/curation/node_mismatch.approval.translation
+?? tests/fixtures/curation/node_mismatch.approver.translation
+?? tests/fixtures/curation/node_mismatch.category.translation
+?? tests/fixtures/curation/node_mismatch.csv.import
+?? tests/fixtures/curation/node_mismatch.description.translation
+?? tests/fixtures/curation/node_mismatch.display.translation
+?? tests/fixtures/curation/node_mismatch.node.translation
+?? tests/fixtures/curation/node_mismatch.source.translation
+?? tests/fixtures/curation/unknown_id.approval.translation
+?? tests/fixtures/curation/unknown_id.approver.translation
+?? tests/fixtures/curation/unknown_id.category.translation
+?? tests/fixtures/curation/unknown_id.csv.import
+?? tests/fixtures/curation/unknown_id.description.translation
+?? tests/fixtures/curation/unknown_id.display.translation
+?? tests/fixtures/curation/unknown_id.node.translation
+?? tests/fixtures/curation/unknown_id.source.translation
+?? tests/fixtures/curation/valid_row.approval.translation
+?? tests/fixtures/curation/valid_row.approver.translation
+?? tests/fixtures/curation/valid_row.category.translation
+?? tests/fixtures/curation/valid_row.csv.import
+?? tests/fixtures/curation/valid_row.description.translation
+?? tests/fixtures/curation/valid_row.display.translation
+?? tests/fixtures/curation/valid_row.node.translation
+?? tests/fixtures/curation/valid_row.source.translation
+?? tools/measure_package.gd.uid
+
+COMMAND: git show --stat --oneline --summary HEAD
+c35be85 phase 10: add curation helper tooling
+ STATE.md                                         |   13 +-
+ core/curation_export.gd                          |   27 +
+ core/curation_export.gd.uid                      |    1 +
+ docs/curation-helper.md                          |   21 +
+ docs/evidence/phase10-applier-cli.txt            |   53 +
+ docs/evidence/phase10-clipboard-integration.txt  |    6 +
+ docs/evidence/phase10-godot-cli-help.txt         |  131 ++
+ docs/evidence/phase10-integrity.txt              |    8 +
+ docs/evidence/phase10-package-audits.txt         | 1674 ++++++++++++++++++++++
+ docs/evidence/phase10-tests-attempt1.txt         |  314 ++++
+ docs/evidence/phase10-tests.txt                  |  222 +++
+ docs/evidence/phase10-workspace-review.txt       |  120 ++
+ docs/requirements.md                             |    3 +
+ docs/traceability.md                             |   11 +-
+ project.godot                                    |    4 +
+ scenes/viewer.tscn                               |   17 +-
+ tests/unit/test_component_info_panel.gd          |   21 +
+ tests/unit/test_curation_tooling.gd              |  108 ++
+ tests/unit/test_curation_tooling.gd.uid          |    1 +
+ tests/unit/test_engine_bay_export_applier.gd     |   70 +
+ tests/unit/test_engine_bay_export_applier.gd.uid |    1 +
+ tests/unit/test_viewer_package_flow.gd           |    4 +
+ tools/apply_engine_bay_export.gd                 |   71 +
+ tools/apply_engine_bay_export.gd.uid             |    1 +
+ tools/engine_bay_export_applier.gd               |  100 ++
+ tools/engine_bay_export_applier.gd.uid           |    1 +
+ tools/reclassify_components.gd                   |   54 +
+ tools/reclassify_components.gd.uid               |    1 +
+ ui/component_info_panel.gd                       |   29 +-
+ ui/curation_helper_panel.gd                      |   38 +
+ ui/curation_helper_panel.gd.uid                  |    1 +
+ viewer/component_manager.gd                      |   39 +-
+ viewer/viewer_controller.gd                      |   46 +
+ 33 files changed, 3203 insertions(+), 8 deletions(-)
+ create mode 100644 core/curation_export.gd
+ create mode 100644 core/curation_export.gd.uid
+ create mode 100644 docs/curation-helper.md
+ create mode 100644 docs/evidence/phase10-applier-cli.txt
+ create mode 100644 docs/evidence/phase10-clipboard-integration.txt
+ create mode 100644 docs/evidence/phase10-godot-cli-help.txt
+ create mode 100644 docs/evidence/phase10-integrity.txt
+ create mode 100644 docs/evidence/phase10-package-audits.txt
+ create mode 100644 docs/evidence/phase10-tests-attempt1.txt
+ create mode 100644 docs/evidence/phase10-tests.txt
+ create mode 100644 docs/evidence/phase10-workspace-review.txt
+ create mode 100644 tests/unit/test_curation_tooling.gd
+ create mode 100644 tests/unit/test_curation_tooling.gd.uid
+ create mode 100644 tests/unit/test_engine_bay_export_applier.gd
+ create mode 100644 tests/unit/test_engine_bay_export_applier.gd.uid
+ create mode 100644 tools/apply_engine_bay_export.gd
+ create mode 100644 tools/apply_engine_bay_export.gd.uid
+ create mode 100644 tools/engine_bay_export_applier.gd
+ create mode 100644 tools/engine_bay_export_applier.gd.uid
+ create mode 100644 tools/reclassify_components.gd
+ create mode 100644 tools/reclassify_components.gd.uid
+ create mode 100644 ui/curation_helper_panel.gd
+ create mode 100644 ui/curation_helper_panel.gd.uid
+
+COMMAND: git diff HEAD^ HEAD -- content/open-car incoming
+The commit contains no changes to content/open-car or incoming.
