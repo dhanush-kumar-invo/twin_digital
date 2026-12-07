@@ -1,0 +1,53 @@
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1280x720 --fixed-fps 24 --write-movie 'C:\dev\twin-video-output\tutorial\module.ogv' --script res://tools/capture_tutorial_flow.gd -- movie 'C:\dev\twin-video-output\tutorial'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 24 FPS...
+PASS tutorial flow viewport=(1280, 720) mode=movie
+--------------------------------------------------------------------------------
+Done recording movie at path: C:\dev\twin-video-output\tutorial\module.ogv
+105 frames at 24 FPS (movie length: 00:00:04:09), recorded in 00:00:07 (57% of real-time speed).
+CPU render time: 0.28 seconds (average: 2.66 ms/frame)
+GPU render time: 0.07 seconds (average: 0.66 ms/frame)
+Encoding time: 1.14 seconds (average: 10.81 ms/frame)
+--------------------------------------------------------------------------------
+EXIT=0
+
+FullName : C:\dev\twin-video-output\tutorial\module.ogv
+Length   : 263246
+
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --script .godot/tutorial-movie-review.gd -- 'C:\dev\twin-video-output\tutorial\module.ogv'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+FRAME 0 (1152, 648) SAVE=0
+FRAME 1 (1152, 648) SAVE=0
+FRAME 2 (1152, 648) SAVE=0
+PLAYBACK_EXIT=0
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1280x720 --fixed-fps 24 --write-movie 'C:\dev\twin-video-output\tutorial\module-final.ogv' --script res://tools/capture_tutorial_flow.gd -- movie 'C:\dev\twin-video-output\tutorial'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 24 FPS...
+PASS tutorial flow viewport=(1280, 720) mode=movie
+--------------------------------------------------------------------------------
+Done recording movie at path: C:\dev\twin-video-output\tutorial\module-final.ogv
+105 frames at 24 FPS (movie length: 00:00:04:09), recorded in 00:00:08 (50% of real-time speed).
+CPU render time: 0.38 seconds (average: 3.59 ms/frame)
+GPU render time: 0.11 seconds (average: 1.00 ms/frame)
+Encoding time: 1.41 seconds (average: 13.47 ms/frame)
+--------------------------------------------------------------------------------
+EXIT=0
+
+FullName                                           Length
+--------                                           ------
+C:\dev\twin-video-output\tutorial\module-final.ogv 251110
+
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --script .godot/tutorial-movie-review.gd -- 'C:\dev\twin-video-output\tutorial\module-final.ogv'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+FRAME 0 (1152, 648) SAVE=0
+FRAME 1 (1152, 648) SAVE=0
+FRAME 2 (1152, 648) SAVE=0
+PLAYBACK_EXIT=0

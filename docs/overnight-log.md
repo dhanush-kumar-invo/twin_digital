@@ -267,3 +267,5 @@ Result: push exited 0; remote advanced `330eae2..8c05f55`, and local/remote feat
 [2026-12-07] Phase 16 — a897cca pushed after run #21 showed SMOKE_TEST_PASS after the shell exit check. Run #22 and draft PR #1 passed. Downloaded and smoked the artifact locally: exit 0. Evidence: handover-retry-failure.txt, handover-green.txt, handover-artifact.txt, handover-pr.txt. Local tests and integrity passed. Unity folder absent, local OpenXR docs unavailable in checked paths, and Higgsfield key absent. Windowed reference probe and all 16 reference captures succeeded. Evidence: handover-environment.txt and handover-render.txt.
 
 [2026-12-07] Phase 17 — preserved the opening prototype on tutorial-flow in a72bb8c. Commands and workspace output: docs/evidence/tutorial-git-inventory.txt.
+
+[2026-12-07] Phase 17 — d236067 added tutorial narration metadata and CSV import. Python fixture tests passed. Evidence: docs/evidence/tutorial-importer-tests.txt. Windowed input, movie and local suite evidence: tutorial-capture.txt, tutorial-movie.txt, tutorial-full-tests.txt and tutorial-integrity.txt.

@@ -1,0 +1,45 @@
+
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1920x1080 --script res://tools/capture_tutorial_flow.gd -- screenshots 'C:\dev\twin-video-output\tutorial\1920x1080'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+01-opening (1920, 1080) save=0
+02-module-list (1920, 1080) save=0
+03-module-step (1920, 1080) save=0
+04-hand-over (1920, 1080) save=0
+05-experience (1920, 1080) save=0
+PASS tutorial flow viewport=(1920, 1080) mode=screenshots
+EXIT=0
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1366x768 --script res://tools/capture_tutorial_flow.gd -- screenshots 'C:\dev\twin-video-output\tutorial\1366x768'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+01-opening (1366, 768) save=0
+02-module-list (1366, 768) save=0
+03-module-step (1366, 768) save=0
+04-hand-over (1366, 768) save=0
+05-experience (1366, 768) save=0
+PASS tutorial flow viewport=(1366, 768) mode=screenshots
+EXIT=0
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1920x1080 --script res://tools/capture_tutorial_flow.gd -- screenshots 'C:\dev\twin-video-output\tutorial\1920x1080'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+01-opening (1920, 1080) save=0
+02-module-list (1920, 1080) save=0
+03-module-step (1920, 1080) save=0
+04-hand-over (1920, 1080) save=0
+05-experience (1920, 1080) save=0
+PASS tutorial flow viewport=(1920, 1080) mode=screenshots
+EXIT=0
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1366x768 --script res://tools/capture_tutorial_flow.gd -- screenshots 'C:\dev\twin-video-output\tutorial\1366x768'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+01-opening (1366, 768) save=0
+02-module-list (1366, 768) save=0
+03-module-step (1366, 768) save=0
+04-hand-over (1366, 768) save=0
+05-experience (1366, 768) save=0
+PASS tutorial flow viewport=(1366, 768) mode=screenshots
+EXIT=0
