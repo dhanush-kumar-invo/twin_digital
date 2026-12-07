@@ -168,3 +168,16 @@ Commit: 91fdcc4ec9015ff00ddc303970aaa7cec64ffbd2. Push pending; main not pushed.
 [2026-12-07 13:15:30 +05:30] Phase 11 commits pushed to the feature branch.
 Commands: `git push origin HEAD:refs/heads/overnight-build`; `git rev-parse HEAD`; `git rev-parse origin/overnight-build`.
 Result: push exited 0; remote `overnight-build` advanced from `ad696f0` to `f0e9d6f`. `main` was not pushed. Exact output: `docs/evidence/phase11-push.txt`.
+[2026-12-07 14:28:36 +05:30] Phase 12 Part A — CI export workflow inspected and artifact upload configured.
+Changed: confirmed the workflow executes a real, unconditional Windows release export after tests and package audits; added an explicit PCK export and upload-artifact step for the EXE and PCK; recorded action license.
+Commands: Get-Content .github/workflows/ci.yml; Get-Content export_presets.cfg; Godot 4.7.2 --help filtered for --export-release and --export-pack; Actions run list status supplied from human inspection.
+Result: setup-godot@v2 requests Godot 4.7.2 and export templates (include-templates: true). Runs #1–#8 observed green by human observation. Actual build logs and downloadable artifacts were not inspected; export result remains UNVERIFIED. No workflow command is conditional or skipped.
+Evidence: docs/evidence/phase12-workflow-inspection.txt; docs/evidence/phase12-actions-human-observation.txt.
+Commit: e5cf512f1a557e7c5d31eead591b38b12296540b.
+
+[2026-12-07 14:36:09 +05:30] Phase 12 Parts B–D — screenshot evidence and Unity comparison reviewed.
+Changed: added a windowed 1920x1080 viewport-texture capture harness and PowerShell runner; wrote screenshot manifest, visual observations and severity-ranked defects; inspected the separate Unity project read-only and documented the comparison; updated CI traceability and State. No application defects were fixed and no Unity project content was changed.
+Commands: Godot windowed capture API probe; PowerShell screenshot runner; pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>; pwsh -NoLogo -NoProfile -File .\tools\check_test_integrity.ps1 -BaseRef main; Godot headless package audit for demo-car, open-car and test-assembly; git diff --check.
+Result: 10 PNGs captured and visually inspected (1,532,388 bytes); Engine Bay screenshot skipped because its group is empty. GUT passed 84/84 tests with 1,929 assertions; Start and transform restoration passed; integrity counts 84/334 against main 25/95; all three package audits exited 0. Unity was not launched or built. Export artifact output remains UNVERIFIED. git diff --check reports one pre-existing trailing blank-line warning in docs/overnight-log.md, which was removed before final check.
+Evidence: docs/evidence/phase12-capture-api-probe.txt; docs/evidence/phase12-capture-run.txt; docs/evidence/phase12-full-tests.txt; docs/evidence/phase12-integrity.txt; docs/evidence/phase12-package-audits.txt; docs/evidence/phase12-unity-inspection.txt; docs/evidence/screenshots/MANIFEST.md; docs/evidence/screenshots/OBSERVATIONS.md; docs/evidence/screenshots/DEFECTS.md.
+Commit and push: pending.

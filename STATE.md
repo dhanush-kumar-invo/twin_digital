@@ -2,10 +2,16 @@
 
 ## Resume point
 
-- Current phase: Phase 11 curation guide and CSV import verification are committed as `91fdcc4ec9015ff00ddc303970aaa7cec64ffbd2` and `f0e9d6fd6d00a76f3d57c92fd3877274fa05650a` on `overnight-build`; pushed to `origin/overnight-build`. `main` was not pushed. **VERIFIED** — `docs/evidence/phase11-push.txt`.
-- Last completed step: the CSV keep-import and fixture ignore mechanisms were verified after headless reimport; the guide commands, exact rejection messages, and 30-row candidate report were recorded. GUT passed 84/84 tests with 1,929 assertions; Start/transform integration checks passed; integrity counts 84/334 against main's 25/95 passed. **VERIFIED** — `docs/evidence/phase11-csv-reimport.txt`, `docs/evidence/phase11-guide-commands.txt`, `docs/evidence/phase11-csv-rejection-messages.txt`, `docs/evidence/phase11-engine-candidate-report.txt`, `docs/evidence/phase11-full-tests.txt`, `docs/evidence/phase11-integrity.txt`.
-- Next step: no further Phase 11 work requested. The pre-existing staged README and unrelated untracked review artifacts remain outside the Phase 11 commits.
-- Open blockers: GitHub Actions execution remains **UNVERIFIED**; Windows export remains **BLOCKED** because matching Godot export templates are absent; customer T-90 assets and approvals remain outstanding.
+- Current phase: Phase 12 screenshot capture and Unity project comparison; CI artifact workflow commit `e5cf512f1a557e7c5d31eead591b38b12296540b` is on `overnight-build`. **VERIFIED** — local commit; see phase 12 log entry.
+- Last completed step: Actions runs #1–#8 were observed green on the GitHub Actions page, labeled **VERIFIED by human observation**, not command output. The workflow contains an unconditional Windows release export and a newly configured PCK export/artifact upload. Actual export log output and downloadable files remain **UNVERIFIED**. **VERIFIED by human observation / UNVERIFIED export artifact** — `docs/evidence/phase12-actions-human-observation.txt`, `docs/evidence/phase12-workflow-inspection.txt`.
+- Last local verification: Godot windowed capture API probe passed; 10 screenshots were captured, opened, and inspected; the empty Engine Bay group was skipped. Total PNG size is 1,532,388 bytes. GUT passed 84/84 tests with 1,929 assertions; Start and transform restoration checks passed; test-integrity guard passed 84 functions/334 assertions vs main 25/95; all three package audits exited 0. The Unity project was inspected read-only. **VERIFIED** — `docs/evidence/phase12-capture-api-probe.txt`, `docs/evidence/phase12-capture-run.txt`, `docs/evidence/phase12-full-tests.txt`, `docs/evidence/phase12-integrity.txt`, `docs/evidence/phase12-package-audits.txt`, `docs/evidence/phase12-unity-inspection.txt`, `docs/evidence/screenshots/OBSERVATIONS.md`.
+- Next step: commit the screenshot and Unity review on `overnight-build`, then push only that branch and record the exact push output.
+- Open blockers: export artifact availability is **UNVERIFIED** pending a workflow run that publishes the newly configured artifacts; the offline Windows installer and clean-machine installation remain outstanding; customer T-90 assets and approvals remain outstanding.
+
+## Phase 12 CI observation
+
+- GitHub Actions runs #1 `b252236` (main), #2 `6a5be75`, #3 `b9924d6`, #4 `b26e360`, #5 `41828a1`, #6 `ad696f0`, #7 `f0e9d6f`, and #8 `2439192` (runs #2–#8 on `overnight-build`) were reported green from the Actions page screenshot. **VERIFIED by human observation**, not by a command. Evidence note: `docs/evidence/phase12-actions-human-observation.txt`.
+- The workflow's Windows release command is real and has no `if` condition. Godot 4.7.2 and export templates are provisioned by `chickensoft-games/setup-godot@v2` with `include-templates: true`. The export command/configuration is **VERIFIED by inspection**; actual executable/PCK output and downloadable artifacts remain **UNVERIFIED** until a run log/artifact is reviewed. Evidence: `docs/evidence/phase12-workflow-inspection.txt`.
 
 ## Final report — 2026-12-07
 
@@ -26,7 +32,7 @@ The project is **not finished for customer deployment**. Work is on branch `over
 
 ### Done but UNVERIFIED
 
-- CI workflow is configured for recursive submodule checkout, Godot 4.7.2, headless import through the test runner, tests, package audit, and Windows export. A GitHub Actions run/result was not observable because `gh` is not installed. **UNVERIFIED** — `docs/evidence/phase0-workflow-inspection.txt`, `docs/evidence/permissions.txt`.
+- CI workflow is configured for recursive submodule checkout, Godot 4.7.2, tests, package audits, Windows release export, PCK export, and artifact upload. Runs #1–#8 were observed green on the Actions page. **VERIFIED by human observation** for run status; export output/artifact availability remains **UNVERIFIED**. `gh` is not installed. **VERIFIED / UNVERIFIED** — `docs/evidence/phase12-actions-human-observation.txt`, `docs/evidence/phase12-workflow-inspection.txt`.
 - Development-machine performance was measured on NVIDIA and AMD adapters, but target evaluation hardware and thresholds are undefined. `TIME_PROCESS` remains unreliable with unresolved cause. **UNVERIFIED / UNKNOWN** — `docs/performance.md`.
 - Static network scan and one process snapshot are bounded evidence, not an offline acceptance demonstration. **UNVERIFIED** — `docs/network-audit.md`.
 - User, instructor and technical guides are drafts. D3 deployment documentation acceptance remains partial; an administrator guide is absent. **UNVERIFIED** — the three `docs/*-guide.md` files.
@@ -49,7 +55,7 @@ The project is **not finished for customer deployment**. Work is on branch `over
 1. Supply authorized T-90 assets and source data; approve component names, descriptions, and mappings.
 2. Confirm unresolved content and dependency licences for distribution.
 3. Install matching Godot 4.7.2 export templates, export a Windows build, and test offline installation on a clean machine.
-4. Review the pushed branch's GitHub Actions run and logs; no green CI result is claimed here.
+4. Review a post-change Actions run and download its Windows export artifacts; runs #1–#8 were green by human observation, but the newly added artifact upload has not yet been observed.
 5. Launch the application and manually exercise the viewer on target hardware; approve performance limits.
 6. Confirm the supplied PDS text against its original PDF page.
 

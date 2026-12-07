@@ -1,0 +1,137 @@
+COMMANDS: Read-only Unity project inspection; Get-Content ProjectVersion.txt; Get-Content Packages/manifest.json; inspect .slnx and selected scripts; enumerate project scenes/scripts/model filenames.
+
+ProjectVersion.txt:
+m_EditorVersion: 6000.6.12f1
+m_EditorVersionWithRevision: 6000.6.12f1 (ab2f669eaf9f)
+
+Selected direct package dependencies:
+com.unity.collab-proxy: 2.14.0
+com.unity.ide.rider: 3.1.0
+com.unity.ide.visualstudio: 2.0.28
+com.unity.inputsystem: 1.20.1
+com.unity.modules.accessibility: 1.0.0
+com.unity.modules.adaptiveperformance: 1.0.0
+com.unity.modules.ai: 1.0.0
+com.unity.modules.androidjni: 1.0.0
+com.unity.modules.animation: 1.0.0
+com.unity.modules.assetbundle: 1.0.0
+com.unity.modules.audio: 1.0.0
+com.unity.modules.cloth: 1.0.0
+com.unity.modules.director: 1.0.0
+com.unity.modules.imageconversion: 1.0.0
+com.unity.modules.imgui: 1.0.0
+com.unity.modules.jsonserialize: 1.0.0
+com.unity.modules.particlesystem: 1.0.0
+com.unity.modules.physics: 1.0.0
+com.unity.modules.physics2d: 1.0.0
+com.unity.modules.physicscore2d: 1.0.0
+com.unity.modules.screencapture: 1.0.0
+com.unity.modules.terrain: 1.0.0
+com.unity.modules.terrainphysics: 1.0.0
+com.unity.modules.tetgen: 1.0.0
+com.unity.modules.tilemap: 1.0.0
+com.unity.modules.timelinefoundation: 1.0.0
+com.unity.modules.ui: 1.0.0
+com.unity.modules.uielements: 1.0.0
+com.unity.modules.umbra: 1.0.0
+com.unity.modules.unityanalytics: 1.0.0
+com.unity.modules.unitywebrequest: 1.0.0
+com.unity.modules.unitywebrequestassetbundle: 1.0.0
+com.unity.modules.unitywebrequestaudio: 1.0.0
+com.unity.modules.unitywebrequesttexture: 1.0.0
+com.unity.modules.unitywebrequestwww: 1.0.0
+com.unity.modules.vectorgraphics: 1.0.0
+com.unity.modules.vehicles: 1.0.0
+com.unity.modules.video: 1.0.0
+com.unity.modules.wind: 1.0.0
+com.unity.modules.xr: 1.0.0
+com.unity.render-pipelines.universal: 17.6.0
+com.unity.ugui: 2.6.0
+
+Solution:
+<Solution>
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>
+
+Project scenes, scripts, editor scripts, and model assets:
+Assets\Editor\PrototypeProjectBuilder.cs
+Assets\Editor\RunPrototypeBuildRequest.cs
+Assets\Models\CarEngine.fbx
+Assets\Models\ExplodedEngine.fbx
+Assets\Models\RealEngine_previous_backup.fbx
+Assets\Models\RealEngine.fbx
+Assets\Scenes\CarView.unity
+Assets\Scenes\EngineView.unity
+Assets\Scenes\MainMenu.unity
+Assets\Scenes\SampleScene.unity
+Assets\Scripts\ComponentInfo.cs
+Assets\Scripts\ComponentSelector.cs
+Assets\Scripts\EngineExplodeController.cs
+Assets\Scripts\EngineInspectionUI.cs
+Assets\Scripts\EngineRunController.cs
+Assets\Scripts\NavigationManager.cs
+Assets\Scripts\OrbitCameraController.cs
+
+Builder and UI markers:
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Scripts\ComponentInfo.cs:11:    public string TechnicalDescription => string.IsNullOrWhiteSpace(technicalDescription) ? "Educational model component; confirm specifications against Kia service information." : technicalDescription;
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\RunPrototypeBuildRequest.cs:8:    private const string RequestPath = "Assets/PrototypeBuild.request";
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\RunPrototypeBuildRequest.cs:23:            PrototypeProjectBuilder.BuildPrototype();
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Scripts\EngineInspectionUI.cs:61:                ? "ILLUSTRATIVE PLACEHOLDER\nThis generic shape is not a component from a verified vehicle model.\n\nTECHNICAL STATUS\nNot engineering-accurate; expert validation required."
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Scripts\EngineInspectionUI.cs:62:                : "MODEL STATUS\nEducational visualization. Internal geometry and fitment details are estimates unless stated otherwise.") + "\n\nMAINTENANCE GUIDANCE\nUse the vehicle-specific Kia service information before carrying out repairs.";
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:15:    public static void BuildPrototype()
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:41:        bool hasRenderableModel = model.GetComponentsInChildren<Renderer>(true).Length > 0;
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:42:        bool useIllustrativeMock = !hasRenderableModel;
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:43:        if (!hasRenderableModel)
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:46:        ConfigureEngineScene(hasRenderableModel ? model : null, useIllustrativeMock);
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:86:        if (model == null) model = CreateIllustrativeMockEngine();
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:87:        model.name = useIllustrativeMock ? "ILLUSTRATIVE MOCK ENGINE — NOT VEHICLE-SPECIFIC" : "Supplied Engine Model";
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:104:            GetComponentHelp(objectName, out string componentCategory, out string componentDescription);
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:181:    private static void GetComponentHelp(string objectName, out string category, out string description)
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:262:            description = "Named subcomponent of the educational engine visualization. Confirm exact function, specification, and service procedure against Kia service information.";
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:266:    private static GameObject CreateIllustrativeMockEngine()
+C:\Users\Dhanush Kumar S\Downloads\CarTrainingSimulator\CarTrainingSimulator\Assets\Editor\PrototypeProjectBuilder.cs:268:        var root = new GameObject("ILLUSTRATIVE MOCK ENGINE — NOT VEHICLE-SPECIFIC");
+
+RunPrototypeBuildRequest.cs:
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+[InitializeOnLoad]
+internal static class RunPrototypeBuildRequest
+{
+    private const string RequestPath = "Assets/PrototypeBuild.request";
+
+    static RunPrototypeBuildRequest()
+    {
+        EditorApplication.delayCall += RunIfRequested;
+    }
+
+    private static void RunIfRequested()
+    {
+        if (!File.Exists(RequestPath)) return;
+        File.Delete(RequestPath);
+        if (File.Exists(RequestPath + ".meta")) File.Delete(RequestPath + ".meta");
+        AssetDatabase.Refresh();
+        try
+        {
+            PrototypeProjectBuilder.BuildPrototype();
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogException(exception);
+        }
+    }
+}
+
+// Rebuild after the runtime explode fallback is refreshed.
+
+// Recompile marker for the final camera-default rebuild.
+
+// Trigger Unity to rebuild the newly imported Kia Sonet engine asset.
+
+// Rebuild with corrected valve and injector tip topology.
+
+// Use an absolute project-root build output for the final player.
+
+// Use Unity runtime part transforms to keep the model assembled on load.

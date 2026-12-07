@@ -39,7 +39,7 @@ Statuses reflect observed evidence, not assumed acceptance. `VERIFIED` means the
 | REQ-019 | D3 — “Technical documentation and software installers for deployment across training institutes.” | DRAFT user guide inspection; deployment release acceptance remains open. | PARTIAL | `docs/user-guide.md`; `docs/evidence/phase6-doc-review.txt` |
 | REQ-020 | D3 | DRAFT instructor guide exists; no administrator guide is present. | PARTIAL | `docs/instructor-guide.md`; `docs/evidence/phase6-doc-review.txt` |
 | REQ-021 | D3 | DRAFT technical guide inspection; release review remains open. | PARTIAL | `docs/technical-guide.md`; `docs/evidence/phase6-doc-review.txt` |
-| REQ-022 | D3 | Windows export command failed because matching Godot 4.7.2 templates are absent; installer not built. | BLOCKED | `docs/evidence/phase7-export-attempt.txt`; `docs/evidence/phase7-release-check.txt`; `docs/portable-release.md` |
+| REQ-022 | D3 | CI run #8 was observed green by a human; workflow config runs Windows release export. No export stdout or downloadable build artifact was reviewed, and the workflow does not build an installer. Offline installer acceptance remains BLOCKED. | BLOCKED | `docs/evidence/phase12-actions-human-observation.txt`; `docs/evidence/phase12-workflow-inspection.txt`; `docs/evidence/phase7-export-attempt.txt`; `docs/evidence/phase7-release-check.txt`; `docs/portable-release.md` |
 | REQ-023 | D3 | Version display test passes, but no versioned installer release exists. | NOT STARTED | `docs/evidence/phase7-tests.txt`; `CHANGELOG.md` |
 | REQ-024 | D3 | No clean-machine install test performed. | NOT STARTED | `docs/portable-release.md` |
 | REQ-025 | D2 | `test_separate_input_script_routes_camera_controls`; `test_reset_restores_framed_camera_pose`; `test_zoom_clamps_to_configured_limits` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
@@ -51,7 +51,7 @@ Statuses reflect observed evidence, not assumed acceptance. `VERIFIED` means the
 | REQ-031 | D1 | `test_explode_moves_assemblies_and_reset_restores_exact_transforms`; `test_explode_request_uses_smooth_tween`; headless transform restoration integration. | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt`; `docs/evidence/phase3-transform-restore.txt` |
 | REQ-032 | D2 | `tests/unit/test_lesson_validator.gd` validation cases | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-033 | D2 | `test_lesson_navigation_selects_component_and_requests_camera_focus`; `test_open_car_package_loads_lessons_from_picker` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
-| REQ-034 | D2 | `test_every_content_package_loads_and_passes_the_asset_auditor`; direct CLI audits for all package folders. | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
+| REQ-034 | D2 | `test_every_content_package_loads_and_passes_the_asset_auditor`; direct CLI audits for all package folders; CI run #8 green status was observed by a human (GUT and package audit steps listed). | VERIFIED locally; CI VERIFIED by human observation | `docs/evidence/phase12-full-tests.txt`; `docs/evidence/phase12-package-audits.txt`; `docs/evidence/phase12-actions-human-observation.txt`; `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-035 | D1 development aid | `list_engine_candidates.gd`; inspection of candidate output and curation CSV prefilled fields. | VERIFIED as a node-name keyword search aid; no component semantics assigned. | `docs/evidence/phase11-engine-candidate-report.txt`; `docs/evidence/phase11-csv-reader-check.txt` |
 | REQ-036 | D1 | Curation importer fixture tests: unknown ID, blank description, blank source URL, blank approver, invalid date, node-name mismatch, duplicate row, approved-entry guard, valid import. | VERIFIED | `docs/evidence/phase9-final-tests.txt`; `docs/evidence/phase9-importer-cli.txt`; `docs/evidence/phase11-csv-rejection-messages.txt`; `docs/evidence/phase11-guide-commands.txt` |
 | REQ-037 | D2 | `test_manifest_requires_a_known_content_status`; `test_package_status_has_a_visible_banner`; package load flow banner test. | VERIFIED for validator and demo package banner. | `docs/evidence/phase9-final-tests.txt`; `docs/evidence/phase9-final-package-audits.txt` |
@@ -62,6 +62,12 @@ Statuses reflect observed evidence, not assumed acceptance. `VERIFIED` means the
 | REQ-042 | D2 | `test_selection_id_and_node_path_are_visible_and_id_can_be_copied`; package-selection test; windowed clipboard integration check. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-clipboard-integration.txt` |
 | REQ-043 | D1; D2 | `test_helper_mode_is_off_unless_setting_or_flag_enables_it`; visible/selected fixture exports; viewer save-dialog mode/access assertions. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-godot-cli-help.txt` |
 | REQ-044 | D1 | Engine Bay export applier tests cover valid data, unknown IDs, mismatched names, duplicate IDs, malformed rows, missing group, existing rows, and blank new rows; CLI confirms files stay unchanged after unknown-ID rejection. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-applier-cli.txt` |
+
+## CI trace links
+
+The GitHub Actions page showed runs #1–#8 green. This is **VERIFIED by human observation**, not by a local command; the evidence note is `docs/evidence/phase12-actions-human-observation.txt`. The CI workflow runs GUT and package audits, so this observation applies to the test-based requirements covered by `scripts/run_tests.ps1`: REQ-003–REQ-010, REQ-015–REQ-016, REQ-018, REQ-025–REQ-034, REQ-036–REQ-039, REQ-040, REQ-042–REQ-044. Test-specific raw output remains in the cited local test evidence; the Actions screenshot does not show individual test totals.
+
+REQ-022 is not satisfied by a green export job: the workflow builds an executable and project-data PCK, not an installer. No step output or downloadable artifact contents were reviewed, so export artifact production is **UNVERIFIED** and offline installer acceptance remains **BLOCKED**. REQ-041's integrity guard is not a CI step; its verification is local only.
 
 ## Final verification run
 
