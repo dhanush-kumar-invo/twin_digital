@@ -36,3 +36,34 @@ func _run_smoke_test(request: Dictionary) -> void:
 		int(result.triangle_count)
 	])
 	get_tree().quit(0)
+
+const TUTORIAL_MODULES := ["Vehicle and engine orientation", "Oil change preparation", "Oil change walkthrough", "Post-service checks"]
+var _module_index := 0
+var _tutorial_dialog: ConfirmationDialog
+
+
+func _on_tutorial_button_pressed() -> void:
+	if _tutorial_dialog == null:
+		_tutorial_dialog = ConfirmationDialog.new()
+		_tutorial_dialog.title = "Engine Oil Change Tutorial"
+		_tutorial_dialog.cancel_button_text = "Back to menu"
+		_tutorial_dialog.confirmed.connect(_advance_tutorial)
+		add_child(_tutorial_dialog)
+	_module_index = 0
+	_show_tutorial_module()
+
+
+func _show_tutorial_module() -> void:
+	_tutorial_dialog.dialog_text = "%d of %d · %s\n\nTutorial video pending production and content approval." % [
+		_module_index + 1, TUTORIAL_MODULES.size(), TUTORIAL_MODULES[_module_index]
+	]
+	_tutorial_dialog.ok_button_text = "Next module" if _module_index + 1 < TUTORIAL_MODULES.size() else "Open Experience"
+	_tutorial_dialog.popup_centered(Vector2i(490, 180))
+
+
+func _advance_tutorial() -> void:
+	_module_index += 1
+	if _module_index == TUTORIAL_MODULES.size():
+		_on_start_button_pressed()
+	else:
+		_show_tutorial_module.call_deferred()
