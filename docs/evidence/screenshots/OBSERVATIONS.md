@@ -7,7 +7,7 @@ I opened and inspected each of the 20 PNG files. Notes describe the still image 
 | `01-main-menu.png` (both sizes) | Plain gray background, centered Open Viewer button, version at lower right; sparse layout. |
 | `02-package-loaded-after.png` (both sizes) | Red Miata model is centered; open-car name, DEMO content banner, populated component tree, and Package ready state are visible. |
 | `03-component-selected-after.png` (both sizes) | rigthdoor tree row is selected and visible; ID and node path are single-line ellipses; info state reads No approved data; cyan highlight is visible. |
-| `04-hide-exterior-after.png` (both sizes) | Model remains visible after the selected structural hide operation; remaining mesh visibility and parent-chain reasons are listed in the UI-run evidence. The still does not establish semantic interior/exterior classification. |
+| `04-hide-exterior-after.png` (both sizes) | The control reads “Hide selected assemblies”; the model remains visible after the selected structural hide operation. Remaining mesh visibility and parent-chain reasons are listed in the Phase 14 UI-run evidence. The still does not establish semantic interior/exterior classification. |
 | `06-exploded-after.png` (both sizes) | Red car geometry is separated at slider midpoint and remains within the viewport. |
 | `07-lesson-library-after.png` (both sizes) | Lesson list is visible beside the component tree; the panels do not overlap in this capture. |
 | `08-lesson-step-after.png` (both sizes) | Lesson step and selected component are visible; info state is No approved data and highlight is cyan; lesson panel does not overlap the tree. |

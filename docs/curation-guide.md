@@ -21,7 +21,11 @@ confirmed the project receives the flag; outputs are in
 ## Choose and export visible components
 
 1. Load the package you are reviewing with the package picker.
-2. Use the component tree's eye controls to hide items and assemblies. Expand
+2. In the viewer controls, select one or more assembly rows and use
+   **Hide selected assemblies** to toggle their visibility. The label names the
+   action performed; it does not infer whether an assembly is internal or
+   external. You can also use the component tree's eye controls to hide items
+   and assemblies. Expand
    parent rows as needed. The application does not determine which nodes belong
    to an area; use your approved reference/model review to decide what to keep
    visible. The export records every mapped mesh component that remains visible

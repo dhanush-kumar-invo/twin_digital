@@ -24,7 +24,7 @@ func _ready() -> void:
 	_slider.value_changed.connect(_on_explode_value_changed)
 	layout.add_child(_slider)
 	_hide_toggle = CheckButton.new()
-	_hide_toggle.text = "Hide selected assembly nodes"
+	_hide_toggle.text = "Hide selected assemblies"
 	_hide_toggle.toggled.connect(_on_hide_toggled)
 	layout.add_child(_hide_toggle)
 	_assemblies = ItemList.new()
