@@ -168,3 +168,8 @@ Updated: 2026-12-07
 
 - UI defect repair and visual evidence commits were pushed to `origin/overnight-build`; the remote tip matched local commit `63a25002d8b1be9708687ea1721704714cfa4b8b` at the final verification. `main` was not pushed. **VERIFIED** — final `git push`, `git rev-parse HEAD`, and `git ls-remote` output was observed in the task run; `docs/evidence/phase13-push.txt` records the preceding successful push.
 
+
+## Phase 15 push result
+
+- Commit `330eae2e51b72096f86616be98960cd94891441b` was pushed successfully to `origin/overnight-build`; raw command output is `docs/evidence/phase15-push.txt`. No push to `main` occurred. **VERIFIED**.
+- The updated workflow has not been inspected in a GitHub run. Exported EXE execution and portable artifact size/content remain **UNVERIFIED**. `gh` is unavailable locally.

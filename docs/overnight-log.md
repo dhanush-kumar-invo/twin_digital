@@ -255,3 +255,6 @@ Result: local smoke load passed (package `1990 Mazda Miata NA`, 526 component re
 Evidence: `docs/pck-size-investigation.md`; `docs/windows-smoke-test.md`; `docs/evidence/phase15-pck-settings.txt`, `phase15-external-package.txt`, `phase15-headless-import.txt`, `phase15-godot-argument-help.txt`, `phase15-smoke-test-local.txt`, `phase15-full-tests.txt`, `phase15-integrity.txt`, `phase15-untracked-evidence-audit.txt`. Commit hash pending.
 [2026-12-07 18:20:00 +05:30] Phase 15 implementation and evidence committed locally.
 Commit: `68cb7fb8d0b0c8a7e61548c7b2347ca70208b135` (`phase 15: add Windows smoke verification pipeline`) on `overnight-build`. The commit includes smoke argument handling/tests, docs/traceability, CI portable release packaging and smoke attempt, local evidence, and the two prior screenshots referenced by committed screenshot docs. Staged `README.md` was excluded. Push pending.
+[2026-12-07 18:21:00 +05:30] Phase 15 — feature branch push completed.
+Command: `git push origin HEAD:refs/heads/overnight-build`.
+Result: exit 0; remote advanced `f6f5fe3..330eae2`, `HEAD -> overnight-build`. No push to `main`. Exact output: `docs/evidence/phase15-push.txt`. The workflow run and artifact remain unobserved; `gh` is unavailable. **VERIFIED push / UNVERIFIED CI**.
