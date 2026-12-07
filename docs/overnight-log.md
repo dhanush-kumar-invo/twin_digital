@@ -181,4 +181,8 @@ Commands: Godot windowed capture API probe; PowerShell screenshot runner; pwsh -
 Result: 10 PNGs captured and visually inspected (1,532,388 bytes); Engine Bay screenshot skipped because its group is empty. GUT passed 84/84 tests with 1,929 assertions; Start and transform restoration passed; integrity counts 84/334 against main 25/95; all three package audits exited 0. Unity was not launched or built. Export artifact output remains UNVERIFIED. git diff --check reports one pre-existing trailing blank-line warning in docs/overnight-log.md, which was removed before final check.
 Evidence: docs/evidence/phase12-capture-api-probe.txt; docs/evidence/phase12-capture-run.txt; docs/evidence/phase12-full-tests.txt; docs/evidence/phase12-integrity.txt; docs/evidence/phase12-package-audits.txt; docs/evidence/phase12-unity-inspection.txt; docs/evidence/screenshots/MANIFEST.md; docs/evidence/screenshots/OBSERVATIONS.md; docs/evidence/screenshots/DEFECTS.md.
 Commit: `6796f1c` (`phase 12: capture visual and Unity evidence`), on local `overnight-build`.
-Push: pending; only `overnight-build` will be pushed.
+Commit: `7c2f084` (`docs: record phase 12 evidence commit`), on `overnight-build`.
+
+[2026-12-07 14:38:00 +05:30] Phase 12 commits pushed to the feature branch.
+Command: `git push origin HEAD:refs/heads/overnight-build`.
+Result: push exited 0; remote `overnight-build` advanced from `2439192` to `7c2f084`. `main` was not pushed. Exact output: `docs/evidence/phase12-push.txt`.
