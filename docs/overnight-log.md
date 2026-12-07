@@ -156,3 +156,10 @@ Commands: `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot "C:\User
 Result: GUT 84/84 with 1,929 assertions; Start and transform checks passed; integrity guard passed at 84 functions / 334 assert calls versus main 25 / 95; all three package audits passed; valid applier run succeeded, unknown-ID run exited 2 without modifying either fixture file; windowed clipboard check passed. No push performed.
 Evidence: `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-integrity.txt`; `docs/evidence/phase10-package-audits.txt`; `docs/evidence/phase10-applier-cli.txt`; `docs/evidence/phase10-clipboard-integration.txt`; `docs/evidence/phase10-godot-cli-help.txt`; `docs/evidence/phase10-reclassify-tool.txt`; `docs/evidence/phase10-git.txt`; `docs/evidence/phase10-workspace-review.txt`.
 Commit: c35be858295d5186c54453970a71ce9b47eb2111.
+
+
+[2026-12-07 13:14:40 +05:30] Phase 11 curation verification committed locally.
+Changed: added the non-developer curation guide; explicitly kept the open-car CSV as a file and ignored fixture CSV imports; updated the candidate report to include node name and mesh presence; adjusted its CSV checker; updated REQ-035 and traceability; saved command/output evidence. No model or component descriptions changed.
+Commands: Godot 4.7.2 headless editor import; `python tools/check_engine_curation_csv.py`; GUI launch with `-- --curation-helper`; temporary package applier/importer success and four rejection runs; `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; `pwsh -NoLogo -NoProfile -File .\tools\check_test_integrity.ps1 -BaseRef main`; `git diff --check`.
+Result: GUT 84/84, 1,929 assertions; Start and transform integration checks passed; integrity guard 84 functions/334 asserts versus main 25/95 passed. Headless reimport recreated no translation resources or fixture CSV import sidecars. Candidate list: 30 rows, 15 with meshes, 9,894 total mesh triangles. **VERIFIED** — evidence files `docs/evidence/phase11-*.txt`.
+Commit: 91fdcc4ec9015ff00ddc303970aaa7cec64ffbd2. Push pending; main not pushed.

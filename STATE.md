@@ -2,9 +2,9 @@
 
 ## Resume point
 
-- Current phase: Phase 11 curation guide and CSV import verification completed locally on `overnight-build`; pending commit and push to `origin/overnight-build`. Never push to `main`. **VERIFIED** — `docs/evidence/phase11-gui-launch.txt`, `docs/evidence/phase11-csv-reimport.txt`, `docs/evidence/phase11-full-tests.txt`, `docs/evidence/phase11-integrity.txt`.
+- Current phase: Phase 11 curation guide and CSV import verification committed locally as `91fdcc4ec9015ff00ddc303970aaa7cec64ffbd2` on `overnight-build`; pending push to `origin/overnight-build`. Never push to `main`. **VERIFIED** — `docs/evidence/phase11-gui-launch.txt`, `docs/evidence/phase11-csv-reimport.txt`, `docs/evidence/phase11-full-tests.txt`, `docs/evidence/phase11-integrity.txt`.
 - Last completed step: the CSV keep-import and fixture ignore mechanisms were verified after headless reimport; the guide commands, exact rejection messages, and 30-row candidate report were recorded. GUT passed 84/84 tests with 1,929 assertions; Start/transform integration checks passed; integrity counts 84/334 against main's 25/95 passed. **VERIFIED** — `docs/evidence/phase11-csv-reimport.txt`, `docs/evidence/phase11-guide-commands.txt`, `docs/evidence/phase11-csv-rejection-messages.txt`, `docs/evidence/phase11-engine-candidate-report.txt`, `docs/evidence/phase11-full-tests.txt`, `docs/evidence/phase11-integrity.txt`.
-- Next step: commit the Phase 11 changes and push only `overnight-build`; record exact push output.
+- Next step: push only `overnight-build`; record exact output. The pre-existing staged README and unrelated untracked review artifacts remain outside the Phase 11 commit.
 - Open blockers: GitHub Actions execution remains **UNVERIFIED**; Windows export remains **BLOCKED** because matching Godot export templates are absent; customer T-90 assets and approvals remain outstanding.
 
 ## Final report — 2026-12-07
