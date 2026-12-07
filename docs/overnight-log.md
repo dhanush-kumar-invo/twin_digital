@@ -201,3 +201,6 @@ Result: push exited 0; remote feature branch advanced from `ec3a2e7` to `fd06c5b
 [2026-12-07 16:25:00 +05:30] Phase 13 — final branch synchronization verified.
 Commands: `git push origin HEAD:refs/heads/overnight-build`; `git rev-parse HEAD`; `git ls-remote origin refs/heads/overnight-build`.
 Result: the push of commit `fd06c5b` exited 0 and advanced the branch to `63a2500`; local and remote hashes matched at `63a25002d8b1be9708687ea1721704714cfa4b8b`. Exact output was observed in the final task command. `main` was not pushed.
+[2026-12-07 16:27:00 +05:30] Phase 13 — documented remaining cosmetic attribution issue.
+Changed: added raw Markdown markers in the visible attribution as an open cosmetic item, supported by About screenshots at both resolutions. No app code changed.
+Commit: the defect-list update is included in the Phase 13 documentation commits. Push pending.
