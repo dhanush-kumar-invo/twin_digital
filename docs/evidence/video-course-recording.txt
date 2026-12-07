@@ -1,0 +1,41 @@
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --help | Select-String --write-movie
+
+  --write-movie <file>              R  Write a video to the specified path (usually with .avi or .png extension).
+
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1920x1080 --fixed-fps 24 --write-movie 'C:\dev\twin-video-output\tutorial\S9-handover.ogv' --script res://tools/capture_tutorial_flow.gd -- course res://tools/course/s9.json
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "segment" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tools/capture_tutorial_flow.gd:179)
+ERROR: Failed to load script "res://tools/capture_tutorial_flow.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+EXIT=-1073741819
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1920x1080 --fixed-fps 24 --write-movie 'C:\dev\twin-video-output\tutorial\S9-handover.ogv' --script res://tools/capture_tutorial_flow.gd -- course res://tools/course/s9.json
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 24 FPS...
+No approved text: S9 line 1
+COURSE_RECORDING scene=S9 viewport=(1920, 1080) model_unchanged=true
+--------------------------------------------------------------------------------
+Done recording movie at path: C:\dev\twin-video-output\tutorial\S9-handover.ogv
+121 frames at 24 FPS (movie length: 00:00:05:01), recorded in 00:00:07 (71% of real-time speed).
+CPU render time: 0.18 seconds (average: 1.52 ms/frame)
+GPU render time: 0.07 seconds (average: 0.58 ms/frame)
+Encoding time: 1.02 seconds (average: 8.44 ms/frame)
+--------------------------------------------------------------------------------
+EXIT=0
+
+Length
+------
+128364
+
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --script res://tools/review_tutorial_movie.gd -- 'C:\dev\twin-video-output\tutorial\S9-handover.ogv'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+FRAME 0 (1152, 648) SAVE=0
+FRAME 1 (1152, 648) SAVE=0
+FRAME 2 (1152, 648) SAVE=0
+REVIEW_EXIT=0
