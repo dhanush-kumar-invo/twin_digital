@@ -1,0 +1,51 @@
+COMMAND: git show --format=fuller --stat --no-renames f51ef216eba11490beaed184d5b69d6e184e4fca; git show --format=fuller --stat --no-renames 00126b55716b307fad6908bfd1a01806c2feb2f5
+commit f51ef216eba11490beaed184d5b69d6e184e4fca
+Author:     dhanush-kumar-invo <dhanushkumar.sm18@gmail.com>
+AuthorDate: Mon Dec 7 17:01:48 2026 +0530
+Commit:     dhanush-kumar-invo <dhanushkumar.sm18@gmail.com>
+CommitDate: Mon Dec 7 17:01:48 2026 +0530
+
+    phase 14: filter export resources
+
+ .gitignore                           |  1 +
+ export_presets.cfg                   |  2 +-
+ tools/clean_generated_assets.py      | 34 ++++++++++++++++++++++++++++++++++
+ tools/verify_external_package.gd     | 29 +++++++++++++++++++++++++++++
+ tools/verify_external_package.gd.uid |  1 +
+ 5 files changed, 66 insertions(+), 1 deletion(-)
+commit 00126b55716b307fad6908bfd1a01806c2feb2f5
+Author:     dhanush-kumar-invo <dhanushkumar.sm18@gmail.com>
+AuthorDate: Mon Dec 7 17:06:11 2026 +0530
+Commit:     dhanush-kumar-invo <dhanushkumar.sm18@gmail.com>
+CommitDate: Mon Dec 7 17:06:11 2026 +0530
+
+    phase 14: clarify assembly hide control
+
+ STATE.md                                           |  19 +-
+ docs/curation-guide.md                             |   6 +-
+ docs/evidence/phase14-full-tests.txt               | 283 +++++++++++++++++++
+ docs/evidence/phase14-hide-label-1366.txt          | 299 +++++++++++++++++++++
+ docs/evidence/phase14-hide-label-1920.txt          | 299 +++++++++++++++++++++
+ docs/evidence/phase14-integrity.txt                |   8 +
+ .../1366x768/04-hide-exterior-after.png            | Bin 182672 -> 181413 bytes
+ .../1920x1080/04-hide-exterior-after.png           | Bin 253299 -> 252216 bytes
+ docs/evidence/screenshots/DEFECTS.md               |   2 +-
+ docs/evidence/screenshots/MANIFEST.md              |   4 +-
+ docs/evidence/screenshots/OBSERVATIONS.md          |   2 +-
+ docs/overnight-log.md                              |  10 +
+ docs/traceability.md                               |   2 +-
+ tests/unit/test_exterior_controls.gd               |   2 +-
+ ui/exterior_controls.gd                            |   2 +-
+ 15 files changed, 925 insertions(+), 13 deletions(-)
+COMMAND: git show --format=fuller --stat --no-renames 297ccce3349998d403ac54eafdd3025dbeae46ed
+commit 297ccce3349998d403ac54eafdd3025dbeae46ed
+Author:     dhanush-kumar-invo <dhanushkumar.sm18@gmail.com>
+AuthorDate: Mon Dec 7 17:15:04 2026 +0530
+Commit:     dhanush-kumar-invo <dhanushkumar.sm18@gmail.com>
+CommitDate: Mon Dec 7 17:15:04 2026 +0530
+
+    phase 14: ignore and clean package PNG sidecars
+
+ .gitignore                      | 3 +--
+ tools/clean_generated_assets.py | 9 +++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)

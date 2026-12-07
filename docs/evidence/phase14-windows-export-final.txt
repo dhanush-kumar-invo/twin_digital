@@ -1,0 +1,49 @@
+COMMAND: & "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --export-release "Windows Desktop" "build/windows/VehicleTrainingViewer.exe"
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+WARNING: UID duplicate detected between res://content/open-car/model.glb and res://build/windows/open-car/model.glb.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_0.png and res://build/windows/open-car/model_0.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_1.png and res://build/windows/open-car/model_1.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_2.png and res://build/windows/open-car/model_2.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_3.png and res://build/windows/open-car/model_3.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_4.png and res://build/windows/open-car/model_4.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_5.png and res://build/windows/open-car/model_5.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_6.png and res://build/windows/open-car/model_6.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_7.png and res://build/windows/open-car/model_7.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_8.png and res://build/windows/open-car/model_8.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://content/open-car/model_9.png and res://build/windows/open-car/model_9.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (2 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | curation.csv[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | curation.csv[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+ERROR: Cannot export project with preset "Windows Desktop" due to configuration errors:
+No export template found at the expected path:
+C:/Users/Dhanush Kumar S/AppData/Roaming/Godot/export_templates/4.7.2.stable/windows_debug_x86_64.exe
+No export template found at the expected path:
+C:/Users/Dhanush Kumar S/AppData/Roaming/Godot/export_templates/4.7.2.stable/windows_release_x86_64.exe
+
+   at: _fs_changed (editor/editor_node.cpp:1401)
+ERROR: Project export for preset "Windows Desktop" failed.
+   at: _fs_changed (editor/editor_node.cpp:1417)
+EXIT_CODE=1

@@ -13,26 +13,6 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 [0m
 WARNING: UID duplicate detected between res://content/open-car/model.glb and res://build/windows/open-car/model.glb.
    at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_0.png and res://build/windows/open-car/model_0.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_1.png and res://build/windows/open-car/model_1.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_2.png and res://build/windows/open-car/model_2.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_3.png and res://build/windows/open-car/model_3.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_4.png and res://build/windows/open-car/model_4.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_5.png and res://build/windows/open-car/model_5.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_6.png and res://build/windows/open-car/model_6.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_7.png and res://build/windows/open-car/model_7.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_8.png and res://build/windows/open-car/model_8.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
-WARNING: UID duplicate detected between res://content/open-car/model_9.png and res://build/windows/open-car/model_9.png.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
 [   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (28 steps)[39m[0m
 [   0% ] [90m[1m_update_scan_actions[22m | AnonymousPro-Bold.ttf[39m[0m
 [   3% ] [90m[1m_update_scan_actions[22m | AnonymousPro-BoldItalic.ttf[39m[0m
@@ -269,7 +249,7 @@ Scripts              16
 Tests                90
 Passing Tests        90
 Asserts            2086
-Time              16.111s
+Time              13.378s
 
 
 [32m---- All tests passed! ----
