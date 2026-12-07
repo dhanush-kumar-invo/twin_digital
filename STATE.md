@@ -173,3 +173,4 @@ Updated: 2026-12-07
 
 - Commit `330eae2e51b72096f86616be98960cd94891441b` was pushed successfully to `origin/overnight-build`; raw command output is `docs/evidence/phase15-push.txt`. No push to `main` occurred. **VERIFIED**.
 - The updated workflow has not been inspected in a GitHub run. Exported EXE execution and portable artifact size/content remain **UNVERIFIED**. `gh` is unavailable locally.
+- Follow-up state/log record commit `8c05f555fcbe21829bc2b0d49d0dd0dbc7f76b1d` is also confirmed at the remote `overnight-build` tip. Exact push and `ls-remote` output is appended in `docs/evidence/phase15-push.txt`. **VERIFIED**.

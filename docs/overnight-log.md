@@ -258,3 +258,6 @@ Commit: `68cb7fb8d0b0c8a7e61548c7b2347ca70208b135` (`phase 15: add Windows smoke
 [2026-12-07 18:21:00 +05:30] Phase 15 — feature branch push completed.
 Command: `git push origin HEAD:refs/heads/overnight-build`.
 Result: exit 0; remote advanced `f6f5fe3..330eae2`, `HEAD -> overnight-build`. No push to `main`. Exact output: `docs/evidence/phase15-push.txt`. The workflow run and artifact remain unobserved; `gh` is unavailable. **VERIFIED push / UNVERIFIED CI**.
+[2026-12-07 18:22:00 +05:30] Phase 15 — push-record commit synchronized.
+Command: `git push origin HEAD:refs/heads/overnight-build`; remote-tip confirmation: `git ls-remote origin refs/heads/overnight-build`.
+Result: push exited 0; remote advanced `330eae2..8c05f55`, and local/remote feature tips matched at `8c05f555fcbe21829bc2b0d49d0dd0dbc7f76b1d`. Output appended to `docs/evidence/phase15-push.txt`. No push to `main`. CI status is unobservable because `gh` is absent and other network reads are restricted. **VERIFIED push / UNVERIFIED CI**.
