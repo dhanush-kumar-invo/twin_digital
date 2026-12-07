@@ -1,0 +1,54 @@
+COMMANDS: Get-Content .github/workflows/ci.yml (lines 9-43); Get-Content export_presets.cfg (matching preset keys); Godot_v4.7.2-stable_win64_console.exe --help | Select-String -- --export-release|--export-pack
+
+WORKFLOW:
+  9:       - name: Check out repository and GUT
+ 10:         uses: actions/checkout@v4
+ 11:         with:
+ 12:           submodules: recursive
+ 13:       - name: Set up Godot 4.7.2
+ 14:         uses: chickensoft-games/setup-godot@v2
+ 15:         with:
+ 16:           version: 4.7.2
+ 17:           include-templates: true
+ 18:       - name: Run GUT tests
+ 19:         shell: pwsh
+ 20:         run: ./scripts/run_tests.ps1
+ 21:       - name: Audit demo content package
+ 22:         shell: pwsh
+ 23:         run: godot --headless --path . --script res://tools/audit_package.gd -- content/demo-car
+ 24:       - name: Audit open-car content package
+ 25:         shell: pwsh
+ 26:         run: godot --headless --path . --script res://tools/audit_package.gd -- content/open-car
+ 27:       - name: Export Windows build
+ 28:         shell: pwsh
+ 29:         run: godot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
+ 30:       - name: Export Windows package data
+ 31:         shell: pwsh
+ 32:         run: godot --headless --path . --export-pack "Windows Desktop" build/windows/VehicleTrainingViewer.pck
+ 33:       - name: Upload Windows build artifacts
+ 34:         uses: actions/upload-artifact@v4
+ 35:         with:
+ 36:           name: VehicleTrainingViewer-windows
+ 37:           path: |
+ 38:             build/windows/VehicleTrainingViewer.exe
+ 39:             build/windows/VehicleTrainingViewer.pck
+ 40:           if-no-files-found: error
+ 41:           retention-days: 14
+
+EXPORT PRESET:
+  3: name="Windows Desktop"
+  4: platform="Windows Desktop"
+  8: export_filter="all_resources"
+  9: include_filter=""
+ 10: exclude_filter="tests/*,addons/gut/*,vendor/*,scripts/*"
+ 11: export_path="build/windows/VehicleTrainingViewer.exe"
+ 23: binary_format/architecture="x86_64"
+ 36: application/company_name=""
+ 37: application/product_name="Vehicle Component Training Viewer"
+
+GODOT HELP:
+  [92m--export-release [95m<preset>[0m [95m<path>[0m  [1;91mE[0m  Export the project in release mode using the given preset and output path. The preset name should match one defined in "export_presets.cfg".
+  [92m--export-debug [95m<preset>[0m [95m<path>[0m    [1;91mE[0m  Export the project in debug mode using the given preset and output path. See --export-release description for other considerations.
+  [92m--export-pack [95m<preset>[0m [95m<path>[0m     [1;91mE[0m  Export the project data only using the given preset and output path. The <path> extension determines whether it will be in PCK or ZIP format.
+  [92m--export-patch [95m<preset>[0m [95m<path>[0m    [1;91mE[0m  Export pack with changed files only. See --export-pack description for other considerations.
+  [92m--install-android-build-template  [1;91mE[0m  Install the Android build template. Used in conjunction with --export-release or --export-debug.

@@ -1,0 +1,10 @@
+SOURCE: User-provided observation of the GitHub Actions page, inspected earlier in this chat. Not a command-run observation.
+Run #1 b252236 (main): completed successfully.
+Run #2 6a5be75 (overnight-build): completed successfully.
+Run #3 b9924d6 (overnight-build): completed successfully.
+Run #4 b26e360 (overnight-build): completed successfully.
+Run #5 41828a1 (overnight-build): completed successfully.
+Run #6 ad696f0 (overnight-build): completed successfully.
+Run #7 f0e9d6f (overnight-build): completed successfully.
+Run #8 2439192 (overnight-build): completed successfully.
+Label: VERIFIED by human observation. The Actions page showed successful workflow runs. The detailed export output and downloadable build files were not reviewed; artifact production remains UNVERIFIED.

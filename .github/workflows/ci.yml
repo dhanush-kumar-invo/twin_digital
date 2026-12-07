@@ -27,3 +27,15 @@ jobs:
       - name: Export Windows build
         shell: pwsh
         run: godot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
+      - name: Export Windows package data
+        shell: pwsh
+        run: godot --headless --path . --export-pack "Windows Desktop" build/windows/VehicleTrainingViewer.pck
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: VehicleTrainingViewer-windows
+          path: |
+            build/windows/VehicleTrainingViewer.exe
+            build/windows/VehicleTrainingViewer.pck
+          if-no-files-found: error
+          retention-days: 14
