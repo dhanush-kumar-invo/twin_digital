@@ -8,12 +8,19 @@ var _approver: Label
 var _approval_date: Label
 var _approval_state: Label
 var _image: TextureRect
+var _package_status: Label
 
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(360, 260)
 	var layout := VBoxContainer.new()
 	add_child(layout)
+	_package_status = Label.new()
+	_package_status.name = "ContentStatusBanner"
+	_package_status.text = "CONTENT STATUS: NOT LOADED"
+	_package_status.add_theme_font_size_override("font_size", 17)
+	_package_status.add_theme_color_override("font_color", Color(1.0, 0.72, 0.28))
+	layout.add_child(_package_status)
 	_name = Label.new()
 	_name.add_theme_font_size_override("font_size", 20)
 	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -35,6 +42,14 @@ func _ready() -> void:
 	_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	layout.add_child(_image)
 	show_component_data({}, "")
+	set_package_status("")
+
+
+func set_package_status(status: String) -> void:
+	if _package_status == null:
+		return
+	var normalized := status.strip_edges()
+	_package_status.text = "CONTENT STATUS: NOT LOADED" if normalized.is_empty() else "CONTENT STATUS: " + normalized.replace("_", " ").to_upper()
 
 
 func show_component_data(component_data: Dictionary, package_folder: String) -> void:

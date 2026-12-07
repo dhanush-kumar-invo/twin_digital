@@ -1,7 +1,8 @@
 {
-	"approver": "",
-	"licence": "CC0-1.0",
-	"name": "Original Primitive Test Assembly",
-	"source": "tools/generate_test_assembly.gd; original primitive scene authored in this repository",
-	"version": "1.0.0"
+  "approver": "",
+  "licence": "CC0-1.0",
+  "name": "Original Primitive Test Assembly",
+  "source": "tools/generate_test_assembly.gd; original primitive scene authored in this repository",
+  "version": "1.0.0",
+  "content_status": "demo"
 }

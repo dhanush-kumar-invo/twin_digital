@@ -6,9 +6,9 @@
 
 | PDS deliverable | Requirements covering it | Coverage status |
 |---|---|---|
-| D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | REQ-003, REQ-004, REQ-005, REQ-006, REQ-008, REQ-009, REQ-013, REQ-014, REQ-016, REQ-017, REQ-018, REQ-031 | Covered by requirements. |
-| D2 — “User friendly software module allowing trainees to interact with internal parts.” | REQ-001, REQ-002, REQ-003, REQ-008, REQ-009, REQ-010, REQ-013, REQ-014, REQ-015, REQ-017, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-032, REQ-033, REQ-034 | Covered by requirements. |
-| D3 — “Technical documentation and software installers for deployment across training institutes.” | REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024 | Requirements assigned; implementation and verification status appears below. |
+| D1 — “Interactive 3D system depicting all internal components of the T-90 tank.” | REQ-003, REQ-004, REQ-005, REQ-006, REQ-008, REQ-009, REQ-013, REQ-014, REQ-016, REQ-017, REQ-018, REQ-031, REQ-035, REQ-036, REQ-038 | Covered by requirements. |
+| D2 — “User friendly software module allowing trainees to interact with internal parts.” | REQ-001, REQ-002, REQ-003, REQ-008, REQ-009, REQ-010, REQ-013, REQ-014, REQ-015, REQ-017, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-032, REQ-033, REQ-034, REQ-037, REQ-038, REQ-039 | Covered by requirements. |
+| D3 — “Technical documentation and software installers for deployment across training institutes.” | REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-040 | Requirements assigned; implementation and verification status appears below. |
 
 No D1–D3 deliverable currently lacks an assigned requirement. “Covered by requirements” indicates trace links exist; it does not mean implementation or acceptance is complete. REQ-007, REQ-011, and REQ-012 are derived constraints, not PDS deliverables.
 
@@ -52,7 +52,18 @@ Statuses reflect observed evidence, not assumed acceptance. `VERIFIED` means the
 | REQ-032 | D2 | `tests/unit/test_lesson_validator.gd` validation cases | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-033 | D2 | `test_lesson_navigation_selects_component_and_requests_camera_focus`; `test_open_car_package_loads_lessons_from_picker` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-034 | D2 | `test_every_content_package_loads_and_passes_the_asset_auditor`; direct CLI audits for all package folders. | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
+| REQ-035 | D1 development aid | `list_engine_candidates.gd`; inspection of candidate output and curation CSV prefilled fields. | VERIFIED as a name-only search aid; no engine semantics assigned. | `docs/evidence/engine-candidate-report.txt`; `docs/evidence/phase9-curation-csv-check.txt` |
+| REQ-036 | D1 | Curation importer fixture tests: unknown ID, blank description, blank source URL, blank approver, invalid date, node-name mismatch, duplicate row, approved-entry guard, valid import. | VERIFIED | `docs/evidence/phase9-final-tests.txt`; `docs/evidence/phase9-importer-cli.txt` |
+| REQ-037 | D2 | `test_manifest_requires_a_known_content_status`; `test_package_status_has_a_visible_banner`; package load flow banner test. | VERIFIED for validator and demo package banner. | `docs/evidence/phase9-final-tests.txt`; `docs/evidence/phase9-final-package-audits.txt` |
+| REQ-038 | D1; D2 | `test_focus_group_frames_isolates_and_restores_prior_visibility`; `test_empty_focus_group_does_not_change_visibility`; `test_tree_lists_focus_group_labels_and_emits_selected_id`. | VERIFIED for fixture-based populated and empty groups; open-car Engine Bay IDs remain empty for human curation. | `docs/evidence/phase9-final-tests.txt` |
+| REQ-039 | D2 | `test_tree_uses_approved_display_name_and_filters_to_approved_entries`. | VERIFIED using fixture records; open-car component descriptions remain pending. | `docs/evidence/phase9-final-tests.txt` |
+| REQ-040 | D3 support | About-panel tests display app version, package attribution, licence and content status, and missing-attribution state; viewer smoke test checks About wiring. | VERIFIED using open-car attribution and package metadata. | `docs/evidence/phase9-final-tests.txt` |
+| REQ-041 | Derived maintainability/test-integrity constraint | `tools/check_test_integrity.ps1 -BaseRef main` compares test-function and assertion-call counts. | VERIFIED for no count decrease against main; failure branch is code-inspected, not separately induced. | `docs/evidence/phase9-test-integrity.txt` |
 
 ## Final verification run
 
 The Phase 8 evidence contains the full GUT transcript, runner exit code, headless integration output, and direct audits for all three packages. Run summary: 57 tests, 57 passed, 1,808 assertions; runner exit code 0. The malformed-package tests intentionally emit caught error messages while passing. Package audit result: PASS for `demo-car`, `open-car`, and `test-assembly`, each with exit code 0. See `docs/evidence/phase8-tests-and-audits.txt`.
+
+## Phase 9 verification run
+
+GUT passed 74/74 tests with 1,884 assertions; Start and transform-restoration integration checks passed; the curation CLI imported one temporary fixture row without changing open-car; test-integrity comparison passed against `main`; package audit results were PASS for demo-car, open-car, and test-assembly. Exact commands and raw outputs are in the linked `docs/evidence/phase9-*.txt` files. Open-car curation data remains blank and the Engine Bay focus group has an empty ID list.

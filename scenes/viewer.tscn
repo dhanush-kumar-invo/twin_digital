@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://viewer/viewer_controller.gd" id="1_viewer"]
 [ext_resource type="Script" path="res://viewer/model_camera.gd" id="2_camera"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://ui/component_info_panel.gd" id="6_info"]
 [ext_resource type="Script" path="res://ui/exterior_controls.gd" id="7_exterior"]
 [ext_resource type="Script" path="res://ui/lesson_library.gd" id="8_lessons"]
+[ext_resource type="Script" path="res://ui/about_panel.gd" id="9_about"]
 
 [sub_resource type="Environment" id="Environment_viewer"]
 background_mode = 1
@@ -60,6 +61,13 @@ offset_right = 330.0
 offset_bottom = 64.0
 text = "Lessons"
 
+[node name="AboutButton" type="Button" parent="Overlay"]
+offset_left = 340.0
+offset_top = 20.0
+offset_right = 430.0
+offset_bottom = 64.0
+text = "About"
+
 [node name="PackageStatus" type="Label" parent="Overlay"]
 offset_left = 20.0
 offset_top = 76.0
@@ -98,6 +106,19 @@ offset_right = -20.0
 offset_bottom = 620.0
 script = ExtResource("8_lessons")
 
+[node name="AboutPanel" type="PanelContainer" parent="Overlay"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -210.0
+offset_right = 280.0
+offset_bottom = 210.0
+script = ExtResource("9_about")
+
 [node name="ComponentInfoPanel" type="PanelContainer" parent="Overlay"]
 offset_left = 20.0
 offset_top = 390.0
@@ -118,6 +139,7 @@ file_mode = 2
 access = 2
 
 [connection signal="pressed" from="Overlay/ChoosePackageButton" to="." method="_on_choose_package_pressed"]
+[connection signal="pressed" from="Overlay/AboutButton" to="." method="_on_about_pressed"]
 [connection signal="dir_selected" from="PackagePicker" to="." method="_on_package_folder_selected"]
 [connection signal="model_bounds_ready" from="ComponentManager" to="Camera3D" method="frame_bounds"]
 [connection signal="pick_ray_requested" from="ViewerInput" to="ComponentManager" method="pick_ray"]
@@ -143,3 +165,7 @@ access = 2
 [connection signal="lesson_component_selected" from="Overlay/LessonLibrary" to="ComponentManager" method="select_component"]
 [connection signal="lesson_focus_requested" from="Overlay/LessonLibrary" to="ComponentManager" method="focus_component"]
 [connection signal="component_focus_ready" from="ComponentManager" to="Camera3D" method="frame_bounds"]
+[connection signal="focus_groups_changed" from="ComponentManager" to="Overlay/ComponentTree" method="set_focus_groups"]
+[connection signal="focus_group_status" from="ComponentManager" to="Overlay/ComponentTree" method="set_focus_group_status"]
+[connection signal="focus_group_requested" from="Overlay/ComponentTree" to="ComponentManager" method="focus_group"]
+[connection signal="package_status_ready" from="." to="Overlay/ComponentInfoPanel" method="set_package_status"]

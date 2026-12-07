@@ -1,10 +1,24 @@
 # Project state
 
+## Resume point
+
+- Current phase: Phase 9 engine-bay curation workflow is implemented and verified locally on `overnight-build`; phase 9 changes await commit and push. **VERIFIED locally** — `docs/evidence/phase9-final-tests.txt`; push is pending.
+- Last completed step: GUT passed 74/74 tests with 1,884 assertions; Start and transform integration checks passed; all three package audits passed; curation importer CLI and test-integrity check exited 0. **VERIFIED** — `docs/evidence/phase9-final-tests.txt`, `docs/evidence/phase9-final-package-audits.txt`, `docs/evidence/phase9-importer-cli.txt`, `docs/evidence/phase9-test-integrity.txt`.
+- Next step: commit the Phase 9 work on `overnight-build`, then push only `overnight-build` and capture the actual push result.
+- Open blockers: GitHub Actions execution remains **UNVERIFIED**; Windows export remains **BLOCKED** because matching Godot export templates are absent; customer T-90 assets and approvals remain outstanding.
+
 ## Final report — 2026-12-07
 
 The project is **not finished for customer deployment**. Work is on branch `overnight-build`; `main` was not pushed. Phase 8 commit `b9924d637efdd5f6f3a8e0c95643e945e4a1b9f1` was pushed to `origin/overnight-build` (push exited 0); raw output is `docs/evidence/phase8-push.txt`.
 
 ### Completed and VERIFIED locally
+
+- Phase 9 engine candidate/case-insensitive name search and blank curation CSV: 30 candidates/rows, only component ID and node name populated; open-car descriptions remain pending (526/526); Engine Bay focus group remains empty. **VERIFIED** — `docs/evidence/engine-candidate-report.txt`, `docs/evidence/phase9-curation-csv-check.txt`.
+- Curation importer validation and approved-entry overwrite guard passed fixture tests; CLI imported one temporary fixture row and preserved an unlisted pending entry. **VERIFIED** — `docs/evidence/phase9-final-tests.txt`, `docs/evidence/phase9-importer-cli.txt`.
+- Content-status validation/banner, focus-group framing/isolation/restore, approved display-name/filter, and About panel passed tests. All three package manifests identify their packages as demos; open-car reports `demo`. **VERIFIED** — `docs/evidence/phase9-final-tests.txt`, `docs/evidence/phase9-final-package-audits.txt`, `docs/evidence/phase9-curation-csv-check.txt`.
+- Test-integrity check compared 25 test functions/95 assert calls on `main` with 74/289 in the worktree and passed. Git history shows commit `039e9ccf4d521baa7fc7d19d79348d175a87ca23` removed the isolated-panel assertion while restructuring the fixture to add a wrapper and second mesh; its commit message records no explicit reason. Review commit `a43a79f49d04b84f58ce67f40a9c0710616447ae` restored the panel assertion. **VERIFIED** — `docs/evidence/phase9-test-integrity.txt`, `docs/evidence/phase9-assertion-history.txt`.
+- Latest full suite: GUT 74/74 tests, 1,884 assertions; Start and transform-restoration checks passed; demo-car, open-car, and test-assembly audits passed. **VERIFIED** — `docs/evidence/phase9-final-tests.txt`, `docs/evidence/phase9-final-package-audits.txt`.
+- The first Phase 9 suite attempt failed on an importer type-inference parse error and a focus-group validation path not reached by direct component validation. Both were corrected; the failed output is retained. **VERIFIED history** — `docs/evidence/phase9-tests-attempt1.txt`; corrected run — `docs/evidence/phase9-final-tests.txt`.
 
 - Final review suite: GUT 57/57 tests passed with 1,809 assertions; Start transition and transform-restoration checks passed; all three package audits exited 0. **VERIFIED** — `docs/evidence/review-tests.txt`.
 - Package completeness/auditor, generic viewer, component controls, lessons, and swappable package flows are covered by tests. **VERIFIED** — rows in `docs/traceability.md` and phase evidence.
@@ -51,12 +65,6 @@ The project is **not finished for customer deployment**. Work is on branch `over
 - Phase 7: `d079e148889cd4d925b08c871b3ad4d261db8aef`, `579421cb3ba5273311298f4d46a5fb2ed37ed91a`
 - Phase 8: `8c28ef6838e342602643e67a6fea8185ecce19e2`; review `a43a79f49d04b84f58ce67f40a9c0710616447ae`, inventory `a4419b2e1352709c4786eabf47b2719983c1c363`.
 
-## Resume point
-
-- Current phase: Phase 8 (Final review) complete locally; review commits `a43a79f49d04b84f58ce67f40a9c0710616447ae` and `a4419b2e1352709c4786eabf47b2719983c1c363` are on `overnight-build`; no push was made during this review. **VERIFIED locally** — `docs/evidence/review-tests.txt`, `docs/evidence/phase8-doc-review.txt`, `docs/evidence/phase8-push.txt`. Prior phase commit `8c28ef6838e342602643e67a6fea8185ecce19e2`; review commits `a43a79f49d04b84f58ce67f40a9c0710616447ae` and `a4419b2e1352709c4786eabf47b2719983c1c363`.
-- Last completed step: all 34 requirement IDs appear in traceability; GUT passed 57/57 with 1,809 assertions; Start and transform restoration checks passed; audits for demo-car, open-car, and test-assembly exited 0. **VERIFIED** — `docs/evidence/review-tests.txt` and `docs/evidence/phase8-doc-review.txt`.
-- Next step: none. The reviewed branch was pushed; GitHub Actions run status remains unobserved. **VERIFIED push** — `docs/evidence/phase8-push.txt`; CI **UNVERIFIED**.
-- Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.
 
 Updated: 2026-12-07
 

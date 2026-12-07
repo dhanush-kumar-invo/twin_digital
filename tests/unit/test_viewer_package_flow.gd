@@ -11,6 +11,7 @@ func test_selecting_valid_package_displays_model_and_name() -> void:
 	var status: Label = viewer.get_node("Overlay/PackageStatus")
 	assert_eq(model_slot.get_child_count(), 1)
 	assert_string_contains(status.text, "Loaded: Generic Demo Car (version 1.0.0)")
+	assert_eq(viewer.get_node("Overlay/ComponentInfoPanel")._package_status.text, "CONTENT STATUS: DEMO")
 
 
 func test_malformed_package_shows_local_error() -> void:

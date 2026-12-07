@@ -1,0 +1,55 @@
+COMMAND 1: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --editor --path . --quit
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+IMPORT_EXIT_CODE: 0
+COMMAND 2: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/list_engine_candidates.gd -- content/open-car
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Engine candidate search terms: engine, motor, piston, cylinder, valve, intake, exhaust, manifold, radiator, battery, alternator, belt, pulley, hose, fan, filter, coil, spark, throttle, cover, bay
+component_id	node_path	node_name	kind	triangle_count	parent
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder017	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder017	Cylinder017	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder017cylinder017_material167_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder017/Cylinder017_Material #167_0	Cylinder017_Material #167_0	part	1148	Cylinder017
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder016	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder016	Cylinder016	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder016cylinder016_material163_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder016/Cylinder016_Material #163_0	Cylinder016_Material #163_0	part	716	Cylinder016
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder012	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder012	Cylinder012	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder012cylinder012_material157_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder012/Cylinder012_Material #157_0	Cylinder012_Material #157_0	part	476	Cylinder012
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder008	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder008	Cylinder008	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder008cylinder008_material150_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder008/Cylinder008_Material #150_0	Cylinder008_Material #150_0	part	140	Cylinder008
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder007	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder007	Cylinder007	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder007cylinder007_material149_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder007/Cylinder007_Material #149_0	Cylinder007_Material #149_0	part	140	Cylinder007
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder006	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder006	Cylinder006	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder006cylinder006_material147_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder006/Cylinder006_Material #147_0	Cylinder006_Material #147_0	part	140	Cylinder006
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder005	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder005	Cylinder005	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder005cylinder005_material145_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder005/Cylinder005_Material #145_0	Cylinder005_Material #145_0	part	140	Cylinder005
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder004	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder004	Cylinder004	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder004cylinder004_material143_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder004/Cylinder004_Material #143_0	Cylinder004_Material #143_0	part	140	Cylinder004
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder003	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder003	Cylinder003	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder003cylinder003_material168_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder003/Cylinder003_Material #168_0	Cylinder003_Material #168_0	part	824	Cylinder003
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetimingbelt001	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/timing belt001	timing belt001	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetimingbelt001timingbelt001__0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/timing belt001/timing belt001__0	timing belt001__0	part	896	timing belt001
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder002	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder002	Cylinder002	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder002cylinder002_material103_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder002/Cylinder002_Material #103_0	Cylinder002_Material #103_0	part	480	Cylinder002
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetimingbelt	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/timing belt	timing belt	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodetimingbelttimingbelt__0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/timing belt/timing belt__0	timing belt__0	part	896	timing belt
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder001	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder001	Cylinder001	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodecylinder001cylinder001_material98_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/Cylinder001/Cylinder001_Material #98_0	Cylinder001_Material #98_0	part	1256	Cylinder001
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeintrcolrfan	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/intrcolr fan	intrcolr fan	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeintrcolrfanintrcolrfan__0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/intrcolr fan/intrcolr fan__0	intrcolr fan__0	part	1148	intrcolr fan
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeenginebed	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/enginebed	enginebed	helper	0	RootNode
+cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeenginebedobject_82enginebed_material94_0	Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/enginebed/Object_82/enginebed_Material #94_0	enginebed_Material #94_0	part	1354	Object_82
+CANDIDATE_COUNT: 30
+CANDIDATE_EXIT_CODE: 0

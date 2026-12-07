@@ -4734,5 +4734,8 @@
 			"parent_id": "cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnodeintrcoolercap001"
 		}
 	],
+	"focus_groups": [
+		{"id": "engine-bay", "label": "Engine Bay", "component_ids": []}
+	],
 	"schema_version": 1.0
 }

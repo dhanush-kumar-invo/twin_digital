@@ -1,8 +1,8 @@
 class_name ContentPackageValidator
 extends RefCounted
 
-const COMPONENT_FIELDS := ["id", "name", "node_path", "parent_id", "kind", "explode", "description", "source", "category", "reference_image", "approver", "approval_date"]
-const MANIFEST_FIELDS := ["name", "version", "source", "licence", "approver"]
+const COMPONENT_FIELDS := ["id", "name", "display_name", "node_path", "parent_id", "kind", "explode", "description", "source", "source_url", "category", "reference_image", "approver", "approval_date"]
+const MANIFEST_FIELDS := ["name", "version", "source", "licence", "approver", "content_status"]
 
 
 func validate_package_folder(folder_path: String) -> Dictionary:
@@ -42,7 +42,8 @@ func validate_package_folder(folder_path: String) -> Dictionary:
 		"folder": folder_path,
 		"model_path": model_path,
 		"manifest": manifest_read.value,
-		"components": components_read.value.components
+		"components": components_read.value.components,
+		"focus_groups": components_read.value.get("focus_groups", [])
 	}
 
 
@@ -63,6 +64,57 @@ func validate_manifest_data(data: Variant) -> Dictionary:
 	for field in data.keys():
 		if not MANIFEST_FIELDS.has(field):
 			errors.append("package.json.%s: unknown field." % field)
+	if data.has("content_status") and typeof(data.content_status) == TYPE_STRING and not ["demo", "customer_approved", "unapproved"].has(data.content_status):
+		errors.append("package.json.content_status: expected demo, customer_approved, or unapproved; got '%s'." % data.content_status)
+	return _result(errors)
+
+
+func validate_focus_groups_data(data: Variant, components: Array) -> Dictionary:
+	var errors: Array[String] = []
+	if typeof(data) != TYPE_DICTIONARY:
+		return _result(["components.json: expected a JSON object, got %s." % _type_name(data)])
+	if not data.has("focus_groups"):
+		return _result(errors)
+	if typeof(data.focus_groups) != TYPE_ARRAY:
+		return _result(["components.json.focus_groups: expected an array, got %s." % _type_name(data.focus_groups)])
+	var known_ids: Dictionary = {}
+	for component in components:
+		if typeof(component) == TYPE_DICTIONARY and typeof(component.get("id")) == TYPE_STRING:
+			known_ids[String(component.id)] = true
+	var group_ids: Dictionary = {}
+	for index in data.focus_groups.size():
+		var group: Variant = data.focus_groups[index]
+		var location := "components.json.focus_groups[%d]" % index
+		if typeof(group) != TYPE_DICTIONARY:
+			errors.append("%s: expected an object, got %s." % [location, _type_name(group)])
+			continue
+		for field in ["id", "label", "component_ids"]:
+			if not group.has(field):
+				errors.append("%s: missing required field '%s'." % [location, field])
+		for field in group.keys():
+			if not ["id", "label", "component_ids"].has(field):
+				errors.append("%s.%s: unknown field." % [location, field])
+		if typeof(group.get("id")) != TYPE_STRING or String(group.get("id", "")).strip_edges().is_empty():
+			errors.append("%s.id: expected a non-empty string." % location)
+		else:
+			var group_id := String(group.id)
+			if group_ids.has(group_id):
+				errors.append("%s.id: duplicate focus group id '%s'." % [location, group_id])
+			group_ids[group_id] = true
+		if typeof(group.get("label")) != TYPE_STRING or String(group.get("label", "")).strip_edges().is_empty():
+			errors.append("%s.label: expected a non-empty string." % location)
+		if typeof(group.get("component_ids")) != TYPE_ARRAY:
+			errors.append("%s.component_ids: expected an array, got %s." % [location, _type_name(group.get("component_ids"))])
+			continue
+		var seen_component_ids: Dictionary = {}
+		for component_id in group.component_ids:
+			if typeof(component_id) != TYPE_STRING or String(component_id).is_empty():
+				errors.append("%s.component_ids: each ID must be a non-empty string." % location)
+			elif not known_ids.has(String(component_id)):
+				errors.append("%s.component_ids: unknown component ID '%s'." % [location, component_id])
+			elif seen_component_ids.has(String(component_id)):
+				errors.append("%s.component_ids: duplicate component ID '%s'." % [location, component_id])
+			seen_component_ids[String(component_id)] = true
 	return _result(errors)
 
 
@@ -86,8 +138,10 @@ func validate_components_data(data: Variant) -> Dictionary:
 		_validate_component_entries(data.components, errors)
 
 	for field in data.keys():
-		if field != "schema_version" and field != "components":
+		if field != "schema_version" and field != "components" and field != "focus_groups":
 			errors.append("components.json.%s: unknown field." % field)
+	if data.has("focus_groups") and typeof(data.get("components")) == TYPE_ARRAY:
+		errors.append_array(validate_focus_groups_data(data, data.components).errors)
 	return _result(errors)
 
 
@@ -137,7 +191,7 @@ func _validate_component_entries(entries: Array, errors: Array[String]) -> void:
 			if not component.has(required_field):
 				errors.append("%s: missing required field '%s'." % [location, required_field])
 
-		for field in ["id", "name", "node_path", "parent_id", "kind", "source", "category", "reference_image", "approver", "approval_date"]:
+		for field in ["id", "name", "display_name", "node_path", "parent_id", "kind", "source", "source_url", "category", "reference_image", "approver", "approval_date"]:
 			if not component.has(field):
 				continue
 			if typeof(component[field]) != TYPE_STRING:
@@ -146,6 +200,8 @@ func _validate_component_entries(entries: Array, errors: Array[String]) -> void:
 				errors.append("%s.%s: must not be empty." % [location, field])
 		if component.has("reference_image") and typeof(component.reference_image) == TYPE_STRING and not _is_safe_relative_path(String(component.reference_image)):
 			errors.append("%s.reference_image: expected a safe relative path inside the package." % location)
+		if component.has("source_url") and typeof(component.source_url) == TYPE_STRING and not _is_absolute_uri(String(component.source_url)):
+			errors.append("%s.source_url: expected an absolute URI." % location)
 		if component.has("approval_date") and typeof(component.approval_date) == TYPE_STRING and not String(component.approval_date).is_empty():
 			var date_regex := RegEx.new()
 			date_regex.compile("^\\d{4}-\\d{2}-\\d{2}$")
@@ -242,6 +298,12 @@ func _is_safe_relative_path(path: String) -> bool:
 		if segment == ".." or segment.is_empty():
 			return false
 	return true
+
+
+func _is_absolute_uri(value: String) -> bool:
+	var uri_regex := RegEx.new()
+	uri_regex.compile("^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$")
+	return uri_regex.search(value) != null
 
 
 func _type_name(value: Variant) -> String:

@@ -1,0 +1,8 @@
+APPDATA: C:\dev\vehicle-twin\.godot\test-data\roaming
+LOCALAPPDATA: C:\dev\vehicle-twin\.godot\test-data\local
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/import_curation_csv.gd -- "C:\dev\vehicle-twin\.godot\test-data\curation-cli" "C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.csv"
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Imported 1 curation rows into C:\dev\vehicle-twin\.godot\test-data\curation-cli/components.json
+EXIT_CODE: 0
+

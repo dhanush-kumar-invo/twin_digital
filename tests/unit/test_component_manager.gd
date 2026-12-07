@@ -47,7 +47,7 @@ func before_each() -> void:
 	_manager.accept_package(_model, [
 		{"id": "wrapper", "name": "Wrapper", "node_path": "Wrapper", "kind": "assembly"},
 		{"id": "assembly", "name": "Assembly", "node_path": "Wrapper/Assembly", "parent_id": "wrapper", "kind": "assembly"},
-		{"id": "panel", "name": "Panel", "node_path": "Wrapper/Assembly/Panel", "parent_id": "assembly", "kind": "part"},
+		{"id": "panel", "name": "Panel", "node_path": "Wrapper/Assembly/Panel", "parent_id": "assembly", "kind": "part", "display_name": "Approved panel", "description": "Approved fixture description", "source_url": "https://example.invalid/panel", "approver": "Reviewer", "approval_date": "2026-12-06"},
 		{"id": "second-part", "name": "SecondPart", "node_path": "Wrapper/Assembly/SecondPart", "parent_id": "assembly", "kind": "part"},
 		{"id": "wheel", "name": "Wheel", "node_path": "Wheel", "kind": "part"},
 		{"id": "helper", "name": "Helper", "node_path": "Helper", "kind": "helper"}
@@ -93,6 +93,17 @@ func test_tree_hides_helpers_until_toggled_and_filters_search() -> void:
 	selected._on_item_selected()
 	assert_eq(_manager.selected_component_id, "wheel")
 	assert_eq(String(selected._tree.get_selected().get_metadata(0)), "wheel")
+
+
+func test_tree_uses_approved_display_name_and_filters_to_approved_entries() -> void:
+	var tree: ComponentTree = TreeScript.new()
+	add_child_autofree(tree)
+	tree.set_tree_data(_manager.get_tree_data())
+	assert_eq(_find_tree_item(tree, "panel").get_text(0), "Approved panel")
+	tree._approved_only.button_pressed = true
+	tree._rebuild()
+	assert_not_null(_find_tree_item(tree, "panel"))
+	assert_null(_find_tree_item(tree, "wheel"))
 
 
 func test_selection_highlights_and_clear_restores_original_overlay() -> void:
@@ -186,6 +197,45 @@ func test_component_focus_bounds_are_derived_from_component_subtree() -> void:
 	assert_true(_manager.focus_component("assembly"))
 	assert_eq(camera._wanted_target, expected.get_center())
 	assert_eq(camera._home_target, expected.get_center())
+
+
+func test_focus_group_frames_isolates_and_restores_prior_visibility() -> void:
+	var camera: ModelCamera = CameraScript.new()
+	_host.add_child(camera)
+	_manager.component_focus_ready.connect(camera.frame_bounds)
+	var other_part: Node3D = _manager._component_nodes["second-part"]
+	other_part.visible = false
+	var expected: AABB = _manager._subtree_bounds(_manager._component_nodes["panel"])
+	_manager._focus_groups = [{"id": "engine-bay", "label": "Engine Bay", "component_ids": ["panel"]}]
+	assert_true(_manager.focus_group("engine-bay"))
+	assert_eq(camera._wanted_target, expected.get_center())
+	assert_true((_manager._component_nodes["panel"] as Node3D).visible)
+	assert_false(other_part.visible)
+	assert_false((_manager._component_nodes["wheel"] as Node3D).visible)
+	_manager.restore_isolation()
+	assert_true((_manager._component_nodes["panel"] as Node3D).visible)
+	assert_false(other_part.visible, "Restore keeps pre-focus visibility state.")
+	assert_true((_manager._component_nodes["wheel"] as Node3D).visible)
+
+
+func test_empty_focus_group_does_not_change_visibility() -> void:
+	_manager._focus_groups = [{"id": "engine-bay", "label": "Engine Bay", "component_ids": []}]
+	var messages: Array[String] = []
+	_manager.focus_group_status.connect(func(message: String) -> void: messages.append(message))
+	assert_false(_manager.focus_group("engine-bay"))
+	assert_true((_manager._component_nodes["wheel"] as Node3D).visible)
+	assert_string_contains("\n".join(messages), "has no component IDs")
+
+
+func test_tree_lists_focus_group_labels_and_emits_selected_id() -> void:
+	var tree: ComponentTree = TreeScript.new()
+	add_child_autofree(tree)
+	var requested: Array[String] = []
+	tree.focus_group_requested.connect(func(group_id: String) -> void: requested.append(group_id))
+	tree.set_focus_groups([{"id": "engine-bay", "label": "Engine Bay", "component_ids": []}])
+	assert_eq(tree._focus_groups.get_item_text(1), "Engine Bay")
+	tree._on_focus_group_selected(1)
+	assert_eq(requested, ["engine-bay"])
 
 
 func test_viewport_ray_selects_nearest_mesh_component() -> void:

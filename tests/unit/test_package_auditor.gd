@@ -146,7 +146,8 @@ func _manifest() -> Dictionary:
 		"version": "1.0.0",
 		"source": "Test fixture",
 		"licence": "CC0-1.0",
-		"approver": "Test reviewer"
+		"approver": "Test reviewer",
+		"content_status": "demo"
 	}
 
 

@@ -47,6 +47,7 @@ func load_package(folder_path: String) -> Dictionary:
 	var structure_validation: Dictionary = ValidatorScript.new().validate_component_structure(model_root, validation.components)
 	mapping_errors.append_array(structure_validation.errors)
 	var lessons: Array = []
+	var focus_groups: Array = validation.focus_groups
 	var lessons_path: String = validation.model_path.get_base_dir().path_join("lessons.json")
 	if FileAccess.file_exists(lessons_path):
 		var lessons_file := FileAccess.open(lessons_path, FileAccess.READ)
@@ -71,6 +72,7 @@ func load_package(folder_path: String) -> Dictionary:
 		"errors": [],
 		"manifest": validation.manifest,
 		"components": validation.components,
+		"focus_groups": focus_groups,
 		"lessons": lessons,
 		"folder": folder_path,
 		"model": model_root

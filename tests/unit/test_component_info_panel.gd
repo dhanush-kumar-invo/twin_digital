@@ -50,6 +50,12 @@ func test_missing_component_entry_shows_empty_data_state() -> void:
 	assert_eq(_panel._approval_state.text, "No component data available")
 
 
+func test_package_status_has_a_visible_banner() -> void:
+	_panel.set_package_status("demo")
+	assert_true(_panel._package_status.visible)
+	assert_eq(_panel._package_status.text, "CONTENT STATUS: DEMO")
+
+
 func test_reference_image_is_loaded_only_from_package_relative_path() -> void:
 	var folder := ProjectSettings.globalize_path("user://component-panel-test")
 	DirAccess.make_dir_recursive_absolute(folder)

@@ -14,7 +14,8 @@ func test_valid_components_and_manifest_are_accepted() -> void:
 		"version": "1.0.0",
 		"source": "Approved local source",
 		"licence": "CC0-1.0",
-		"approver": "Pending"
+		"approver": "Pending",
+		"content_status": "demo"
 	}
 	assert_true(validator.validate_components_data(components).valid)
 	assert_true(validator.validate_manifest_data(manifest).valid)
@@ -156,3 +157,38 @@ func test_component_optional_metadata_types_and_paths_are_validated() -> void:
 	assert_false(invalid_result.valid)
 	assert_string_contains("\n".join(invalid_result.errors), "safe relative path")
 	assert_string_contains("\n".join(invalid_result.errors), "expected YYYY-MM-DD")
+
+
+func test_source_url_and_focus_group_ids_are_validated() -> void:
+	var valid := ValidatorScript.new().validate_components_data({
+		"schema_version": 1,
+		"components": [{"id": "engine-part", "name": "EngineNode", "node_path": "Root/EngineNode", "kind": "part", "source_url": "https://example.invalid/source"}],
+		"focus_groups": [{"id": "engine-bay", "label": "Engine Bay", "component_ids": ["engine-part"]}]
+	})
+	assert_true(valid.valid, "\n".join(valid.errors))
+	var invalid := ValidatorScript.new().validate_components_data({
+		"schema_version": 1,
+		"components": [{"id": "engine-part", "name": "EngineNode", "node_path": "Root/EngineNode", "kind": "part", "source_url": 4}],
+		"focus_groups": [{"id": "engine-bay", "label": "Engine Bay", "component_ids": ["unknown"]}]
+	})
+	assert_false(invalid.valid)
+	var error_text := "\n".join(invalid.errors)
+	assert_string_contains(error_text, "source_url: expected a string")
+	assert_string_contains(error_text, "unknown component ID 'unknown'")
+	var malformed_url := ValidatorScript.new().validate_components_data({
+		"schema_version": 1,
+		"components": [{"id": "engine-part", "name": "EngineNode", "node_path": "Root/EngineNode", "kind": "part", "source_url": "not a URI"}]
+	})
+	assert_false(malformed_url.valid)
+	assert_string_contains("\n".join(malformed_url.errors), "source_url: expected an absolute URI")
+
+
+func test_manifest_requires_a_known_content_status() -> void:
+	var manifest := {"name": "Fixture", "version": "1.0.0", "source": "local", "licence": "CC0-1.0", "approver": "", "content_status": "demo"}
+	for status in ["demo", "customer_approved", "unapproved"]:
+		manifest.content_status = status
+		assert_true(ValidatorScript.new().validate_manifest_data(manifest).valid, "Status %s should be accepted." % status)
+	manifest.content_status = "unreviewed"
+	var result: Dictionary = ValidatorScript.new().validate_manifest_data(manifest)
+	assert_false(result.valid)
+	assert_string_contains("\n".join(result.errors), "expected demo, customer_approved, or unapproved")

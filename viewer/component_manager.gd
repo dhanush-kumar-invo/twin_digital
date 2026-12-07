@@ -10,6 +10,8 @@ signal top_level_assemblies_changed(assemblies: Array)
 signal exterior_visibility_changed(component_ids: Array, hidden: bool)
 signal explode_amount_changed(amount: float)
 signal component_focus_ready(bounds: AABB)
+signal focus_groups_changed(groups: Array)
+signal focus_group_status(message: String)
 
 @onready var _model_slot: Node3D = get_node("../ModelSlot")
 
@@ -32,6 +34,9 @@ var _isolation_active := false
 var _highlighted_meshes: Dictionary = {}
 var _highlight_material: StandardMaterial3D
 var _pickables: Array[Dictionary] = []
+var _focus_groups: Array = []
+var _focus_group_visibility: Dictionary = {}
+var _active_focus_group_id := ""
 
 
 func _ready() -> void:
@@ -43,9 +48,10 @@ func _ready() -> void:
 	_highlight_material.emission = Color(1.0, 0.4, 0.02)
 
 
-func accept_package(model_root: Node3D, component_records: Array, package_folder: String) -> void:
+func accept_package(model_root: Node3D, component_records: Array, package_folder: String, focus_groups: Array = []) -> void:
 	if model_root == null:
 		return
+	restore_focus_group()
 	clear_selection()
 	restore_isolation()
 	if is_instance_valid(_model_root):
@@ -54,6 +60,7 @@ func accept_package(model_root: Node3D, component_records: Array, package_folder
 		_model_root.free()
 	_model_root = model_root
 	_package_folder = package_folder
+	_focus_groups = focus_groups.duplicate(true)
 	_model_slot.add_child(_model_root)
 	_components.clear()
 	_component_nodes.clear()
@@ -99,6 +106,7 @@ func accept_package(model_root: Node3D, component_records: Array, package_folder
 	var bounds := _model_bounds(_model_root)
 	model_bounds_ready.emit(bounds)
 	top_level_assemblies_changed.emit(_get_top_level_assemblies())
+	focus_groups_changed.emit(_focus_groups.duplicate(true))
 	component_info_changed.emit({}, _package_folder)
 
 
@@ -134,7 +142,7 @@ func clear_selection() -> void:
 
 
 func set_component_visibility(component_id: String, visible: bool) -> bool:
-	if _isolation_active or not _components.has(component_id):
+	if _isolation_active or not _active_focus_group_id.is_empty() or not _components.has(component_id):
 		return false
 	var record: Dictionary = _components[component_id]
 	if not ["assembly", "part"].has(record.get("kind", "")):
@@ -148,6 +156,8 @@ func set_component_visibility(component_id: String, visible: bool) -> bool:
 
 
 func show_all() -> void:
+	if not _active_focus_group_id.is_empty():
+		restore_focus_group()
 	if _isolation_active:
 		restore_isolation()
 	_restore_exterior_visibility()
@@ -159,6 +169,8 @@ func show_all() -> void:
 
 
 func reset_visual_state() -> void:
+	if not _active_focus_group_id.is_empty():
+		restore_focus_group()
 	if _isolation_active:
 		restore_isolation()
 	_restore_exterior_visibility()
@@ -199,8 +211,77 @@ func focus_component(component_id: String) -> bool:
 	return true
 
 
+func focus_group(group_id: String) -> bool:
+	if _isolation_active or not _active_focus_group_id.is_empty():
+		return false
+	var group: Dictionary = {}
+	for candidate in _focus_groups:
+		if typeof(candidate) == TYPE_DICTIONARY and String(candidate.get("id", "")) == group_id:
+			group = candidate
+			break
+	if group.is_empty():
+		focus_group_status.emit("Unknown focus group: %s" % group_id)
+		return false
+	var members: Array = group.get("component_ids", [])
+	if members.is_empty():
+		focus_group_status.emit("Focus group '%s' has no component IDs." % String(group.get("label", group_id)))
+		return false
+	var included: Dictionary = {}
+	var bounds_found := false
+	var combined_bounds := AABB()
+	for raw_id in members:
+		var component_id := String(raw_id)
+		if not _component_nodes.has(component_id):
+			continue
+		included[component_id] = true
+		var cursor_id := component_id
+		while _components.has(cursor_id):
+			var parent_id := String(_components[cursor_id].get("parent_id", ""))
+			if parent_id.is_empty():
+				break
+			included[parent_id] = true
+			cursor_id = parent_id
+		if String(_components[component_id].get("kind", "")) == "assembly":
+			for descendant_id in _component_order:
+				if _is_descendant_of(descendant_id, component_id):
+					included[descendant_id] = true
+		var node: Node = _component_nodes[component_id]
+		if node is Node3D:
+			var node_bounds := _subtree_bounds(node)
+			if node_bounds.size.length_squared() > 0.000001:
+				combined_bounds = node_bounds if not bounds_found else combined_bounds.merge(node_bounds)
+				bounds_found = true
+	if not bounds_found:
+		return false
+	_focus_group_visibility.clear()
+	for component_id in _component_order:
+		var node: Node = _component_nodes[component_id]
+		if node is Node3D:
+			_focus_group_visibility[component_id] = (node as Node3D).visible
+			(node as Node3D).visible = included.has(component_id)
+	_active_focus_group_id = group_id
+	component_focus_ready.emit(combined_bounds)
+	isolation_changed.emit(true)
+	tree_data_changed.emit(get_tree_data())
+	return true
+
+
+func restore_focus_group() -> void:
+	if _active_focus_group_id.is_empty():
+		return
+	for component_id in _focus_group_visibility:
+		if _component_nodes.has(component_id):
+			var node: Node = _component_nodes[component_id]
+			if node is Node3D:
+				(node as Node3D).visible = bool(_focus_group_visibility[component_id])
+	_focus_group_visibility.clear()
+	_active_focus_group_id = ""
+	isolation_changed.emit(false)
+	tree_data_changed.emit(get_tree_data())
+
+
 func set_exterior_hidden(component_ids: Array, hidden: bool) -> bool:
-	if _isolation_active:
+	if _isolation_active or not _active_focus_group_id.is_empty():
 		return false
 	_restore_exterior_visibility(false)
 	if hidden:
@@ -320,7 +401,7 @@ func _subtree_bounds(root: Node) -> AABB:
 
 
 func isolate_selected_assembly() -> bool:
-	if _isolation_active or not _components.has(selected_component_id):
+	if _isolation_active or not _active_focus_group_id.is_empty() or not _components.has(selected_component_id):
 		return false
 	if String(_components[selected_component_id].get("kind", "")) != "assembly":
 		return false
@@ -337,6 +418,8 @@ func isolate_selected_assembly() -> bool:
 
 
 func restore_isolation() -> void:
+	if not _active_focus_group_id.is_empty():
+		restore_focus_group()
 	if not _isolation_active:
 		return
 	for component_id in _isolation_visibility:
@@ -390,6 +473,7 @@ func _ray_mesh(origin: Vector3, direction: Vector3, mesh_instance: MeshInstance3
 
 func _snapshot_node(component_id: String) -> Dictionary:
 	var result: Dictionary = _components[component_id].duplicate(true)
+	result["approved"] = _is_approved_record(result)
 	var node: Node = _component_nodes[component_id]
 	result["visible"] = (node as Node3D).visible if node is Node3D else true
 	result["children"] = []
@@ -399,6 +483,14 @@ func _snapshot_node(component_id: String) -> Dictionary:
 	if node.get_child_count() == 1 and not has_own_mesh and result.children.size() == 1:
 		return result.children[0]
 	return result
+
+
+func _is_approved_record(record: Dictionary) -> bool:
+	var description := String(record.get("description", "")).strip_edges().to_lower()
+	return not description.is_empty() and description != "pending approval" \
+		and not String(record.get("source_url", "")).strip_edges().is_empty() \
+		and not String(record.get("approver", "")).strip_edges().is_empty() \
+		and not String(record.get("approval_date", "")).strip_edges().is_empty()
 
 
 func _is_descendant_of(component_id: String, ancestor_id: String) -> bool:
