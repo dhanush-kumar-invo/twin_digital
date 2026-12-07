@@ -42,6 +42,17 @@ Both runs counted 115,107 triangles. Windowed package load time was 1640.359 ms 
 
 The `TIME_PROCESS` monitor averages in the table exceed the separately measured callback intervals. The harness samples `Performance.TIME_PROCESS` after each `SceneTree.process_frame` signal and measures callback intervals separately. I repeated the comparison with VSync disabled and no frame cap on both GPUs. The discrepancy remains; I could not determine its cause. **UNKNOWN; treat every `TIME_PROCESS` value above as unreliable and do not use it as a frame-time result.** The callback interval measurements are reported separately as observed wall-clock intervals.
 
+## Review measurement: smaller AMD window
+
+Measured 2026-12-07 with the same open-car windowed harness, Godot 4.7.2 OpenGL Compatibility renderer, AMD Radeon(TM) Graphics, `--disable-vsync`, and `--max-fps 0`. The prior AMD run requested a 1600 × 900 window. The review run forced and repeatedly confirmed a 640 × 360 Windows client area during both sampling phases. The first sizing attempt is retained in `docs/evidence/review-amd-small-window-attempt1.txt`; it resized too early and Godot subsequently changed the client area to 1066 × 600, so it is excluded from this comparison. The corrected run and its confirmed size samples are in `docs/evidence/review-amd-small-window.txt`.
+
+| GPU | Window condition | Idle average frame interval (ms) | Orbit average frame interval (ms) | VSync mode | Engine max FPS |
+|---|---|---:|---:|---:|---:|
+| AMD Radeon(TM) Graphics | Prior run, harness requested 1600 × 900 | 1.15113489871087 | 1.24694089775561 | 0 | 0 |
+| AMD Radeon(TM) Graphics | Review run, confirmed 640 × 360 client area | 0.656181233595799 | 0.676445955086581 | 0 | 0 |
+
+Observed average frame intervals were lower in the 640 × 360 review run during both idle and orbit. This is one run at each size on this machine; it does not establish performance on other hardware. Both raw JSON results are in the evidence files linked above.
+
 ## Machine
 
 - OS: Microsoft Windows 11 Home Single Language, build 26200

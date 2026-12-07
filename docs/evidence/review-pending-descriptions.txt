@@ -1,0 +1,5 @@
+COMMAND: python -c "import json,pathlib; root=pathlib.Path('content'); [print(p.name, json.loads((p/'package.json').read_text())['name'], sum(x.get('description')=='pending approval' for x in json.loads((p/'components.json').read_text())['components']), '/', len(json.loads((p/'components.json').read_text())['components'])) for p in sorted(root.iterdir()) if p.is_dir() and (p/'components.json').exists()]"
+demo-car Generic Demo Car 7 / 7
+open-car 1990 Mazda Miata NA 526 / 526
+test-assembly Original Primitive Test Assembly 9 / 9
+EXIT_CODE: 0

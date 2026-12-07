@@ -132,6 +132,7 @@ func test_isolation_and_restore_preserve_visibility() -> void:
 	assert_true(_manager.isolate_selected_assembly())
 	assert_true(_wrapper.visible, "An ancestor wrapper remains visible so the isolated assembly can render.")
 	assert_true((_manager._component_nodes["assembly"] as Node3D).visible)
+	assert_true((_manager._component_nodes["panel"] as Node3D).visible)
 	assert_false((_manager._component_nodes["wheel"] as Node3D).visible)
 	_manager.restore_isolation()
 	assert_true((_manager._component_nodes["assembly"] as Node3D).visible)

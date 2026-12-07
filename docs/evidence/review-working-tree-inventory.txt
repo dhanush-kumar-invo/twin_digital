@@ -1,0 +1,31 @@
+COMMAND: git status --short
+A  README.md
+ M STATE.md
+ M docs/performance.md
+ M tests/unit/test_component_manager.gd
+?? docs/evidence/review-amd-small-window-attempt1.txt
+?? docs/evidence/review-amd-small-window.txt
+?? docs/evidence/review-certificate-search.txt
+?? docs/evidence/review-git-and-content-inventory.txt
+?? docs/evidence/review-guide-and-pds-labels.txt
+?? docs/evidence/review-label-audit.txt
+?? docs/evidence/review-license-records.txt
+?? docs/evidence/review-pending-descriptions.txt
+?? docs/evidence/review-test-diff.txt
+?? docs/evidence/review-tests.txt
+?? docs/evidence/review-working-tree-inventory.txt
+?? tools/measure_package.gd.uid
+?? tools/measure_packages.ps1
+?? tools/measure_small_window_review.ps1
+?? tools/reclassify_components.gd
+?? tools/reclassify_components.gd.uid
+
+CLASSIFICATION OF STAGED/UNTRACKED FILES:
+README.md — pre-staged project README; no verification/result evidence consumes its contents; leave untouched.
+tools/measure_package.gd.uid — generated Godot UID sidecar for the tracked measurement script; commands reference the .gd path; no evidence depends on this sidecar.
+tools/measure_packages.ps1 — untracked earlier package measurement runner; docs/evidence/step0-docs-read.txt explicitly records it as the runner for the saved headless package measurements; commit it.
+tools/reclassify_components.gd — untracked data reclassifier; no saved evidence command invokes it; leave untouched.
+tools/reclassify_components.gd.uid — generated UID sidecar for the reclassifier; no saved evidence depends on it; leave untouched.
+tools/measure_small_window_review.ps1 — new one-off AMD window-size measurement harness; docs/evidence/review-amd-small-window.txt is its raw output; commit it.
+docs/evidence/review-*.txt — newly recorded raw audit/test/measurement evidence; STATE Review status cites these; commit them.
+Tracked modified files STATE.md, docs/performance.md, tests/unit/test_component_manager.gd — review findings, measurement record, and restored assertion; commit them.

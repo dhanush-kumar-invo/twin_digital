@@ -127,3 +127,10 @@ Commands: `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4
 Result: VERIFIED locally. Static scan found no matching network tokens in application scripts. At the recorded process snapshot no TCP connections or UDP endpoints were observed; this does not establish machine-wide network inactivity. GUT passed 56/56 tests with 1,807 assertions; Start transition and 526-transform restoration integration checks passed; runner exit code 0. The exact certificate-store warning text was unavailable, so its cause and association with any request remain UNKNOWN. CI/export remain UNVERIFIED.
 Evidence: docs/evidence/phase6-static-network-scan.txt; docs/evidence/phase6-runtime-script-inventory.txt; docs/evidence/phase6-runtime-network-check.txt; docs/evidence/phase6-runtime.stdout.txt; docs/evidence/phase6-runtime.stderr.txt; docs/evidence/phase6-tests.txt; docs/evidence/phase6-doc-review.txt.
 Commit: pending.
+
+[2026-12-07 11:05:09 +05:30] Review audit completed locally.
+Changed: audited VERIFIED evidence citations; downgraded unsupported offline-acceptance and guide-content claims in STATE.md, retained supported traceability statuses; restored a removed isolation visibility assertion; recorded a scoped AMD 640x360 window measurement; captured test, file inventory and pending-description results.
+Commands: exact commands and output are in docs/evidence/review-*.txt; GUT runner in review-tests.txt; windowed Godot harness command in review-amd-small-window.txt; git Phase 5 and branch-to-main inventory in review-git-and-content-inventory.txt.
+Result: GUT 57/57, 1,809 assertions; Start and transform integration checks passed; AMD Radeon(TM) Graphics confirmed; VSync mode 0; engine max FPS 0; 640x360 sustained; idle average interval 0.656181233595799 ms, orbit 0.676445955086581 ms. One-run-per-size comparison; no push performed.
+Evidence: docs/evidence/review-label-audit.txt; docs/evidence/review-test-diff.txt; docs/evidence/review-tests.txt; docs/evidence/review-amd-small-window.txt; docs/evidence/review-pending-descriptions.txt; docs/evidence/review-git-and-content-inventory.txt.
+Commit: pending.

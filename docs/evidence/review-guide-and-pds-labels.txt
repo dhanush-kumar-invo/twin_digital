@@ -1,0 +1,18 @@
+COMMAND 1: Get-Content docs/user-guide.md docs/instructor-guide.md docs/technical-guide.md -TotalCount 1
+GUIDE HEADINGS:
+docs/user-guide.md: # User guide — DRAFT
+docs/instructor-guide.md: # Instructor guide — DRAFT
+docs/technical-guide.md: # Technical guide — DRAFT
+COMMAND 2: Get-Content context.md docs/requirements.md -TotalCount 8
+PDS SOURCE AND REQUIREMENTS STATUS:
+SOURCE: [original PDF page | secondary summary, delete one]
+
+PDS No. 36: Development of 3D Tank T-90 Component Mapping for Maintenance and Training
+1. Statement of problem: Create a detailed 3D map of all internal components of a
+   T-90 tank for tank crew training.
+2. Need: Current training lacks interactive spatial visualisation of internal
+   components and relies largely on physical cut models.
+3. Who has the problem: T-90 tank crews and the armoured units operating the tank.
+# Requirements
+
+**Status:** Draft; the supplied PDS wording is in `context.md`, but its source is not confirmed as the original PDF page. Deliverable references map to the supplied wording and remain provisional until checked against that original.

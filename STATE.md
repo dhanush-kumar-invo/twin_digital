@@ -6,7 +6,7 @@ The project is **not finished for customer deployment**. Work is on branch `over
 
 ### Completed and VERIFIED locally
 
-- Phase 8 suite: GUT 57/57 tests passed with 1,808 assertions; Start transition and transform-restoration checks passed; all three package audits exited 0. **VERIFIED** — `docs/evidence/phase8-tests-and-audits.txt`.
+- Final review suite: GUT 57/57 tests passed with 1,809 assertions; Start transition and transform-restoration checks passed; all three package audits exited 0. **VERIFIED** — `docs/evidence/review-tests.txt`.
 - Package completeness/auditor, generic viewer, component controls, lessons, and swappable package flows are covered by tests. **VERIFIED** — rows in `docs/traceability.md` and phase evidence.
 - App version `0.1.0` is visible and test-covered. **VERIFIED** — `docs/evidence/phase7-tests.txt`.
 
@@ -53,8 +53,8 @@ The project is **not finished for customer deployment**. Work is on branch `over
 
 ## Resume point
 
-- Current phase: Phase 8 (Final review), local tests/audits and traceability rebuild complete; final branch push pending. **VERIFIED locally** — `docs/evidence/phase8-tests-and-audits.txt`, `docs/evidence/phase8-doc-review.txt`. Commit `8c28ef6838e342602643e67a6fea8185ecce19e2`.
-- Last completed step: all 34 requirement IDs appear in traceability; GUT passed 57/57 with 1,808 assertions; Start and transform restoration checks passed; audits for demo-car, open-car, and test-assembly exited 0. **VERIFIED** — Phase 8 evidence.
+- Current phase: Phase 8 (Final review), local tests/audits and traceability rebuild complete; `overnight-build` is pushed. **VERIFIED locally** — `docs/evidence/review-tests.txt`, `docs/evidence/phase8-doc-review.txt`, `docs/evidence/phase8-push.txt`. Commit `8c28ef6838e342602643e67a6fea8185ecce19e2`.
+- Last completed step: all 34 requirement IDs appear in traceability; GUT passed 57/57 with 1,809 assertions; Start and transform restoration checks passed; audits for demo-car, open-car, and test-assembly exited 0. **VERIFIED** — `docs/evidence/review-tests.txt` and `docs/evidence/phase8-doc-review.txt`.
 - Next step: none. The reviewed branch was pushed; GitHub Actions run status remains unobserved. **VERIFIED push** — `docs/evidence/phase8-push.txt`; CI **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.
 
@@ -62,17 +62,19 @@ Updated: 2026-12-07
 
 ## Current baseline
 
-- Godot 4.7.2 project for an offline generic vehicle viewer with swappable local packages. **VERIFIED** — `docs/evidence/phase0-godot-help.txt` and `docs/evidence/phase0-tests.txt`.
-- `content/demo-car`, `content/open-car`, and `content/test-assembly` are present; all are exercised through the runtime loader and package auditor. **VERIFIED** — `docs/evidence/phase5-tests.txt` and `docs/evidence/phase5-test-assembly-audit.txt`.
-- Package validation, package loading, information panel, camera, component tree, selection, visibility, isolation, assembly explosion, exterior hiding, lesson validation/navigation/focus, and package inventory passed the latest GUT suite. **VERIFIED** — `docs/evidence/phase5-tests.txt`.
-- The requirements document remains marked Draft because the PDS wording source is not confirmed as the original PDF page. **VERIFIED** — `docs/evidence/step0-docs-read.txt`.
+- The Godot executable reported version 4.7.2. **VERIFIED** — `docs/evidence/phase0-godot-help.txt`.
+- Offline operation is a project constraint; no network-disabled workflow acceptance test was run. **UNVERIFIED** — bounded checks are in `docs/network-audit.md`.
+- `content/demo-car`, `content/open-car`, and `content/test-assembly` are present and were accepted by the runtime loader and package auditor. **VERIFIED** — `docs/evidence/review-tests.txt`.
+- Package validation, loading, information panel, camera, component tree, selection, visibility, isolation, explosion, exterior hiding, lessons, and inventory passed the latest local GUT suite. **VERIFIED** — `docs/evidence/review-tests.txt`.
+- The requirements document is marked Draft because `context.md` labels the supplied PDS source as a secondary summary rather than a confirmed original PDF page. **VERIFIED** — `docs/evidence/review-guide-and-pds-labels.txt`.
 
 ## Phase 6 findings
 
-- `docs/licences.md` records local licence evidence and explicitly marks independently unconfirmed entries **UNKNOWN**. **VERIFIED by repository inspection** — package licence files, GUT licence file, local Godot MIT banner, and `docs/dependencies.md`.
+- `docs/licences.md` records local licence evidence and explicitly marks independently unconfirmed entries **UNKNOWN**. **VERIFIED** — exact file read and captured local license records in `docs/evidence/review-license-records.txt`.
 - `docs/network-audit.md` records a static scan of the application-script inventory and a single local process endpoint snapshot. It does not claim machine-wide absence of network activity. **VERIFIED** — corresponding `docs/evidence/phase6-*.txt` files.
-- The original certificate-store warning text was not found in retained evidence; its cause and whether a request accompanied it remain **UNKNOWN**. **VERIFIED as an evidence search result** — `docs/network-audit.md`; prior retained-log searches are summarized in the phase log.
-- The three guides are marked DRAFT and only describe features exercised by local tests/evidence. **VERIFIED by document review** — `docs/user-guide.md`, `docs/instructor-guide.md`, `docs/technical-guide.md`.
+- The saved evidence/log search found no certificate-store warning text; the warning's cause and whether a request accompanied it remain **UNKNOWN**. **VERIFIED search result** — `docs/evidence/review-certificate-search.txt`.
+- The three guides carry DRAFT headings. **VERIFIED** — exact headings in `docs/evidence/review-guide-and-pds-labels.txt`.
+- The claim that every guide statement was cross-checked against a verified feature was not established by the earlier file-existence/draft-heading check. **UNVERIFIED**.
 - CI execution and Windows export remain **UNVERIFIED**; no GitHub CLI is installed. Clean-machine installation remains **NOT STARTED**.
 
 ## Phase 7 findings
@@ -94,3 +96,14 @@ Updated: 2026-12-07
 - The workflow checks out submodules recursively, configures Godot 4.7.2, and runs a headless editor import before GUT. **VERIFIED by inspection** — `docs/evidence/phase0-workflow-inspection.txt`.
 - The local test runner completed successfully. **VERIFIED** — `docs/evidence/phase1-tests.txt`.
 - GitHub Actions execution after pushing `overnight-build` is **UNVERIFIED** because `gh` is absent and no run log was accessible using the approved tools; see `docs/evidence/phase0-push.txt` and `docs/evidence/permissions.txt`.
+
+## Review status
+
+- Evidence audit: opened each evidence file cited by a VERIFIED row in `docs/traceability.md` and each substantive VERIFIED claim in this file. The cited test, audit, measurement, transform, workflow, and push artifacts include their command and captured output. The negative generic-boundary and certificate searches record their search command and no-match output. **VERIFIED** — `docs/evidence/review-label-audit.txt` and the source evidence linked per row.
+- Downgraded claims: the earlier combined baseline claim that the project was an offline generic viewer was split; Godot 4.7.2 remains **VERIFIED**, while offline acceptance remains **UNVERIFIED** because no network-disabled workflow test was run. The claim that all guide contents had been cross-checked against verified features was changed from **VERIFIED** to **UNVERIFIED**; only their DRAFT headings are verified.
+- Test review: `main` has 25 unit test functions and the current tree has 57. No test function is missing and no test-skip/ignore directive was found. A committed diff had dropped the assertion that the isolated panel stayed visible; that assertion was restored, and the complete suite passed 57/57 with 1,809 assertions. **VERIFIED** — `docs/evidence/review-test-diff.txt`, `docs/evidence/review-tests.txt`.
+- Phase 5 commit `1b49f993ecb9ec143e0580c8a2e39bbe24d340d7`: 21 files changed, 842 insertions, 6 deletions. The changed-file list for commits since `main` is saved in `docs/evidence/review-git-and-content-inventory.txt`; the review commit adds its documented evidence/tools and this review record.
+- Pending descriptions: demo-car 7/7, open-car 526/526, test-assembly 9/9. **VERIFIED** — exact Python command and raw output in `docs/evidence/review-pending-descriptions.txt`.
+- AMD window-size comparison: the corrected run forced a 640 × 360 client area for the entire sampling period on AMD Radeon(TM) Graphics, with VSync off and no frame cap. Idle average interval changed from 1.15113489871087 ms in the earlier AMD run to 0.656181233595799 ms; orbit average changed from 1.24694089775561 ms to 0.676445955086581 ms. **VERIFIED observation; single-run comparison only** — `docs/evidence/review-amd-small-window.txt`; the first failed sizing attempt is separately retained as `docs/evidence/review-amd-small-window-attempt1.txt`.
+- Evidence-dependent files committed by this review: `tools/measure_packages.ps1` (referenced by the saved Phase 0 performance record) and `tools/measure_small_window_review.ps1` (the exact runner used for the successful 640 × 360 measurement). README and unrelated generated/reclassification files have no dependent evidence and remain untouched.
+- No feature was added and no push was made during this review.
