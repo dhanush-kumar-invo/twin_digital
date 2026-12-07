@@ -135,3 +135,10 @@ Result: GUT 57/57, 1,809 assertions; Start and transform integration checks pass
 Evidence: docs/evidence/review-label-audit.txt; docs/evidence/review-test-diff.txt; docs/evidence/review-tests.txt; docs/evidence/review-amd-small-window.txt; docs/evidence/review-pending-descriptions.txt; docs/evidence/review-git-and-content-inventory.txt.
 Commit: a43a79f49d04b84f58ce67f40a9c0710616447ae.
 
+
+[2026-12-07 11:07:08 +05:30] Final review inventory committed.
+Changed: saved the post-review full file list since main and remaining staged/untracked classification; updated STATE.md review history and resume point.
+Commands: git diff --name-status main..HEAD; git status --short; git diff --check main..HEAD.
+Result: inventory captured after review commit a43a79f49d04b84f58ce67f40a9c0710616447ae; no new paths were introduced by this inventory-only commit. No push performed.
+Evidence: docs/evidence/review-git-and-content-inventory.txt.
+Commit: a4419b2e1352709c4786eabf47b2719983c1c363.
