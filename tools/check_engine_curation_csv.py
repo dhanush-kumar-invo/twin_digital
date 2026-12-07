@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "docs/evidence/engine-candidate-report.txt"
+REPORT = ROOT / "docs/evidence/phase11-engine-candidate-report.txt"
 CSV_PATH = ROOT / "content/open-car/curation.csv"
 COMPONENTS_PATH = ROOT / "content/open-car/components.json"
 MANIFEST_PATH = ROOT / "content/open-car/package.json"
@@ -35,7 +35,7 @@ def main() -> int:
     if len(rows) != len(candidates):
         raise ValueError(f"Candidate row count {len(candidates)} does not match CSV row count {len(rows)}.")
     for index, (row, candidate) in enumerate(zip(rows, candidates), start=1):
-        if row["component_id"] != candidate[0] or row["node_name"] != candidate[2]:
+        if row["component_id"] != candidate[0] or row["node_name"] != candidate[1]:
             raise ValueError(f"CSV row {index + 1} does not match its candidate report row.")
         if row["component_id"] not in names_by_id or names_by_id[row["component_id"]] != row["node_name"]:
             raise ValueError(f"CSV row {index + 1} does not match a package component entry.")

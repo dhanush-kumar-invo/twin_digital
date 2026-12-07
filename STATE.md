@@ -2,9 +2,9 @@
 
 ## Resume point
 
-- Current phase: Phase 10 curation tooling is implemented and committed locally as `c35be858295d5186c54453970a71ce9b47eb2111` on `overnight-build`; no push to `main`. **VERIFIED** — `docs/evidence/phase10-git.txt`, `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
-- Last completed step: GUT passed 84/84 tests with 1,929 assertions; Start/transform integration checks, curation export CLI acceptance/rejection, clipboard integration, integrity guard, and all package audits passed. **VERIFIED** — `docs/evidence/phase10-tests.txt`, `docs/evidence/phase10-applier-cli.txt`, `docs/evidence/phase10-clipboard-integration.txt`, `docs/evidence/phase10-integrity.txt`, `docs/evidence/phase10-package-audits.txt`.
-- Next step: human curates the exported node IDs and approves source records before applying them to the Engine Bay group; descriptions remain unwritten.
+- Current phase: Phase 11 curation guide and CSV import verification completed locally on `overnight-build`; pending commit and push to `origin/overnight-build`. Never push to `main`. **VERIFIED** — `docs/evidence/phase11-gui-launch.txt`, `docs/evidence/phase11-csv-reimport.txt`, `docs/evidence/phase11-full-tests.txt`, `docs/evidence/phase11-integrity.txt`.
+- Last completed step: the CSV keep-import and fixture ignore mechanisms were verified after headless reimport; the guide commands, exact rejection messages, and 30-row candidate report were recorded. GUT passed 84/84 tests with 1,929 assertions; Start/transform integration checks passed; integrity counts 84/334 against main's 25/95 passed. **VERIFIED** — `docs/evidence/phase11-csv-reimport.txt`, `docs/evidence/phase11-guide-commands.txt`, `docs/evidence/phase11-csv-rejection-messages.txt`, `docs/evidence/phase11-engine-candidate-report.txt`, `docs/evidence/phase11-full-tests.txt`, `docs/evidence/phase11-integrity.txt`.
+- Next step: commit the Phase 11 changes and push only `overnight-build`; record exact push output.
 - Open blockers: GitHub Actions execution remains **UNVERIFIED**; Windows export remains **BLOCKED** because matching Godot export templates are absent; customer T-90 assets and approvals remain outstanding.
 
 ## Final report — 2026-12-07
@@ -132,3 +132,11 @@ Updated: 2026-12-07
 - No feature was added and no push was made during this review.
 
 
+
+
+## Phase 11 status — 2026-12-07
+
+- Godot's previous `csv_translation` processing was inspected. `content/open-car/curation.csv.import` now selects `keep`; fixture CSVs are protected by `tests/fixtures/curation/.gdignore`. Deleted generated translation outputs did not reappear after a successful headless editor import, and the open-car CSV checker read all 30 candidate rows. **VERIFIED** — `docs/evidence/phase11-csv-import-inspection.txt`, `docs/evidence/phase11-keep-import-probe.txt`, `docs/evidence/phase11-csv-reimport.txt`, `docs/evidence/phase11-csv-reader-check.txt`.
+- The candidate search report lists 30 node-name matches. Fifteen have meshes; their total is 9,894 triangles. No semantic identification was applied. **VERIFIED** — `docs/evidence/phase11-engine-candidate-report.txt`.
+- `docs/curation-guide.md` records the tested helper launch, visibility export workflow, export applier command, CSV import command, and exact validation messages. Commands were exercised on temporary fixtures; the guide does not authorize or add any component descriptions. **VERIFIED** — `docs/evidence/phase11-gui-launch.txt`, `docs/evidence/phase11-user-args.txt`, `docs/evidence/phase11-guide-commands.txt`, `docs/evidence/phase11-csv-rejection-messages.txt`.
+- Full GUT suite: 84/84 passing, 1,929 assertions; Start and transform-restoration integration checks passed. Integrity guard: current 84 test functions and 334 assert calls, versus main 25/95; passed. **VERIFIED** — `docs/evidence/phase11-full-tests.txt`, `docs/evidence/phase11-integrity.txt`.

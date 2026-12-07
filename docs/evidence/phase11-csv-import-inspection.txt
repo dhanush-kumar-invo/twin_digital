@@ -1,0 +1,144 @@
+COMMAND: Get-Content .godot/test-data/open-car-curation-original.import
+ORIGINAL OPEN-CAR CSV IMPORT SIDECAR:
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://yhyvj44r8281"
+
+[deps]
+
+files=["res://content/open-car/curation.node.translation"]
+
+source_file="res://content/open-car/curation.csv"
+dest_files=["res://content/open-car/curation.node.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
+
+COMMAND: Get-Content content/open-car/curation.csv.import
+[remap]
+importer="keep"
+type="Resource"
+uid="uid://yhyvj44r8281"
+
+[deps]
+source_file="res://content/open-car/curation.csv"
+dest_files=[]
+
+[params]
+
+COMMAND: Format-Hex -Path content/open-car/curation.node.translation | Select-Object -First 5
+
+   Label: C:\dev\vehicle-twin\content\open-car\curation.node.translation
+
+          Offset Bytes                                           Ascii
+                 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+          ------ ----------------------------------------------- -----
+0000000000000000 52 53 52 43 00 00 00 00 00 00 00 00 04 00 00 00 RSRC        �   
+0000000000000010 07 00 00 00 06 00 00 00 15 00 00 00 4F 70 74 69 �   �   �   Opti
+0000000000000020 6D 69 7A 65 64 54 72 61 6E 73 6C 61 74 69 6F 6E mizedTranslation
+0000000000000030 00 00 00 00 00 00 00 00 00 03 00 00 00 19 B4 ED          �   �´í
+0000000000000040 D5 BD AD 18 6D 00 00 00 00 00 00 00 00 00 00 00 Õ½­�m           
+
+OBSERVATION: original importer is csv_translation, type Translation; the generated resource starts with RSRC and contains Godot OptimizedTranslation data, not the original CSV text.
+ATTEMPT 1 RESULT: PowerShell path-boundary check rejected a fixture path before deletion because the check expression returned false; no sidecar was removed.
+
+COMMAND: Remove-Item for generated CSV import sidecars in the two approved folders
+C:\dev\vehicle-twin\tests\fixtures\curation\approved_update.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\approved_update.approver.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\approved_update.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\approved_update.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\approved_update.description.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\approved_update.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\approved_update.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\approved_update.source.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\bad_date.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\bad_date.approver.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\bad_date.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\bad_date.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\bad_date.description.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\bad_date.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\bad_date.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\bad_date.source.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_approver.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_approver.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_approver.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_approver.description.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_approver.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_approver.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_approver.source.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_description.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_description.approver.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_description.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_description.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_description.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_description.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_description.source.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_source_url.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_source_url.approver.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_source_url.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_source_url.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_source_url.description.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_source_url.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\blank_source_url.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\duplicate_id.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\duplicate_id.approver.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\duplicate_id.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\duplicate_id.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\duplicate_id.description.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\duplicate_id.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\duplicate_id.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\duplicate_id.source.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\node_mismatch.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\node_mismatch.approver.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\node_mismatch.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\node_mismatch.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\node_mismatch.description.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\node_mismatch.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\node_mismatch.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\node_mismatch.source.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\unknown_id.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\unknown_id.approver.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\unknown_id.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\unknown_id.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\unknown_id.description.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\unknown_id.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\unknown_id.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\unknown_id.source.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.approval.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.approver.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.category.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.csv.import
+C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.description.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.display.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.node.translation
+C:\dev\vehicle-twin\tests\fixtures\curation\valid_row.source.translation
+C:\dev\vehicle-twin\content\open-car\curation.node.translation
+
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --editor --path . --quit
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+IMPORT_EXIT_CODE: 0
+REMAINING_GENERATED_CSV_SIDECARS:
+none
+OPEN_CAR_KEEP_IMPORTER: True
+CURATION_CSV_EXISTS: True

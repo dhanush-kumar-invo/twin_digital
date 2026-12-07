@@ -1,0 +1,11 @@
+COMMAND: python tools/check_engine_curation_csv.py
+CANDIDATE_ROWS: 30
+CURATION_ROWS: 30
+CSV_COLUMNS: component_id,node_name,display_name,category,description,source_url,approver,approval_date
+PREFILLED_COLUMNS: component_id,node_name
+OTHER_COLUMNS_EMPTY: true
+NODE_NAME_AND_ID_MATCH: true
+OPEN_CAR_CONTENT_STATUS: demo
+OPEN_CAR_PENDING_DESCRIPTIONS: 526/526
+ENGINE_BAY_GROUP_LABEL: Engine Bay
+ENGINE_BAY_COMPONENT_IDS: 0

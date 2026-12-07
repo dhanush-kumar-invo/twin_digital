@@ -1,0 +1,43 @@
+CASE: blank_approver
+COMMAND: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe --headless --path C:\dev\vehicle-twin --script res://tools/import_curation_csv.gd -- C:\dev\vehicle-twin\.godot\test-data\phase11-csv-cli C:\dev\vehicle-twin\.godot\test-data\phase11-csv-cli\blank_approver.csv
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: CSV row 2: approver must not be blank.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/import_curation_csv.gd:34)
+       [1] _initialize (res://tools/import_curation_csv.gd:7)
+EXIT_CODE: 1
+
+CASE: bad_date
+COMMAND: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe --headless --path C:\dev\vehicle-twin --script res://tools/import_curation_csv.gd -- C:\dev\vehicle-twin\.godot\test-data\phase11-csv-cli C:\dev\vehicle-twin\.godot\test-data\phase11-csv-cli\bad_date.csv
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: CSV row 2: approval_date must be a real date in YYYY-MM-DD format.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/import_curation_csv.gd:34)
+       [1] _initialize (res://tools/import_curation_csv.gd:7)
+EXIT_CODE: 1
+
+CASE: unknown_id
+COMMAND: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe --headless --path C:\dev\vehicle-twin --script res://tools/import_curation_csv.gd -- C:\dev\vehicle-twin\.godot\test-data\phase11-csv-cli C:\dev\vehicle-twin\.godot\test-data\phase11-csv-cli\unknown_id.csv
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: CSV row 2: unknown component_id 'unknown-component'.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/import_curation_csv.gd:34)
+       [1] _initialize (res://tools/import_curation_csv.gd:7)
+EXIT_CODE: 1
+
+CASE: blank_source_url
+COMMAND: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe --headless --path C:\dev\vehicle-twin --script res://tools/import_curation_csv.gd -- C:\dev\vehicle-twin\.godot\test-data\phase11-csv-cli C:\dev\vehicle-twin\.godot\test-data\phase11-csv-cli\blank_source_url.csv
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: CSV row 2: source_url must not be blank.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/import_curation_csv.gd:34)
+       [1] _initialize (res://tools/import_curation_csv.gd:7)
+EXIT_CODE: 1

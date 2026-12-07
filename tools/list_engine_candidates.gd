@@ -29,7 +29,7 @@ func _run() -> void:
 	for entry in result.components:
 		entries_by_path[String(entry.node_path)] = entry
 	print("Engine candidate search terms: " + ", ".join(TERMS))
-	print("component_id\tnode_path\tnode_name\tkind\ttriangle_count\tparent")
+	print("component_id\tnode_name\tnode_path\tkind\thas_mesh\ttriangle_count\tparent")
 	var candidates := 0
 	var pending: Array[Node] = []
 	for child in result.model.get_children():
@@ -40,9 +40,10 @@ func _run() -> void:
 		var entry: Dictionary = entries_by_path.get(node_path, {})
 		if _matches(String(node.name)):
 			var parent_name := String(node.get_parent().name) if node.get_parent() != null else ""
-			print("%s\t%s\t%s\t%s\t%d\t%s" % [
-				String(entry.get("id", "")), node_path, String(node.name),
-				String(entry.get("kind", "")), _own_triangle_count(node), parent_name
+			var has_mesh := node is MeshInstance3D and (node as MeshInstance3D).mesh != null
+			print("%s\t%s\t%s\t%s\t%s\t%d\t%s" % [
+				String(entry.get("id", "")), String(node.name), node_path,
+				String(entry.get("kind", "")), str(has_mesh).to_lower(), _own_triangle_count(node), parent_name
 			])
 			candidates += 1
 		for child in node.get_children():

@@ -1,0 +1,2 @@
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe" --path "C:\dev\vehicle-twin" --quit-after 2 -- --curation-helper
+GUI_LAUNCH_EXIT_CODE: 0

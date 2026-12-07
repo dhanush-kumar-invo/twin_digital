@@ -1,0 +1,10 @@
+[remap]
+importer="keep"
+type="Resource"
+uid="uid://yhyvj44r8281"
+
+[deps]
+source_file="res://content/open-car/curation.csv"
+dest_files=[]
+
+[params]
