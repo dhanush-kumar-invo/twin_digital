@@ -108,3 +108,15 @@ GUT passed 74/74 tests with 1,884 assertions; Start and transform-restoration in
 
 The visible review of 20 screenshots (10 per resolution; Engine Bay skipped because its group has no IDs) is recorded in `docs/evidence/screenshots/MANIFEST.md` and `OBSERVATIONS.md`. PNG total is 3,309,296 bytes. Still-image review cannot determine flicker or confirm z-fighting; unresolved observations are explicitly labeled in `DEFECTS.md`.
 
+
+## Tutorial and Experience
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| REQ-046 | VERIFIED for Tutorial entry and both visible choices | docs/evidence/tutorial-capture.txt |
+| REQ-047 | VERIFIED for existing package order | docs/evidence/tutorial-capture.txt |
+| REQ-048 | VERIFIED for navigation and fallback; approved narration rendering UNVERIFIED | docs/evidence/tutorial-capture.txt; docs/evidence/tutorial-importer-tests.txt |
+| REQ-049 | VERIFIED | docs/evidence/tutorial-capture.txt |
+| REQ-050 | UNVERIFIED for direct Experience entry and exported build | docs/evidence/tutorial-capture.txt |
+| REQ-051 | UNVERIFIED for optional video in the deployed player; missing-video fallback observed | docs/tutorial-verification.md |
+

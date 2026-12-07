@@ -1,0 +1,7 @@
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --help
+
+  --write-movie <file>              R  Write a video to the specified path (usually with .avi or .png extension).
+                                       --fixed-fps is forced when enabled, but it can be used to change movie FPS.
+  --fixed-fps <fps>                 R  Force a fixed number of frames per second. This setting disables real-time synchronization.
+
+COMMAND: ffmpeg -version
