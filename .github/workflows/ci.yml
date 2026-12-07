@@ -15,21 +15,32 @@ jobs:
         with:
           version: 4.7.2
           include-templates: true
+      - name: Locate Godot Windows console executable
+        shell: pwsh
+        run: |
+          $console = @(Get-ChildItem (Join-Path $env:USERPROFILE "godot") -Recurse -File -Filter "Godot_v4.7.2-stable*_console.exe")
+          if ($console.Count -ne 1) { throw "Expected one Godot 4.7.2 console executable." }
+          "GODOT_CONSOLE=$($console[0].FullName)" >> $env:GITHUB_ENV
+          New-Item -ItemType Directory -Force build/windows | Out-Null
       - name: Run GUT tests
         shell: pwsh
-        run: ./scripts/run_tests.ps1
+        run: ./scripts/run_tests.ps1 -Godot $env:GODOT_CONSOLE
       - name: Audit demo content package
         shell: pwsh
-        run: godot --headless --path . --script res://tools/audit_package.gd -- content/demo-car
+        run: >-
+          & $env:GODOT_CONSOLE --headless --path . --script res://tools/audit_package.gd -- content/demo-car
       - name: Audit open-car content package
         shell: pwsh
-        run: godot --headless --path . --script res://tools/audit_package.gd -- content/open-car
+        run: >-
+          & $env:GODOT_CONSOLE --headless --path . --script res://tools/audit_package.gd -- content/open-car
       - name: Export Windows build
         shell: pwsh
-        run: godot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
+        run: >-
+          & $env:GODOT_CONSOLE --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
       - name: Export Windows package data
         shell: pwsh
-        run: godot --headless --path . --export-pack "Windows Desktop" build/windows/VehicleTrainingViewer.pck
+        run: >-
+          & $env:GODOT_CONSOLE --headless --path . --export-pack "Windows Desktop" build/windows/VehicleTrainingViewer.pck
       - name: Assemble portable release folder
         shell: pwsh
         run: |
@@ -69,3 +80,4 @@ jobs:
           path: build/VehicleTrainingViewer-windows.zip
           if-no-files-found: error
           retention-days: 14
+

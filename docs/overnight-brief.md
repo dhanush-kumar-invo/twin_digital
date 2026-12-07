@@ -191,3 +191,6 @@ FINAL REPORT (top of STATE.md, and printed at the end)
    real T-90 assets, run CI review, clean machine install test, launch and
    manually test the app.
 Do not claim the project is finished. State what remains.
+### Rule 4 amendment and decision | 2026-12-07
+
+Local VR research and separate video authoring tools are in scope. Application code remains offline and contains no VR code. The handover authorizes the listed GitHub CLI commands, draft PR creation, and official Higgsfield documentation followed by API traffic only to the documented endpoint domain. Video generation requires a separate approval message.

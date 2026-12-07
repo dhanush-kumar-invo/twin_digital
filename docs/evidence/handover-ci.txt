@@ -1,0 +1,10 @@
+COMMAND: & "C:\Program Files\GitHub CLI\gh.exe" --version
+gh version 2.106.1 (2026-12-04)
+https://github.com/cli/cli/releases/tag/v2.106.1
+COMMAND: & "C:\Program Files\GitHub CLI\gh.exe" run list --branch overnight-build --limit 5
+completed	failure	phase 15: record synchronized feature tip	Tests and Windows export	overnight-build	push	47824715572	59s	2026-12-07T12:53:27Z
+completed	failure	phase 15: record feature branch push	Tests and Windows export	overnight-build	push	47824483742	53s	2026-12-07T12:52:04Z
+completed	failure	phase 15: record verification commit	Tests and Windows export	overnight-build	push	47824401550	50s	2026-12-07T12:51:35Z
+completed	failure	phase 14: record final branch synchronization	Tests and Windows export	overnight-build	push	47815286186	44s	2026-12-07T11:58:14Z
+completed	failure	phase 14: finalize branch resume record	Tests and Windows export	overnight-build	push	47814992599	51s	2026-12-07T11:56:20Z
+EXIT_CODE=0

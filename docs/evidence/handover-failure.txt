@@ -1,0 +1,384 @@
+COMMAND: gh run view 47824715572 --log-failed
+verify	UNKNOWN STEP	﻿2026-12-07T12:53:31.3764711Z Current runner version: '2.338.2'
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3785483Z ##[group]Runner Image Provisioner
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3786193Z Hosted Compute Agent
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3786628Z Version: 20261111.635
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3787078Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3787670Z Build Date: 2026-11-11T01:49:01Z
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3788174Z Worker ID: {3cd17b96-0e35-4f9a-9f90-a94a4053fd74}
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3788708Z Region: westus3
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3789099Z Cloud: Azure
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3789470Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3790430Z ##[group]Operating System
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3790891Z Microsoft Windows Server 2025
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3791336Z 10.0.26100
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3791720Z Datacenter
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3792095Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3792521Z ##[group]Runner Image
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3792948Z Image: windows-2025-vs2026
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3793380Z Version: 20261129.326.1
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3794897Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3796154Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3796886Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3797758Z ##[group]GITHUB_TOKEN Permissions
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3799223Z Contents: read
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3799662Z Metadata: read
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3800076Z Packages: read
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3800490Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3802053Z Secret source: Actions
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3802719Z Cache mode: write
+verify	UNKNOWN STEP	2026-12-07T12:53:31.3803235Z Prepare workflow directory
+verify	UNKNOWN STEP	2026-12-07T12:53:31.4064836Z Prepare all required actions
+verify	UNKNOWN STEP	2026-12-07T12:53:31.4131020Z Getting action download info
+verify	UNKNOWN STEP	2026-12-07T12:53:31.7461974Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	UNKNOWN STEP	2026-12-07T12:53:31.8534603Z Download action repository 'chickensoft-games/setup-godot@v2' (SHA:ac93246ea68518a384c1c280a496e5989341f2f6)
+verify	UNKNOWN STEP	2026-12-07T12:53:32.5001538Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+verify	UNKNOWN STEP	2026-12-07T12:53:32.7777399Z Complete job name: verify
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9159369Z ##[group]Run actions/checkout@v4
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9160394Z with:
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9160703Z   submodules: recursive
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9161083Z   repository: dhanush-kumar-invo/twin_digital
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9164366Z   token: ***
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9164667Z   ssh-strict: true
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9164969Z   ssh-user: git
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9165278Z   persist-credentials: true
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9165631Z   clean: true
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9165944Z   sparse-checkout-cone-mode: true
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9166330Z   fetch-depth: 1
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9166638Z   fetch-tags: false
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9166961Z   show-progress: true
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9167449Z   lfs: false
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9167747Z   set-safe-directory: true
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9168146Z   allow-unsafe-pr-checkout: false
+verify	UNKNOWN STEP	2026-12-07T12:53:32.9168736Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:33.0344204Z Syncing repository: dhanush-kumar-invo/twin_digital
+verify	UNKNOWN STEP	2026-12-07T12:53:33.0345831Z ##[group]Getting Git version info
+verify	UNKNOWN STEP	2026-12-07T12:53:33.0346323Z Working directory is 'D:\a\twin_digital\twin_digital'
+verify	UNKNOWN STEP	2026-12-07T12:53:33.0902555Z [command]"C:\Program Files\Git\bin\git.exe" version
+verify	UNKNOWN STEP	2026-12-07T12:53:33.4601064Z git version 2.56.1.windows.1
+verify	UNKNOWN STEP	2026-12-07T12:53:33.4643133Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:33.4660029Z Temporarily overriding HOME='D:\a\_temp\676546bd-547c-44de-bf66-4c1c0fb0f5a9' before making global git config changes
+verify	UNKNOWN STEP	2026-12-07T12:53:33.4663104Z Adding repository directory to the temporary git global config as a safe directory
+verify	UNKNOWN STEP	2026-12-07T12:53:33.4670038Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\twin_digital\twin_digital
+verify	UNKNOWN STEP	2026-12-07T12:53:33.5345969Z Deleting the contents of 'D:\a\twin_digital\twin_digital'
+verify	UNKNOWN STEP	2026-12-07T12:53:33.5351229Z ##[group]Initializing the repository
+verify	UNKNOWN STEP	2026-12-07T12:53:33.5358249Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\twin_digital\twin_digital
+verify	UNKNOWN STEP	2026-12-07T12:53:33.6428051Z Initialized empty Git repository in D:/a/twin_digital/twin_digital/.git/
+verify	UNKNOWN STEP	2026-12-07T12:53:33.6467840Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/dhanush-kumar-invo/twin_digital
+verify	UNKNOWN STEP	2026-12-07T12:53:33.7059090Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:33.7060493Z ##[group]Disabling automatic garbage collection
+verify	UNKNOWN STEP	2026-12-07T12:53:33.7066780Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+verify	UNKNOWN STEP	2026-12-07T12:53:33.7352931Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:33.7354272Z ##[group]Setting up auth
+verify	UNKNOWN STEP	2026-12-07T12:53:33.7361940Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+verify	UNKNOWN STEP	2026-12-07T12:53:33.7653115Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+verify	UNKNOWN STEP	2026-12-07T12:53:35.1706426Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	UNKNOWN STEP	2026-12-07T12:53:35.1998328Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+verify	UNKNOWN STEP	2026-12-07T12:53:35.6409553Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	UNKNOWN STEP	2026-12-07T12:53:35.6709407Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+verify	UNKNOWN STEP	2026-12-07T12:53:36.1273812Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+verify	UNKNOWN STEP	2026-12-07T12:53:36.1565563Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:36.1566068Z ##[group]Fetching the repository
+verify	UNKNOWN STEP	2026-12-07T12:53:36.1581766Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8f1c745b546b8cc4d219fafa683be7d07f40531e:refs/remotes/origin/overnight-build
+verify	UNKNOWN STEP	2026-12-07T12:53:38.4625540Z From https://github.com/dhanush-kumar-invo/twin_digital
+verify	UNKNOWN STEP	2026-12-07T12:53:38.4626785Z  * [new ref]         8f1c745b546b8cc4d219fafa683be7d07f40531e -> origin/overnight-build
+verify	UNKNOWN STEP	2026-12-07T12:53:38.4657444Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:38.4657793Z ##[group]Determining the checkout info
+verify	UNKNOWN STEP	2026-12-07T12:53:38.4659741Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:38.4671161Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+verify	UNKNOWN STEP	2026-12-07T12:53:38.5108374Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+verify	UNKNOWN STEP	2026-12-07T12:53:38.5409088Z ##[group]Checking out the ref
+verify	UNKNOWN STEP	2026-12-07T12:53:38.5416158Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B overnight-build refs/remotes/origin/overnight-build
+verify	UNKNOWN STEP	2026-12-07T12:53:38.9078401Z Switched to a new branch 'overnight-build'
+verify	UNKNOWN STEP	2026-12-07T12:53:38.9097997Z branch 'overnight-build' set up to track 'origin/overnight-build'.
+verify	UNKNOWN STEP	2026-12-07T12:53:38.9166105Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:38.9167799Z ##[group]Setting up auth for fetching submodules
+verify	UNKNOWN STEP	2026-12-07T12:53:38.9174688Z [command]"C:\Program Files\Git\bin\git.exe" config --global http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+verify	UNKNOWN STEP	2026-12-07T12:53:38.9485366Z [command]"C:\Program Files\Git\bin\git.exe" config --global --unset-all url.https://github.com/.insteadOf
+verify	UNKNOWN STEP	2026-12-07T12:53:38.9779689Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add url.https://github.com/.insteadOf git@github.com:
+verify	UNKNOWN STEP	2026-12-07T12:53:39.0066430Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add url.https://github.com/.insteadOf org-73644447@github.com:
+verify	UNKNOWN STEP	2026-12-07T12:53:39.0370027Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:39.0370355Z ##[group]Fetching submodules
+verify	UNKNOWN STEP	2026-12-07T12:53:39.0382467Z [command]"C:\Program Files\Git\bin\git.exe" submodule sync --recursive
+verify	UNKNOWN STEP	2026-12-07T12:53:39.4880032Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+verify	UNKNOWN STEP	2026-12-07T12:53:40.0757159Z Submodule 'addons/gut' (https://github.com/bitwes/Gut.git) registered for path 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:53:40.1216973Z Cloning into 'D:/a/twin_digital/twin_digital/vendor/Gut'...
+verify	UNKNOWN STEP	2026-12-07T12:53:42.6140150Z From https://github.com/bitwes/Gut
+verify	UNKNOWN STEP	2026-12-07T12:53:42.6140571Z  * branch            aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605 -> FETCH_HEAD
+verify	UNKNOWN STEP	2026-12-07T12:53:42.8881852Z Submodule path 'vendor/Gut': checked out 'aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605'
+verify	UNKNOWN STEP	2026-12-07T12:53:42.9074100Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local gc.auto 0"
+verify	UNKNOWN STEP	2026-12-07T12:53:43.3413787Z Entering 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:53:43.4013214Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:43.4013574Z ##[group]Persisting credentials for submodules
+verify	UNKNOWN STEP	2026-12-07T12:53:43.4023266Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :\""
+verify	UNKNOWN STEP	2026-12-07T12:53:43.8626558Z Entering 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:53:43.9333303Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url\""
+verify	UNKNOWN STEP	2026-12-07T12:53:44.3985698Z Entering 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:53:44.4627114Z file:D:/a/twin_digital/twin_digital/.git/modules/addons/gut/config	remote.origin.url
+verify	UNKNOWN STEP	2026-12-07T12:53:44.4841486Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'"
+verify	UNKNOWN STEP	2026-12-07T12:53:44.9377952Z Entering 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:53:44.9878697Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --add 'url.https://github.com/.insteadOf' 'org-73644447@github.com:'"
+verify	UNKNOWN STEP	2026-12-07T12:53:45.4268116Z Entering 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:53:45.4733162Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:45.5663931Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+verify	UNKNOWN STEP	2026-12-07T12:53:45.5944386Z 8f1c745b546b8cc4d219fafa683be7d07f40531e
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6341329Z ##[group]Run chickensoft-games/setup-godot@v2
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6341605Z with:
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6341755Z   version: 4.7.2
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6341915Z   include-templates: true
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6342090Z   path: godot
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6342253Z   downloads-path: downloads
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6342428Z   bin-path: bin
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6342586Z   godot-sharp-release: false
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6342765Z   use-dotnet: true
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6342907Z   cache: true
+verify	UNKNOWN STEP	2026-12-07T12:53:45.6343068Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7448097Z ⧉ Running on Windows
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7457073Z ##[group]🏝 Environment Information
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7457452Z 📁 Checkout directory: D:\a\twin_digital\twin_digital
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7461663Z 🤖 Godot version: 4.7.2
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7462033Z 🤖 Godot version name: Godot_v4.7.2-stable_mono_win64
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7462412Z 🟣 Use .NET: true
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7463306Z 🤖 Godot download url: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_win64.zip
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7464441Z 🧑‍💼 User directory: C:\Users\runneradmin
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7464842Z 🌏 Downloads directory: C:\Users\runneradmin\downloads
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7465466Z 📥 Godot download path: C:\Users\runneradmin\downloads\Godot_v4.7.2-stable_mono_win64.zip
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7466091Z 📦 Godot installation directory: C:\Users\runneradmin\godot
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7466651Z 🤖 Godot installation path: C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7468030Z 🤖 Export Template url: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_export_templates.tpz
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7468648Z 📥 Export Template download path: C:\Users\runneradmin\downloads\export_templates.zip
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7469170Z 🤖 Export Template Path: C:/Users/runneradmin/AppData/Roaming/Godot/export_templates/4.7.2.stable.mono
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7469620Z 📂 Bin directory: C:\Users\runneradmin\bin
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7469983Z 🤖 GodotSharp release: false
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7470310Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7470644Z ##[group]📂 Ensuring working directories exist...
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7475451Z ✅ Working directories exist
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7476008Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:53:45.7476431Z ##[group]🤔 Checking if Godot is already in cache...
+verify	UNKNOWN STEP	2026-12-07T12:53:46.1161531Z Cache hit for: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_win64.zip
+verify	UNKNOWN STEP	2026-12-07T12:53:47.3705122Z Received 62914560 of 1297055922 (4.9%), 59.5 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:48.3714320Z Received 134217728 of 1297055922 (10.3%), 63.7 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:49.3790485Z Received 264241152 of 1297055922 (20.4%), 83.7 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:50.3751425Z Received 322961408 of 1297055922 (24.9%), 76.8 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:51.3825267Z Received 402653184 of 1297055922 (31.0%), 76.5 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:52.3939035Z Received 528482304 of 1297055922 (40.7%), 83.6 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:53.3967164Z Received 566231040 of 1297055922 (43.7%), 76.8 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:54.6614907Z Received 671088640 of 1297055922 (51.7%), 77.1 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:55.6641139Z Received 788529152 of 1297055922 (60.8%), 80.9 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:56.6632918Z Received 809500672 of 1297055922 (62.4%), 75.0 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:57.9600487Z Received 939524096 of 1297055922 (72.4%), 77.3 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:58.9610347Z Received 1048576000 of 1297055922 (80.8%), 79.4 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:53:59.9634251Z Received 1098907648 of 1297055922 (84.7%), 77.1 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:54:00.9765277Z Received 1203765248 of 1297055922 (92.8%), 78.6 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:54:01.9793219Z Received 1233125376 of 1297055922 (95.1%), 75.3 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:54:02.7209537Z Received 1297055922 of 1297055922 (100.0%), 75.6 MBs/sec
+verify	UNKNOWN STEP	2026-12-07T12:54:02.7214262Z Cache Size: ~1237 MB (1297055922 B)
+verify	UNKNOWN STEP	2026-12-07T12:54:02.7272341Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/5e8c61ca-deb5-47c2-b204-ff23608ecb3f/cache.tzst -P -C D:/a/twin_digital/twin_digital --force-local --use-compress-program "zstd -d"
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3157356Z Cache restored successfully
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3710005Z 🎉 Previous Godot download found in cache!
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3710666Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3711094Z ##[group]📄 Showing cached files recursively...
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3711555Z 📁 C:\Users\runneradmin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3717788Z   📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3719153Z     📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3721689Z       📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Api
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3723592Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Api\Debug
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3725612Z           📄 GodotPlugins.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3726181Z           📄 GodotPlugins.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3727073Z           📄 GodotPlugins.runtimeconfig.json
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3727716Z           🚀 GodotSharp.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3728186Z           📄 GodotSharp.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3728653Z           📄 GodotSharp.xml
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3729217Z           📄 GodotSharpEditor.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3729579Z           📄 GodotSharpEditor.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3730036Z           📄 GodotSharpEditor.xml
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3731161Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Api\Release
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3732305Z           📄 GodotPlugins.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3732838Z           📄 GodotPlugins.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3733230Z           📄 GodotPlugins.runtimeconfig.json
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3733606Z           🚀 GodotSharp.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3733870Z           📄 GodotSharp.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3734071Z           📄 GodotSharp.xml
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3734355Z           📄 GodotSharpEditor.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3734720Z           📄 GodotSharpEditor.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3735084Z           📄 GodotSharpEditor.xml
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3735640Z       📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3736404Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\cs
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3736898Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3737199Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3737758Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\de
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3738371Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3738854Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3739216Z         📄 envdte.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3739642Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\es
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3740264Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3740745Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3741103Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\fr
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3741691Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3742117Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3742527Z         📄 GodotTools.BuildLogger.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3742900Z         📄 GodotTools.BuildLogger.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3743261Z         📄 GodotTools.Core.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3743584Z         📄 GodotTools.Core.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3743927Z         📄 GodotTools.deps.json
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3744237Z         📄 GodotTools.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3744541Z         📄 GodotTools.IdeMessaging.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3744917Z         📄 GodotTools.IdeMessaging.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3745506Z         📄 GodotTools.OpenVisualStudio
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3746825Z         📄 GodotTools.OpenVisualStudio.deps.json
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3747370Z         📄 GodotTools.OpenVisualStudio.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3747808Z         📄 GodotTools.OpenVisualStudio.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3748236Z         📄 GodotTools.OpenVisualStudio.runtimeconfig.json
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3748524Z         📄 GodotTools.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3748741Z         📄 GodotTools.ProjectEditor.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3748981Z         📄 GodotTools.ProjectEditor.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3749372Z         📄 GodotTools.runtimeconfig.json
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3749750Z         📄 GodotTools.Shared.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3750069Z         📄 GodotTools.Shared.pdb
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3750592Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\it
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3751004Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3751341Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3751982Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\ja
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3752570Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3753021Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3753395Z         📄 JetBrains.Lifetimes.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3753735Z         📄 JetBrains.RdFramework.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3754072Z         📄 JetBrains.Rider.PathLocator.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3754443Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\ko
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3755814Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3756247Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3756525Z         📄 Microsoft.Build.Locator.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3756777Z         📄 Microsoft.CodeAnalysis.CSharp.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3757105Z         📄 Microsoft.CodeAnalysis.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3757534Z         📄 Microsoft.VisualStudio.Interop.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3758817Z         📄 Microsoft.VisualStudio.SolutionPersistence.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3759160Z         📄 Newtonsoft.Json.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3759386Z         📄 NuGet.Frameworks.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3759870Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\nupkgs
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3760465Z           📄 Godot.NET.Sdk.4.7.2.nupkg
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3760783Z           📄 Godot.SourceGenerators.4.7.2.nupkg
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3761044Z           📄 GodotSharp.4.7.2.nupkg
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3761279Z           📄 GodotSharp.4.7.2.snupkg
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3761515Z           📄 GodotSharpEditor.4.7.2.nupkg
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3761868Z           📄 GodotSharpEditor.4.7.2.snupkg
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3762275Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\pl
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3762670Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3762955Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3763692Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\pt-BR
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3764384Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3764867Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3765687Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\ru
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3766067Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3766354Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3766717Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\tr
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3767097Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3767387Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3768101Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\zh-Hans
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3769213Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3769734Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3770120Z         📁 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Tools\zh-Hant
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3770503Z           📄 Microsoft.CodeAnalysis.CSharp.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3770774Z           📄 Microsoft.CodeAnalysis.resources.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3771028Z     🚀 Godot_v4.7.2-stable_mono_win64.exe
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3771279Z     🚀 Godot_v4.7.2-stable_mono_win64_console.exe
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3771516Z ✅ Files shown
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3771963Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3772819Z ##[group]🚀 Executables:
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3773237Z   🚀 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Api\Debug\GodotSharp.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3773762Z   🚀 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Api\Release\GodotSharp.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3774276Z   🚀 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64.exe
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3774806Z   🚀 C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3775168Z ✅ Executables shown
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3775452Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3775777Z ##[group]🚀 Resolve Godot Executables:
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3776248Z 🚀 Godot executable found at C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64.exe
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3777012Z 🚀 GodotSharp.dll found at C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\GodotSharp\Api\Debug\GodotSharp.dll
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3777508Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3777797Z ##[group]🔦 Update PATH...
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3778371Z 🔦 Added Bin Directory to PATH: C:\Users\runneradmin\bin
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3779159Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3779570Z ##[group]🔗 Creating symlinks to executables...
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3790469Z ✅ Symlink to Godot created
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3797972Z ✅ Symlink to GodotSharp created at C:\Users\runneradmin\bin\GodotSharp
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3798413Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3798757Z ##[group]🔧 Adding environment variables...
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3801271Z   GODOT=C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3803721Z   GODOT4=C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3804226Z ✅ Environment variables added
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3804588Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:18.3804750Z ✅ Finished!
+verify	UNKNOWN STEP	2026-12-07T12:54:18.4096015Z ##[group]Run ./scripts/run_tests.ps1
+verify	UNKNOWN STEP	2026-12-07T12:54:18.4096356Z ^[[36;1m./scripts/run_tests.ps1^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:18.4724021Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+verify	UNKNOWN STEP	2026-12-07T12:54:18.4724327Z env:
+verify	UNKNOWN STEP	2026-12-07T12:54:18.4724516Z   GODOT: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:18.4724739Z   GODOT4: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:18.4724938Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:19.0722697Z Prepared GUT from the pinned vendor/Gut submodule.
+verify	UNKNOWN STEP	2026-12-07T12:54:19.5032967Z ##[group]Run godot --headless --path . --script res://tools/audit_package.gd -- content/demo-car
+verify	UNKNOWN STEP	2026-12-07T12:54:19.5033581Z ^[[36;1mgodot --headless --path . --script res://tools/audit_package.gd -- content/demo-car^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:19.5088296Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+verify	UNKNOWN STEP	2026-12-07T12:54:19.5088577Z env:
+verify	UNKNOWN STEP	2026-12-07T12:54:19.5088744Z   GODOT: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:19.5088971Z   GODOT4: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:19.5089200Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:20.1014910Z ##[group]Run godot --headless --path . --script res://tools/audit_package.gd -- content/open-car
+verify	UNKNOWN STEP	2026-12-07T12:54:20.1015832Z ^[[36;1mgodot --headless --path . --script res://tools/audit_package.gd -- content/open-car^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:20.1076423Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+verify	UNKNOWN STEP	2026-12-07T12:54:20.1076706Z env:
+verify	UNKNOWN STEP	2026-12-07T12:54:20.1076871Z   GODOT: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:20.1077094Z   GODOT4: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:20.1077295Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:20.7094474Z ##[group]Run godot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
+verify	UNKNOWN STEP	2026-12-07T12:54:20.7095186Z ^[[36;1mgodot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:20.7149540Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+verify	UNKNOWN STEP	2026-12-07T12:54:20.7149831Z env:
+verify	UNKNOWN STEP	2026-12-07T12:54:20.7150021Z   GODOT: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:20.7150260Z   GODOT4: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:20.7150468Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:21.1677166Z ##[group]Run godot --headless --path . --export-pack "Windows Desktop" build/windows/VehicleTrainingViewer.pck
+verify	UNKNOWN STEP	2026-12-07T12:54:21.1678170Z ^[[36;1mgodot --headless --path . --export-pack "Windows Desktop" build/windows/VehicleTrainingViewer.pck^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:21.1776464Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+verify	UNKNOWN STEP	2026-12-07T12:54:21.1776866Z env:
+verify	UNKNOWN STEP	2026-12-07T12:54:21.1777952Z   GODOT: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:21.1778315Z   GODOT4: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:21.1779444Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9303468Z ##[group]Run $releaseRoot = Join-Path $PWD "build/release/VehicleTrainingViewer"
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9304281Z ^[[36;1m$releaseRoot = Join-Path $PWD "build/release/VehicleTrainingViewer"^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9304941Z ^[[36;1mNew-Item -ItemType Directory -Force -Path $releaseRoot | Out-Null^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9305438Z ^[[36;1mGet-ChildItem build/windows -Filter "VehicleTrainingViewer*.exe" | Copy-Item -Destination $releaseRoot^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9305935Z ^[[36;1mCopy-Item build/windows/VehicleTrainingViewer.pck $releaseRoot^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9306309Z ^[[36;1mCopy-Item content (Join-Path $releaseRoot "content") -Recurse^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9378310Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9378719Z env:
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9378957Z   GODOT: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9379231Z   GODOT4: C:\Users\runneradmin\bin\godot
+verify	UNKNOWN STEP	2026-12-07T12:54:21.9379443Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-07T12:54:22.3974302Z ^[[31;1mGet-ChildItem: ^[[0mD:\a\_temp\d2932415-1fe3-4273-80ce-dfb0c04c70af.ps1:4^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:22.3974930Z ^[[31;1m^[[0m^[[36;1mLine |^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:22.3975673Z ^[[31;1m^[[0m^[[36;1m^[[36;1m   4 | ^[[0m ^[[36;1mGet-ChildItem build/windows -Filter "VehicleTrainingViewer*.exe"^[[0m | Co …^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:22.3976615Z ^[[31;1m^[[0m^[[36;1m^[[36;1m^[[0m^[[36;1m^[[0m^[[36;1m     | ^[[31;1m ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:22.3978003Z ^[[31;1m^[[0m^[[36;1m^[[36;1m^[[0m^[[36;1m^[[0m^[[36;1m^[[31;1m^[[31;1m^[[36;1m     | ^[[31;1mCannot find path 'D:\a\twin_digital\twin_digital\build\windows' because it does not exist.^[[0m
+verify	UNKNOWN STEP	2026-12-07T12:54:22.4413872Z ##[error]Process completed with exit code 1.
+verify	UNKNOWN STEP	2026-12-07T12:54:22.4623408Z Post job cleanup.
+verify	UNKNOWN STEP	2026-12-07T12:54:22.5933335Z [command]"C:\Program Files\Git\bin\git.exe" version
+verify	UNKNOWN STEP	2026-12-07T12:54:22.6210167Z git version 2.56.1.windows.1
+verify	UNKNOWN STEP	2026-12-07T12:54:22.6262814Z Temporarily overriding HOME='D:\a\_temp\25253bf6-7e09-4c1f-9791-cc2a7163bbfd' before making global git config changes
+verify	UNKNOWN STEP	2026-12-07T12:54:22.6263485Z Adding repository directory to the temporary git global config as a safe directory
+verify	UNKNOWN STEP	2026-12-07T12:54:22.6271579Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\twin_digital\twin_digital
+verify	UNKNOWN STEP	2026-12-07T12:54:22.6580262Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+verify	UNKNOWN STEP	2026-12-07T12:54:22.6897808Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+verify	UNKNOWN STEP	2026-12-07T12:54:23.1162497Z Entering 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:54:23.1860826Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	UNKNOWN STEP	2026-12-07T12:54:23.2118306Z http.https://github.com/.extraheader
+verify	UNKNOWN STEP	2026-12-07T12:54:23.2152442Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+verify	UNKNOWN STEP	2026-12-07T12:54:23.2452421Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+verify	UNKNOWN STEP	2026-12-07T12:54:23.6865889Z Entering 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:54:23.7343876Z http.https://github.com/.extraheader
+verify	UNKNOWN STEP	2026-12-07T12:54:23.7771071Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	UNKNOWN STEP	2026-12-07T12:54:23.8062319Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+verify	UNKNOWN STEP	2026-12-07T12:54:24.2212789Z Entering 'vendor/Gut'
+verify	UNKNOWN STEP	2026-12-07T12:54:24.2485073Z file:D:/a/twin_digital/twin_digital/.git/modules/addons/gut/config	remote.origin.url
+verify	UNKNOWN STEP	2026-12-07T12:54:24.2693950Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:/a/twin_digital/twin_digital/.git/modules/addons/gut/config --name-only --get-regexp ^includeIf\.gitdir:
+verify	UNKNOWN STEP	2026-12-07T12:54:24.3140024Z Cleaning up orphan processes
+verify	UNKNOWN STEP	2026-12-07T12:54:24.3408933Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
