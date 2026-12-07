@@ -163,3 +163,8 @@ Changed: added the non-developer curation guide; explicitly kept the open-car CS
 Commands: Godot 4.7.2 headless editor import; `python tools/check_engine_curation_csv.py`; GUI launch with `-- --curation-helper`; temporary package applier/importer success and four rejection runs; `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; `pwsh -NoLogo -NoProfile -File .\tools\check_test_integrity.ps1 -BaseRef main`; `git diff --check`.
 Result: GUT 84/84, 1,929 assertions; Start and transform integration checks passed; integrity guard 84 functions/334 asserts versus main 25/95 passed. Headless reimport recreated no translation resources or fixture CSV import sidecars. Candidate list: 30 rows, 15 with meshes, 9,894 total mesh triangles. **VERIFIED** — evidence files `docs/evidence/phase11-*.txt`.
 Commit: 91fdcc4ec9015ff00ddc303970aaa7cec64ffbd2. Push pending; main not pushed.
+
+
+[2026-12-07 13:15:30 +05:30] Phase 11 commits pushed to the feature branch.
+Commands: `git push origin HEAD:refs/heads/overnight-build`; `git rev-parse HEAD`; `git rev-parse origin/overnight-build`.
+Result: push exited 0; remote `overnight-build` advanced from `ad696f0` to `f0e9d6f`. `main` was not pushed. Exact output: `docs/evidence/phase11-push.txt`.

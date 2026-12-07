@@ -1,0 +1,4 @@
+COMMAND: git push origin HEAD:refs/heads/overnight-build
+To https://github.com/dhanush-kumar-invo/twin_digital.git
+   ad696f0..f0e9d6f  HEAD -> overnight-build
+EXIT_CODE: 0
