@@ -1,0 +1,9 @@
+CC0 1.0 Universal
+==================
+
+The model.glb file in this directory is an original primitive scene generated
+by tools/generate_test_assembly.gd and is dedicated to the public domain under
+CC0 1.0 Universal by its creator. To the extent that waiver is not effective,
+the work is offered under the CC0 1.0 Universal Public License fallback.
+
+Canonical license text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

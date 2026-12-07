@@ -1,0 +1,13 @@
+COMMAND: git diff --check
+warning: in the working copy of 'STATE.md', LF will be replaced by CRLF the next time Git touches it
+EXIT_CODE: 0
+COMMAND: required Phase 6 documents exist
+PASS: docs/licences.md
+PASS: docs/network-audit.md
+PASS: docs/user-guide.md
+PASS: docs/instructor-guide.md
+PASS: docs/technical-guide.md
+COMMAND: all guide drafts are labeled DRAFT
+PASS: docs/user-guide.md
+PASS: docs/instructor-guide.md
+PASS: docs/technical-guide.md

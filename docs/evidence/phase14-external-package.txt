@@ -1,0 +1,9 @@
+COMMAND: & "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/verify_external_package.gd -- "C:\dev\vehicle-twin\build\windows\open-car"
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: external package loaded through ContentPackageLoader
+PACKAGE_FOLDER=C:\dev\vehicle-twin\build\windows\open-car
+PACKAGE_NAME=1990 Mazda Miata NA
+ROOT_NODE_COUNT=2
+EXIT_CODE=0
+EXTERNAL_PACKAGE_FILES=28 BYTES=32817135

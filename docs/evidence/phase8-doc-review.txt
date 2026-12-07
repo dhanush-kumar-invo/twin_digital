@@ -1,0 +1,58 @@
+COMMAND: compare requirement IDs and resolve docs/evidence references from docs/traceability.md
+REQUIREMENTS/TRACEABILITY IDS:
+REQ-001
+REQ-002
+REQ-003
+REQ-004
+REQ-005
+REQ-006
+REQ-007
+REQ-008
+REQ-009
+REQ-010
+REQ-011
+REQ-012
+REQ-013
+REQ-014
+REQ-015
+REQ-016
+REQ-017
+REQ-018
+REQ-019
+REQ-020
+REQ-021
+REQ-022
+REQ-023
+REQ-024
+REQ-025
+REQ-026
+REQ-027
+REQ-028
+REQ-029
+REQ-030
+REQ-031
+REQ-032
+REQ-033
+REQ-034
+MISSING:
+EXTRA:
+EVIDENCE REFERENCES CHECKED:
+docs/evidence/phase1-amd-run.txt
+docs/evidence/phase1-nvidia-run.txt
+docs/evidence/phase2-demo-car-audit.txt
+docs/evidence/phase2-open-car-audit.txt
+docs/evidence/phase3-transform-restore.txt
+docs/evidence/phase6-doc-review.txt
+docs/evidence/phase6-runtime-network-check.txt
+docs/evidence/phase6-static-network-scan.txt
+docs/evidence/phase7-export-attempt.txt
+docs/evidence/phase7-release-check.txt
+docs/evidence/phase7-tests.txt
+docs/evidence/phase8-generic-boundary-inspection.txt
+docs/evidence/phase8-tests-and-audits.txt
+COUNTS: requirements=34, traceability=34, evidence_refs=13
+MISSING EVIDENCE FILES: none
+warning: in the working copy of 'STATE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/licences.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/traceability.md', LF will be replaced by CRLF the next time Git touches it
+DIFF_CHECK_EXIT_CODE=0

@@ -1,0 +1,17 @@
+APPDATA: C:\dev\vehicle-twin\.godot\test-data\roaming
+LOCALAPPDATA: C:\dev\vehicle-twin\.godot\test-data\local
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/reclassify_components.gd -- "C:\dev\vehicle-twin\.godot\test-data\reclassify-fixture"
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Reclassified 9 entries: 3 assemblies, 6 parts, 0 helpers.
+EXIT_CODE: 0
+RESULT_COMPONENT_COUNTS:
+"kind": "assembly",
+"kind": "part",
+"kind": "part",
+"kind": "assembly",
+"kind": "part",
+"kind": "part",
+"kind": "assembly",
+"kind": "part",
+"kind": "part",

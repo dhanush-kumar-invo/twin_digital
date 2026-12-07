@@ -1,0 +1,12 @@
+COMMAND: $env:APPDATA="C:\dev\vehicle-twin\.godot\test-data\roaming"; $env:LOCALAPPDATA="C:\dev\vehicle-twin\.godot\test-data\local"; "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe" --headless --path . --script res://tools/generate_test_assembly.gd
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Generated package: res://content/test-assembly
+Model format: GLB via confirmed GLTFDocument scene export
+Mapped model nodes: 9
+Lessons: 3
+Assemblies: 3
+Parts: 6
+All component descriptions: pending approval
+EXIT_CODE=0

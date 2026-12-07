@@ -1,0 +1,55 @@
+COMMAND: Set-ItemProperty HKCU:\Software\Microsoft\DirectX\UserGpuPreferences -Name "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe" -Value "GpuPreference=2;"; pwsh -NoLogo -NoProfile -File .\tools\measure_open_car_windowed.ps1 -Godot "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64.exe"
+WINDOWS_GRAPHICS_PREFERENCE: GpuPreference=2; (High performance)
+RUNNER_EXIT_CODE: 0
+MACHINE_JSON:{"OS":"Microsoft Windows 11 Home Single Language (build 26200)","System":"LENOVO 82JU","CPU":"AMD Ryzen 7 5800H with Radeon Graphics","LogicalProcessors":16.0,"RAM_GiB":13.86,"GPUsReportedByWindows":"NVIDIA GeForce RTX 3060 Laptop GPU; AMD Radeon(TM) Graphics","Godot":"4.7.2","RunMode":"Windows","Renderer":"gl_compatibility","RenderingDriver":"opengl3"}
+MEASUREMENT_JSON:{"display_server":"Windows","draw_calls":249.0,"draw_calls_note":"RenderingServer performance monitors sampled once per frame.","engine_max_fps":0,"folder":"C:\\dev\\vehicle-twin\\content\\open-car","frame_metrics":{"idle":{"draw_calls":{"average":249.0,"maximum":249.0,"minimum":249.0,"p95":249.0},"engine_process_ms":{"average":4.47473904081338,"maximum":14.702,"minimum":1.782,"p95":14.702},"frame_interval_ms":{"average":1.37436635976363,"maximum":14.771,"minimum":0.966,"p95":1.578},"godot_static_memory_bytes":{"average":42029261.7270853,"maximum":42461092.0,"minimum":41488340.0,"p95":42461092.0},"primitives":{"average":115107.0,"maximum":115107.0,"minimum":115107.0,"p95":115107.0},"samples":7277,"seconds":10.0},"orbiting":{"draw_calls":{"average":249.0,"maximum":249.0,"minimum":249.0,"p95":249.0},"engine_process_ms":{"average":3.01622798502239,"maximum":5.602,"minimum":1.78,"p95":5.459},"frame_interval_ms":{"average":1.38685924282346,"maximum":4.919,"minimum":1.011,"p95":1.606},"godot_static_memory_bytes":{"average":42029801.4677576,"maximum":42465584.0,"minimum":41493360.0,"p95":42465584.0},"primitives":{"average":115107.0,"maximum":115107.0,"minimum":115107.0,"p95":115107.0},"samples":7211,"seconds":10.0}},"godot_allocator_memory_bytes":39289340,"godot_allocator_memory_delta_bytes":6459000,"godot_allocator_peak_memory_bytes":126033800,"godot_memory_monitor_bytes":42469436.0,"load_time_ms":1640.359,"package":"1990 Mazda Miata NA","primitives":115107.0,"process_memory_bytes":null,"process_memory_note":"Godot's Performance monitor does not expose OS process RSS/private bytes; its static allocator counter is reported instead.","renderer":"gl_compatibility","rendering_driver":"opengl3","triangles":115107,"video_adapter_api_version":"3.3.0 NVIDIA 546.30","video_adapter_name":"NVIDIA GeForce RTX 3060 Laptop GPU","video_adapter_vendor":"NVIDIA","vsync_mode":0}
+Package: 1990 Mazda Miata NA
+Triangles: 115107
+Renderer: gl_compatibility; driver: opengl3; display: Windows
+GPU adapter: NVIDIA GeForce RTX 3060 Laptop GPU; vendor: NVIDIA; API: 3.3.0 NVIDIA 546.30
+Draw-call and primitive counts are per-frame rendering performance monitor samples.
+Godot memory monitor/static allocator: 40.5 MiB; whole-process RSS is not exposed by the captured Godot monitor.
+
+Phase                       : idle
+DurationSeconds             : 10
+Samples                     : 7277
+FrameIntervalAverageMs      : 1.374
+FrameIntervalP95Ms          : 1.578
+FrameIntervalMaximumMs      : 14.771
+EngineProcessAverageMs      : 4.475
+DrawCallsAverage            : 249
+DrawCallsP95                : 249
+PrimitivesAverage           : 115107
+PrimitivesP95               : 115107
+GodotStaticMemoryAverageMiB : 40.08
+GodotStaticMemoryMaximumMiB : 40.49
+
+
+Phase                       : orbiting
+DurationSeconds             : 10
+Samples                     : 7211
+FrameIntervalAverageMs      : 1.387
+FrameIntervalP95Ms          : 1.606
+FrameIntervalMaximumMs      : 4.919
+EngineProcessAverageMs      : 3.016
+DrawCallsAverage            : 249
+DrawCallsP95                : 249
+PrimitivesAverage           : 115107
+PrimitivesP95               : 115107
+GodotStaticMemoryAverageMiB : 40.08
+GodotStaticMemoryMaximumMiB : 40.5
+
+
+OS                    : Microsoft Windows 11 Home Single Language (build 26200)
+System                : LENOVO 82JU
+CPU                   : AMD Ryzen 7 5800H with Radeon Graphics
+LogicalProcessors     : 16
+RAM_GiB               : 13.86
+GPUsReportedByWindows : NVIDIA GeForce RTX 3060 Laptop GPU; AMD Radeon(TM) Graphics
+Godot                 : 4.7.2
+RunMode               : Windows
+Renderer              : gl_compatibility
+RenderingDriver       : opengl3
+
+Godot process exit code: 0
+VSync mode: 0 (0 = disabled); Engine maximum FPS: 0 (0 = unlimited)

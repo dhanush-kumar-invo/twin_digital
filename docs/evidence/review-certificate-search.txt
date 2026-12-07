@@ -1,0 +1,3 @@
+COMMAND: rg -n -i 'certificate store|certificate bundle|SSL certificate|TLS certificate|certificates' docs/evidence docs/overnight-log.md (review audit files excluded)
+(no matches)
+EXIT_CODE: 1

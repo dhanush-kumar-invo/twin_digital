@@ -1,0 +1,51 @@
+COMMAND: git switch -c overnight-build main
+EXIT_CODE: 0
+Switched to a new branch 'overnight-build'
+A	README.md
+M	STATE.md
+M	content/components.schema.json
+M	content/open-car/components.json
+M	core/content_package_loader.gd
+M	core/content_package_validator.gd
+M	docs/asset-spec.md
+M	docs/requirements.md
+M	docs/traceability.md
+M	scenes/viewer.tscn
+M	tests/unit/test_component_manager.gd
+M	tests/unit/test_content_package_validator.gd
+M	tests/unit/test_viewer_package_flow.gd
+M	viewer/component_manager.gd
+M	viewer/viewer_controller.gd
+main: b252236baa1085fb949ecfec821f638c8289d758
+overnight-build: b252236baa1085fb949ecfec821f638c8289d758
+current branch: overnight-build
+Post-switch status:
+A  README.md
+ M STATE.md
+ M content/components.schema.json
+ M content/open-car/components.json
+ M core/content_package_loader.gd
+ M core/content_package_validator.gd
+ M docs/asset-spec.md
+ M docs/requirements.md
+ M docs/traceability.md
+ M scenes/viewer.tscn
+ M tests/unit/test_component_manager.gd
+ M tests/unit/test_content_package_validator.gd
+ M tests/unit/test_viewer_package_flow.gd
+ M viewer/component_manager.gd
+ M viewer/viewer_controller.gd
+?? docs/evidence/
+?? docs/overnight-brief.md
+?? docs/overnight-log.md
+?? docs/performance.md
+?? tests/unit/test_component_info_panel.gd
+?? tests/unit/test_component_info_panel.gd.uid
+?? tools/measure_open_car_windowed.ps1
+?? tools/measure_package.gd
+?? tools/measure_package.gd.uid
+?? tools/measure_packages.ps1
+?? tools/reclassify_components.gd
+?? tools/reclassify_components.gd.uid
+?? ui/component_info_panel.gd
+?? ui/component_info_panel.gd.uid

@@ -1,0 +1,19 @@
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --path "C:\dev\vehicle-twin" --script res://tools/capture_screenshots.gd -- "C:\dev\vehicle-twin\docs\evidence\screenshots"
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+SCREENSHOT_SESSION resolution=1920x1080 renderer=project-default GPU=NVIDIA GeForce RTX 3060 Laptop GPU output=C:\dev\vehicle-twin\docs\evidence\screenshots
+CAPTURED file=01-main-menu.png package=main-menu state=No package resolution=1920x1080 non_dark_samples=3600/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:01
+CAPTURED file=02-open-car-default.png package=open-car state=Default viewer resolution=1920x1080 non_dark_samples=3584/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:03
+SELECTION_STATE id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoorobject_5rigthdoor_material71_0 name=rigthdoor_Material #71_0 panel_state=No approved data
+CAPTURED file=03-component-selected.png package=open-car state=A wheel or door selected through ComponentManager resolution=1920x1080 non_dark_samples=3585/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:03
+CAPTURED file=04-hide-exterior.png package=open-car state=Selected exterior-named model nodes hidden through ComponentManager resolution=1920x1080 non_dark_samples=3578/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:03
+SKIPPED 05-engine-bay-focus: Engine Bay group empty
+CAPTURED file=06-exploded.png package=open-car state=Explode amount set to 0.5 through ComponentManager resolution=1920x1080 non_dark_samples=3570/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:03
+CAPTURED file=07-lesson-library.png package=open-car state=Lesson library opened by the viewer UI signal resolution=1920x1080 non_dark_samples=3583/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:04
+CAPTURED file=08-lesson-step.png package=open-car state=First open-car lesson started through LessonLibrary resolution=1920x1080 non_dark_samples=3600/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:04
+CAPTURED file=09-about-screen.png package=open-car state=About button handler populated the panel; harness revealed it because the handler leaves it hidden resolution=1920x1080 non_dark_samples=3592/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:04
+CAPTURED file=10-test-assembly.png package=test-assembly state=Second package loaded through the viewer package-selection handler resolution=1920x1080 non_dark_samples=3600/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:04
+CAPTURED file=11-demo-car.png package=demo-car state=Demo package loaded through the viewer package-selection handler resolution=1920x1080 non_dark_samples=3600/3600 gpu=NVIDIA GeForce RTX 3060 Laptop GPU timestamp=2026-12-07 14:32:04
+SCREENSHOT_SESSION_COMPLETE images=10 skipped=1 output=C:\dev\vehicle-twin\docs\evidence\screenshots
+EXIT_CODE: 0

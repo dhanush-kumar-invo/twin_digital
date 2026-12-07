@@ -1,0 +1,62 @@
+HARD RULES
+HARD RULES
+1. Never push to main. Never force push. Never rewrite history. Never delete
+   branches.
+2. Never delete, skip, loosen or weaken a test to make it pass. Fix the code, or
+   record BLOCKED.
+3. Never modify content/open-car/model.glb or incoming files.
+4. No network access except git push and gh reads. No API keys, no Higgsfield,
+   no video generation, no VR or OpenXR work. Do not read or write .env files.
+5. No new third party dependency unless it is MIT, BSD, Apache 2.0 or CC0, and
+   record it in docs/dependencies.md with its licence and source.
+6. Stay inside the phases. No extra features.
+7. Small commits, one per logical step, message format "phase N: what".
+8. Run the full test suite after every phase and save the raw output.
+9. Failure limit: three genuine attempts per problem, then log BLOCKED with the
+   error text, leave the code in a clean working state, and move on. Timebox
+   each phase to about 90 minutes.
+
+
+PHASE 0
+Phase 0: CI
+Goal: find out whether CI works.
+1. If ci-log.txt exists in the repo root, read it first.
+2. If gh is installed, list the latest workflow runs on origin and read any
+   failing step logs. Save them to docs/evidence/.
+3. Fix the workflow on the branch. Required: recursive submodule checkout, a
+   headless Godot import before GUT, correct Godot version, tests run.
+4. Push the branch and, if gh is available, read the resulting run.
+Done when: the run result is recorded as VERIFIED (with the run URL or log), or
+the workflow is corrected and the result is labelled UNVERIFIED because no run
+could be observed.
+
+
+RESUME POINT
+## Resume point
+
+- Current phase: Phase 0 (CI), review in progress. **UNVERIFIED** — workflow inspection and a full test run for this phase have not happened yet.
+- Last completed step: the overnight brief was copied verbatim; permissions were approved; the repository was moved from a stale merge state to branch `overnight-build` based on `main` while preserving the index and working-tree diffs. Step 0 setup was committed as `184820f48852f592cd61ec612fe1844bf56dfcae`. **VERIFIED** — see `docs/evidence/permissions.txt`, `docs/evidence/step0-branch.txt`, and the commit.
+- Next step: inspect the CI workflow and local runner, run the required checks, then record their raw output before deciding what needs fixing. **UNVERIFIED**.
+- Open blockers: `gh` is not installed. **BLOCKED** — GitHub Actions run logs cannot be read with the approved local tooling; workflow execution can only be reported as unverified unless an allowed GitHub read tool becomes available.
+
+
+LAST 40 LOG LINES
+
+# Overnight build log
+
+Started: 2026-12-07 (Asia/Calcutta). Permissions approved: all listed permissions. Initial verbatim brief saved to docs/overnight-brief.md before other work.
+
+[2026-12-07 01:37:22 +05:30] Step 0 — preserve brief and establish working branch.
+Changed: copied the attached brief verbatim; created append-only log and evidence folder; recorded permissions and doc-read evidence; cleared stale merge-operation metadata without changing index/worktree diffs; created branch overnight-build from main.
+Commands: Copy-Item attachment to docs/overnight-brief.md; harmless PowerShell/Python/Godot/Git permission checks; git merge --quit; git switch -c overnight-build main.
+Result: VERIFIED. Godot 4.7.2, Python 3.13.0a6 and PowerShell 7.7.0 ran; branch points to the same base commit as main; gh is absent. The pre-existing staged README and all unstaged changes were preserved.
+Evidence: docs/evidence/permissions.txt; docs/evidence/step0-branch.txt; docs/evidence/step0-docs-read.txt.
+Commit: pending.
+[2026-12-07 01:38:11 +05:30] Step 0 commit recorded.
+Changed: committed the brief preservation, permission checks, initial documentation read evidence, branch evidence, and Resume point.
+Commands: git add -- STATE.md docs/overnight-brief.md docs/overnight-log.md docs/evidence; git commit --only -m "phase 0: preserve brief and establish evidence" -- <listed Step 0 paths>; git rev-parse HEAD.
+Result: VERIFIED. Commit 184820f48852f592cd61ec612fe1844bf56dfcae on overnight-build; the pre-existing staged README remained staged and was not included.
+Evidence: docs/evidence/permissions.txt; docs/evidence/step0-branch.txt; docs/evidence/step0-docs-read.txt.
+Commit: 184820f48852f592cd61ec612fe1844bf56dfcae.
+ci-log.txt
+ABSENT

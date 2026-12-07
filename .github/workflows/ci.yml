@@ -15,9 +15,72 @@ jobs:
         with:
           version: 4.7.2
           include-templates: true
+      - name: Locate Godot Windows console executable
+        shell: pwsh
+        run: |
+          $console = @(Get-ChildItem (Join-Path $env:USERPROFILE "godot") -Recurse -File -Filter "Godot_v4.7.2-stable*_console.exe")
+          if ($console.Count -ne 1) { throw "Expected one Godot 4.7.2 console executable." }
+          "GODOT_CONSOLE=$($console[0].FullName)" >> $env:GITHUB_ENV
+          New-Item -ItemType Directory -Force build/windows | Out-Null
       - name: Run GUT tests
         shell: pwsh
-        run: ./scripts/run_tests.ps1
+        run: ./scripts/run_tests.ps1 -Godot $env:GODOT_CONSOLE
+      - name: Audit demo content package
+        shell: pwsh
+        run: >-
+          & $env:GODOT_CONSOLE --headless --path . --script res://tools/audit_package.gd -- content/demo-car
+      - name: Audit open-car content package
+        shell: pwsh
+        run: >-
+          & $env:GODOT_CONSOLE --headless --path . --script res://tools/audit_package.gd -- content/open-car
       - name: Export Windows build
         shell: pwsh
-        run: godot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
+        run: >-
+          & $env:GODOT_CONSOLE --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
+      - name: Export Windows package data
+        shell: pwsh
+        run: >-
+          & $env:GODOT_CONSOLE --headless --path . --export-pack "Windows Desktop" build/windows/VehicleTrainingViewer.pck
+      - name: Assemble portable release folder
+        shell: pwsh
+        run: |
+          $releaseRoot = Join-Path $PWD "build/release/VehicleTrainingViewer"
+          New-Item -ItemType Directory -Force -Path $releaseRoot | Out-Null
+          Get-ChildItem build/windows -Filter "VehicleTrainingViewer*.exe" | Copy-Item -Destination $releaseRoot
+          Copy-Item build/windows/VehicleTrainingViewer.pck $releaseRoot
+          Copy-Item content (Join-Path $releaseRoot "content") -Recurse
+      - name: Smoke test exported Windows application
+        shell: pwsh
+        run: |
+          $releaseRoot = Join-Path $PWD "build/release/VehicleTrainingViewer"
+          $packagePath = (Resolve-Path (Join-Path $releaseRoot "content/open-car")).Path
+          $smokeExe = Join-Path $releaseRoot "VehicleTrainingViewer.console.exe"
+          if (-not (Test-Path $smokeExe)) { $smokeExe = Join-Path $releaseRoot "VehicleTrainingViewer.exe" }
+          Push-Location $releaseRoot
+          try {
+            $arguments = @("--headless", "--", "--smoke-test", ('"{0}"' -f $packagePath))
+            $process = Start-Process -FilePath $smokeExe -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
+            Write-Output "SMOKE_EXIT_CODE=$($process.ExitCode)"
+            if ($process.ExitCode -ne 0) { throw "Exported application smoke test exited $($process.ExitCode)." }
+          } finally {
+            Pop-Location
+          }
+      - name: Package portable Windows artifact
+        shell: pwsh
+        run: |
+          $releaseRoot = Join-Path $PWD "build/release/VehicleTrainingViewer"
+          $zipPath = Join-Path $PWD "build/VehicleTrainingViewer-windows.zip"
+          Compress-Archive -Path (Join-Path $releaseRoot "*") -DestinationPath $zipPath -CompressionLevel Optimal
+          $artifactBytes = (Get-Item $zipPath).Length
+          Write-Output "PORTABLE_ARTIFACT=$zipPath"
+          Write-Output "PORTABLE_ARTIFACT_BYTES=$artifactBytes"
+          Write-Output "PORTABLE_FOLDER_BYTES=$((Get-ChildItem $releaseRoot -Recurse -File | Measure-Object -Property Length -Sum).Sum)"
+      - name: Upload portable Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VehicleTrainingViewer-windows-portable
+          path: build/VehicleTrainingViewer-windows.zip
+          if-no-files-found: error
+          retention-days: 14
+
+

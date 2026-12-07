@@ -1,0 +1,28 @@
+COMMAND: Godot 4.7.2 --headless --path . --script res://tools/audit_package.gd -- content/demo-car
+EXIT_CODE: 1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Package audit: demo-car
+Result: FAIL
+Total triangles: 344
+Model nodes without data entry: 7
+  - Generic Demo Car
+  - Generic Demo Car/Body
+  - Generic Demo Car/Cabin
+  - Generic Demo Car/Wheel front left
+  - Generic Demo Car/Wheel front right
+  - Generic Demo Car/Wheel rear left
+  - Generic Demo Car/Wheel rear right
+Data entries without model node: 0
+Duplicate IDs: 0
+Missing images: 0
+Missing approver fields (warning): 0
+Descriptions pending approval (warning): 0
+Triangles per component node subtree:
+ERROR: Model node has no component data entry: 'Generic Demo Car'.
+ERROR: Model node has no component data entry: 'Generic Demo Car/Body'.
+ERROR: Model node has no component data entry: 'Generic Demo Car/Cabin'.
+ERROR: Model node has no component data entry: 'Generic Demo Car/Wheel front left'.
+ERROR: Model node has no component data entry: 'Generic Demo Car/Wheel front right'.
+ERROR: Model node has no component data entry: 'Generic Demo Car/Wheel rear left'.
+ERROR: Model node has no component data entry: 'Generic Demo Car/Wheel rear right'.

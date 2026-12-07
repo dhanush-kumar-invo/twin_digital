@@ -1,0 +1,5 @@
+COMMAND: git check-ignore -v content/open-car/model_0.png.import docs/evidence/screenshots/1366x768/04-hide-exterior-after.png.import .godot/imported/01-about-button-baseline.png-6c1dd9e1f62deffbaca0f54b3b4d30ae.ctex; git status --short --untracked-files=all -- content/open-car/model_0.png.import docs/evidence/screenshots/1366x768/04-hide-exterior-after.png.import .godot/imported/01-about-button-baseline.png-6c1dd9e1f62deffbaca0f54b3b4d30ae.ctex
+.gitignore:5:*.png.import	content/open-car/model_0.png.import
+.gitignore:5:*.png.import	docs/evidence/screenshots/1366x768/04-hide-exterior-after.png.import
+.gitignore:1:.godot/	.godot/imported/01-about-button-baseline.png-6c1dd9e1f62deffbaca0f54b3b4d30ae.ctex
+STATUS_RESULT=No git status entries for tested generated files.

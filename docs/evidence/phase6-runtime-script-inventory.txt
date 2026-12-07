@@ -1,0 +1,12 @@
+viewer\viewer_input.gd
+viewer\viewer_controller.gd
+viewer\model_camera.gd
+viewer\component_manager.gd
+ui\main_menu.gd
+ui\lesson_library.gd
+ui\exterior_controls.gd
+ui\component_tree.gd
+ui\component_info_panel.gd
+core\lesson_validator.gd
+core\content_package_validator.gd
+core\content_package_loader.gd

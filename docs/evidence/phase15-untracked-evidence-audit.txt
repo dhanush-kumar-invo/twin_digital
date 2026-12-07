@@ -1,0 +1,44 @@
+COMMAND: git ls-files --others --exclude-standard docs/evidence; git grep -I -h empty-pattern HEAD -- Markdown/STATE; PowerShell matched each untracked evidence path and filename.
+COMMITTED_DOCUMENTS_SEARCHED=33
+NOT_REFERENCED_IN_HEAD: docs/evidence/engine-test-integrity.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-about-panel-test.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-layout-debug.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-layout-debug2.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-layout-probe.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-layout-probe2.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-layout-probe3.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-layout-probe4.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-layout-probe5.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-main-menu-final.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-repro-before.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-ui-1366-final.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-ui-1920-final.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-ui-1920-final2.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-ui-1920-final3.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-ui-after-1920.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase13-ui-fixed-1920.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-external-package.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-full-tests.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-godot-argument-help.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-headless-import.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-integrity.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-pck-settings.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-smoke-test-local.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-untracked-evidence-audit.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/phase15-windows-export-attempt.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/review-amd-small-window-attempt2.txt
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-after-1920/02-package-loaded-baseline.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-after-1920/03-component-selected-baseline.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-after-1920/04-lesson-library-baseline.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-after-1920/05-lesson-step-baseline.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-after-1920/06-about-overlay-baseline.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-after-1920/07-exploded-baseline.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-after-1920/08-hide-selection-baseline.png
+REFERENCED_IN_HEAD: docs/evidence/ui-defects-fixed-1920/02-package-loaded-after.png
+REFERENCED_IN_HEAD: docs/evidence/ui-defects-fixed-1920/03-component-selected-after.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-fixed-1920/04-lesson-library-after.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-fixed-1920/05-lesson-step-after.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-fixed-1920/06-about-overlay-after.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-fixed-1920/07-exploded-after.png
+NOT_REFERENCED_IN_HEAD: docs/evidence/ui-defects-fixed-1920/08-hide-selection-after.png
+DECISION: The two ui-defects-fixed-1920 screenshots that were referenced in HEAD are committed with this change. Newly generated phase15 evidence is committed with the new docs that cite it. Other NOT_REFERENCED_IN_HEAD files remain uncommitted and are not deleted.

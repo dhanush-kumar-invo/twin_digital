@@ -1,0 +1,29 @@
+COMMAND: Invoke-Expression $cmd; $cmd=$paths=@('docs','tests','tests/fixtures','tools','addons','vendor/Gut','incoming','scripts','content/demo-car','content/open-car','content/test-assembly'); foreach($p in $paths){$f=Get-ChildItem $p -Recurse -File -Force | Where-Object { -not ($p -eq 'docs' -and ($_.Name -eq 'phase14-export-content-sizes.txt' -or $_.Extension -eq '.import')) }; 'PATH={0} FILES={1} BYTES={2}' -f $p,$f.Count,(($f|Measure-Object Length -Sum).Sum)}
+PATH=docs FILES=244 BYTES=13643733
+PATH=tests FILES=47 BYTES=73806
+PATH=tests/fixtures FILES=11 BYTES=1799
+PATH=tools FILES=40 BYTES=112990
+PATH=addons FILES=259 BYTES=2545856
+PATH=vendor/Gut FILES=821 BYTES=6692985
+PATH=incoming FILES=23 BYTES=32540750
+PATH=scripts FILES=2 BYTES=2062
+PATH=content/demo-car FILES=6 BYTES=8761
+PATH=content/open-car FILES=28 BYTES=32817069
+PATH=content/test-assembly FILES=6 BYTES=287361
+COMMAND: Invoke-Expression $csvcmd; $csvcmd=foreach($p in @('tests/fixtures/curation','content/open-car')){ $f=Get-ChildItem $p -Recurse -File -Filter *.csv; 'CSV_PATH={0} FILES={1} BYTES={2}' -f $p,$f.Count,(($f|Measure-Object Length -Sum).Sum) }; Get-ChildItem tests/fixtures/curation -Recurse -File -Filter *.csv | ForEach-Object { 'FIXTURE_CSV={0} BYTES={1}' -f $_.Name,$_.Length }
+CSV_PATH=tests/fixtures/curation FILES=9 BYTES=1782
+CSV_PATH=content/open-car FILES=1 BYTES=3701
+FIXTURE_CSV=approved_update.csv BYTES=190
+FIXTURE_CSV=bad_date.csv BYTES=188
+FIXTURE_CSV=blank_approver.csv BYTES=180
+FIXTURE_CSV=blank_description.csv BYTES=177
+FIXTURE_CSV=blank_source_url.csv BYTES=158
+FIXTURE_CSV=duplicate_id.csv BYTES=284
+FIXTURE_CSV=node_mismatch.csv BYTES=183
+FIXTURE_CSV=unknown_id.csv BYTES=189
+FIXTURE_CSV=valid_row.csv BYTES=233
+COMMAND: (Get-Item build/windows/VehicleTrainingViewer.pck).Length
+PCK_BYTES_AT_EARLIER_TRIAL=21599972 (superseded; see final export evidence)
+
+COMMAND: (Get-Item build/windows/VehicleTrainingViewer.pck).Length
+PCK_BYTES_FINAL=16690740

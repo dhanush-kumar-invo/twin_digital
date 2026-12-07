@@ -1,0 +1,17 @@
+COMMAND: git diff --exit-code 623a02f HEAD -- export_presets.cfg
+NO_DIFF_OUTPUT=true
+DIFF_EXIT_CODE=0
+CURRENT_PRESET_FIELDS:
+export_filter="all_resources"
+exclude_filter="docs/*,tests/*,tools/*,addons/*,vendor/*,scripts/*,incoming/*,build/*"
+encrypt_pck=false
+encrypt_directory=false
+texture_format/bptc=true
+texture_format/s3tc=true
+texture_format/etc=false
+texture_format/etc2=false
+binary_format/architecture="x86_64"
+CURRENT_PCK_FILES:
+C:\dev\vehicle-twin\build\windows\VehicleTrainingViewer.pck BYTES=16690740
+PRIOR_21_599_988_PCK_BINARY_PRESENT=false
+RESOURCE_ENTRY_BYTE_SIZES_IN_EXPORT_LOGS=not recorded

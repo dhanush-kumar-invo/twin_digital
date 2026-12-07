@@ -6,8 +6,13 @@ config_version=5
 [application]
 
 config/name="Vehicle Component Training Viewer"
+config/version="0.1.0"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[vehicle_twin]
+
+curation_helper_mode=false
 
 [rendering]
 

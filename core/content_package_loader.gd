@@ -2,6 +2,7 @@ class_name ContentPackageLoader
 extends RefCounted
 
 const ValidatorScript = preload("res://core/content_package_validator.gd")
+const LessonValidatorScript = preload("res://core/lesson_validator.gd")
 
 
 func load_package(folder_path: String) -> Dictionary:
@@ -43,6 +44,25 @@ func load_package(folder_path: String) -> Dictionary:
 		for mapped_path in mapped_paths.keys():
 			if not model_paths.has(String(mapped_path)):
 				mapping_errors.append("components.json: component node path '%s' does not resolve to a model node." % mapped_path)
+	var structure_validation: Dictionary = ValidatorScript.new().validate_component_structure(model_root, validation.components)
+	mapping_errors.append_array(structure_validation.errors)
+	var lessons: Array = []
+	var focus_groups: Array = validation.focus_groups
+	var lessons_path: String = validation.model_path.get_base_dir().path_join("lessons.json")
+	if FileAccess.file_exists(lessons_path):
+		var lessons_file := FileAccess.open(lessons_path, FileAccess.READ)
+		if lessons_file == null:
+			mapping_errors.append("lessons.json: could not be opened (error %d)." % FileAccess.get_open_error())
+		else:
+			var lessons_json := JSON.new()
+			var lessons_parse_error := lessons_json.parse(lessons_file.get_as_text())
+			if lessons_parse_error != OK:
+				mapping_errors.append("lessons.json: invalid JSON at line %d: %s" % [lessons_json.get_error_line(), lessons_json.get_error_message()])
+			else:
+				var lesson_validation: Dictionary = LessonValidatorScript.new().validate_lessons_data(lessons_json.data, validation.components)
+				mapping_errors.append_array(lesson_validation.errors)
+				if lesson_validation.valid:
+					lessons = lessons_json.data.lessons
 	if not mapping_errors.is_empty():
 		model_root.free()
 		return {"ok": false, "errors": mapping_errors}
@@ -52,6 +72,9 @@ func load_package(folder_path: String) -> Dictionary:
 		"errors": [],
 		"manifest": validation.manifest,
 		"components": validation.components,
+		"focus_groups": focus_groups,
+		"lessons": lessons,
+		"folder": folder_path,
 		"model": model_root
 	}
 

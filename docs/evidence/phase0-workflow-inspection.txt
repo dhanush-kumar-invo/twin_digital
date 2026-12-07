@@ -1,0 +1,92 @@
+COMMAND: Get-Content .github/workflows/ci.yml, scripts/run_tests.ps1, scripts/prepare_gut.ps1, .gitmodules; git submodule status; Test-Path ci-log.txt; Get-Command gh
+===== .github/workflows/ci.yml =====
+name: Tests and Windows export
+
+on: [push]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository and GUT
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Set up Godot 4.7.2
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          include-templates: true
+      - name: Run GUT tests
+        shell: pwsh
+        run: ./scripts/run_tests.ps1
+      - name: Export Windows build
+        shell: pwsh
+        run: godot --headless --path . --export-release "Windows Desktop" build/windows/VehicleTrainingViewer.exe
+
+===== scripts/run_tests.ps1 =====
+param(
+	[string]$Godot = "godot",
+	[string]$ProjectPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+)
+
+$ErrorActionPreference = "Stop"
+$PrepareGut = Join-Path $PSScriptRoot "prepare_gut.ps1"
+
+& $PrepareGut -ProjectPath $ProjectPath
+
+# Keep Godot's editor cache and user:// files inside the ignored project cache.
+$GodotDataRoot = Join-Path $ProjectPath ".godot/test-data"
+$env:APPDATA = Join-Path $GodotDataRoot "roaming"
+$env:LOCALAPPDATA = Join-Path $GodotDataRoot "local"
+New-Item -ItemType Directory -Path $env:APPDATA, $env:LOCALAPPDATA -Force | Out-Null
+
+& $Godot --headless --editor --path $ProjectPath --quit
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+$GutOutput = & $Godot --headless --path $ProjectPath --script res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit 2>&1
+$GutExitCode = $LASTEXITCODE
+$GutOutput | Write-Output
+if ($GutExitCode -ne 0) {
+	exit $GutExitCode
+}
+
+$GutText = $GutOutput -join "`n"
+if ($GutText -notmatch "Tests\s+[1-9][0-9]*" -or $GutText -notmatch "All tests passed!") {
+	Write-Error "GUT did not report at least one passing test."
+	exit 1
+}
+
+& $Godot --headless --path $ProjectPath --script res://tests/integration/start_button_transition.gd
+if ($LASTEXITCODE -ne 0) {
+	exit $LASTEXITCODE
+}
+
+===== scripts/prepare_gut.ps1 =====
+param(
+	[string]$ProjectPath = (Resolve-Path (Join-Path $PSScriptRoot "..\")).Path
+)
+
+$ErrorActionPreference = "Stop"
+$GutSource = Join-Path $ProjectPath "vendor/Gut/addons/gut"
+$GutDestination = Join-Path $ProjectPath "addons/gut"
+
+if (-not (Test-Path -LiteralPath $GutSource)) {
+	throw "GUT submodule source is missing at '$GutSource'. Initialize submodules with: git submodule update --init --recursive"
+}
+
+New-Item -ItemType Directory -Path $GutDestination -Force | Out-Null
+Get-ChildItem -LiteralPath $GutSource -Force | Copy-Item -Destination $GutDestination -Recurse -Force
+Write-Output "Prepared GUT from the pinned vendor/Gut submodule."
+
+===== .gitmodules =====
+[submodule "addons/gut"]
+	path = vendor/Gut
+	url = https://github.com/bitwes/Gut.git
+
+===== git submodule status =====
+ aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605 vendor/Gut (v9.7.1)
+===== ci-log.txt =====
+ABSENT
+===== gh lookup =====
+gh not installed

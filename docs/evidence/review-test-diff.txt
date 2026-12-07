@@ -1,0 +1,852 @@
+COMMAND 1: git diff --stat main -- tests
+COMMAND 2: git diff --name-status main -- tests
+COMMAND 3: git diff --unified=0 main -- tests
+COMMAND 4: git grep -h '^func test_' main -- tests/unit
+COMMAND 5: rg -o '^func (test_[^(]+)' tests/unit --glob '*.gd'
+COMMAND 6: rg -n 'skip.*test|test.*skip|ignore.*test|test.*ignore' tests scripts/run_tests.ps1 .github/workflows/ci.yml
+=== TEST DIFF STAT ===
+ tests/integration/explode_transform_restore.gd     |  43 +++++
+ tests/integration/explode_transform_restore.gd.uid |   1 +
+ tests/unit/test_component_info_panel.gd            |  63 ++++++++
+ tests/unit/test_component_info_panel.gd.uid        |   1 +
+ tests/unit/test_component_manager.gd               |  80 +++++++++-
+ tests/unit/test_content_package_inventory.gd       |  29 ++++
+ tests/unit/test_content_package_inventory.gd.uid   |   1 +
+ tests/unit/test_content_package_validator.gd       |  78 ++++++++-
+ tests/unit/test_exterior_controls.gd               |  30 ++++
+ tests/unit/test_exterior_controls.gd.uid           |   1 +
+ tests/unit/test_lesson_library.gd                  |  38 +++++
+ tests/unit/test_lesson_library.gd.uid              |   1 +
+ tests/unit/test_lesson_validator.gd                |  58 +++++++
+ tests/unit/test_lesson_validator.gd.uid            |   1 +
+ tests/unit/test_package_auditor.gd                 | 174 +++++++++++++++++++++
+ tests/unit/test_package_auditor.gd.uid             |   1 +
+ tests/unit/test_project_smoke.gd                   |   6 +
+ tests/unit/test_viewer_package_flow.gd             |  47 +++++-
+ 18 files changed, 639 insertions(+), 14 deletions(-)
+=== TEST FILE NAME STATUS ===
+A	tests/integration/explode_transform_restore.gd
+A	tests/integration/explode_transform_restore.gd.uid
+A	tests/unit/test_component_info_panel.gd
+A	tests/unit/test_component_info_panel.gd.uid
+M	tests/unit/test_component_manager.gd
+A	tests/unit/test_content_package_inventory.gd
+A	tests/unit/test_content_package_inventory.gd.uid
+M	tests/unit/test_content_package_validator.gd
+A	tests/unit/test_exterior_controls.gd
+A	tests/unit/test_exterior_controls.gd.uid
+A	tests/unit/test_lesson_library.gd
+A	tests/unit/test_lesson_library.gd.uid
+A	tests/unit/test_lesson_validator.gd
+A	tests/unit/test_lesson_validator.gd.uid
+A	tests/unit/test_package_auditor.gd
+A	tests/unit/test_package_auditor.gd.uid
+M	tests/unit/test_project_smoke.gd
+M	tests/unit/test_viewer_package_flow.gd
+BASELINE_UNIT_TEST_FUNCTIONS=25
+CURRENT_UNIT_TEST_FUNCTIONS=57
+REMOVED_FUNCTIONS=
+ADDED_FUNCTIONS=test_pending_description_shows_no_approved_data_state,test_approved_metadata_displays_only_component_json_values,test_missing_component_entry_shows_empty_data_state,test_reference_image_is_loaded_only_from_package_relative_path,test_explode_slider_emits_amount_request,test_exterior_control_uses_selected_top_level_ids,test_assembly_explode_metadata_accepts_direction_and_distance,test_explode_metadata_rejects_bad_direction_distance_and_non_assembly,test_component_kinds_follow_mesh_descendants_and_child_count,test_component_optional_metadata_types_and_paths_are_validated,test_explode_moves_assemblies_and_reset_restores_exact_transforms,test_exterior_toggle_hides_selected_top_level_assembly_and_restores_visibility,test_explode_request_uses_smooth_tween,test_component_focus_bounds_are_derived_from_component_subtree,test_every_content_package_loads_and_passes_the_asset_auditor,test_valid_lessons_accept_component_steps_and_reserved_media_path,test_missing_component_reference_fails_with_step_location,test_duplicate_lesson_ids_fail_with_both_locations,test_unknown_next_lesson_id_fails_clearly,test_unsafe_reserved_media_path_is_rejected_without_loading_media,test_lesson_navigation_selects_component_and_requests_camera_focus,test_lesson_library_lists_package_titles,test_complete_fixture_reports_triangle_counts_and_text_report,test_model_node_without_data_entry_is_a_hard_failure,test_data_entry_without_model_node_is_a_hard_failure,test_duplicate_ids_are_a_hard_failure,test_missing_reference_image_is_a_hard_failure,test_missing_approvers_are_reported_as_warnings,test_pending_descriptions_are_reported_without_failure,test_main_menu_displays_configured_project_version,test_open_car_package_loads_lessons_from_picker,test_selecting_component_updates_information_panel_from_package_record
+=== TEST SKIP/IGNORE SCAN ===
+(no matches)
+SKIP_SCAN_EXIT_CODE=1
+=== REMOVED/CHANGED LINES FOR ASSERT/TEST REVIEW ===
+-	_model.add_child(assembly)
+-		{"id": "assembly", "name": "Assembly", "node_path": "Assembly", "kind": "assembly"},
+-		{"id": "panel", "name": "Panel", "node_path": "Assembly/Panel", "parent_id": "assembly", "kind": "part"},
+-	])
+-	assert_false((_manager._component_nodes["wheel"] as Node3D).visible)
+-		assert_true(counts.assembly > 0)
+-		assert_true(counts.part > 0)
+-		assert_eq(counts.helper, 0, "The source model contains no structurally classified helper nodes.")
+-			var expected_kind := "assembly" if _has_children(mapped_node) else ("part" if mapped_node is MeshInstance3D else "helper")
+-
+-
+-
+-func _has_children(node: Node) -> bool:
+-	return not node.get_children().is_empty()
+=== FULL DIFF ===
+diff --git a/tests/integration/explode_transform_restore.gd b/tests/integration/explode_transform_restore.gd
+new file mode 100644
+index 0000000..6070174
+--- /dev/null
++++ b/tests/integration/explode_transform_restore.gd
+@@ -0,0 +1,43 @@
++extends SceneTree
++
++const LoaderScript = preload("res://core/content_package_loader.gd")
++
++
++func _initialize() -> void:
++	call_deferred("_run")
++
++
++func _run() -> void:
++	var viewer_scene: PackedScene = load("res://scenes/viewer.tscn")
++	var viewer: Node3D = viewer_scene.instantiate()
++	root.add_child(viewer)
++	await process_frame
++	var loaded: Dictionary = LoaderScript.new().load_package(ProjectSettings.globalize_path("res://content/open-car"))
++	if not loaded.ok:
++		push_error("Could not load open-car for explode restore check: %s" % "\n".join(loaded.errors))
++		quit(1)
++		return
++	var manager: ComponentManager = viewer.get_node("ComponentManager")
++	manager.accept_package(loaded.model, loaded.components, loaded.folder)
++	var original: Dictionary = manager._original_transforms.duplicate(true)
++	manager.set_explode_amount(1.0, false)
++	manager.set_explode_amount(0.0, false)
++	var maximum_axis_error := 0.0
++	for component_id in original:
++		var actual := (manager._component_nodes[component_id] as Node3D).global_transform
++		var expected: Transform3D = original[component_id]
++		maximum_axis_error = maxf(maximum_axis_error, actual.origin.distance_to(expected.origin))
++		maximum_axis_error = maxf(maximum_axis_error, actual.basis.x.distance_to(expected.basis.x))
++		maximum_axis_error = maxf(maximum_axis_error, actual.basis.y.distance_to(expected.basis.y))
++		maximum_axis_error = maxf(maximum_axis_error, actual.basis.z.distance_to(expected.basis.z))
++		if actual.origin.distance_to(expected.origin) > 0.00001 \
++			or actual.basis.x.distance_to(expected.basis.x) > 0.00001 \
++			or actual.basis.y.distance_to(expected.basis.y) > 0.00001 \
++			or actual.basis.z.distance_to(expected.basis.z) > 0.00001:
++			push_error("Transform did not restore within tolerance for component '%s'." % component_id)
++			quit(1)
++			return
++	print("PASS: restored %d mapped transforms within 0.00001 units; maximum axis error %.9f" % [original.size(), maximum_axis_error])
++	viewer.queue_free()
++	await process_frame
++	quit(0)
+diff --git a/tests/integration/explode_transform_restore.gd.uid b/tests/integration/explode_transform_restore.gd.uid
+new file mode 100644
+index 0000000..ac83d42
+--- /dev/null
++++ b/tests/integration/explode_transform_restore.gd.uid
+@@ -0,0 +1 @@
++uid://fi0jltgykwf0
+diff --git a/tests/unit/test_component_info_panel.gd b/tests/unit/test_component_info_panel.gd
+new file mode 100644
+index 0000000..a1e011c
+--- /dev/null
++++ b/tests/unit/test_component_info_panel.gd
+@@ -0,0 +1,63 @@
++extends GutTest
++
++const PanelScript = preload("res://ui/component_info_panel.gd")
++
++var _panel: ComponentInfoPanel
++
++
++func before_each() -> void:
++	_panel = PanelScript.new()
++	add_child_autofree(_panel)
++
++
++func test_pending_description_shows_no_approved_data_state() -> void:
++	_panel.show_component_data({
++		"name": "Model supplied name",
++		"category": "Model supplied category",
++		"description": "pending approval",
++		"approver": "",
++		"approval_date": ""
++	}, "")
++	assert_eq(_panel._name.text, "Model supplied name")
++	assert_eq(_panel._category.text, "Model supplied category")
++	assert_eq(_panel._description.text, "pending approval")
++	assert_true(_panel._approval_state.visible)
++	assert_eq(_panel._approval_state.text, "No approved data")
++
++
++func test_approved_metadata_displays_only_component_json_values() -> void:
++	_panel.show_component_data({
++		"name": "Approved component",
++		"category": "Approved category",
++		"description": "Description from the authorized package.",
++		"approver": "Reviewer name",
++		"approval_date": "2026-12-06"
++	}, "")
++	assert_eq(_panel._name.text, "Approved component")
++	assert_eq(_panel._category.text, "Approved category")
++	assert_eq(_panel._description.text, "Description from the authorized package.")
++	assert_eq(_panel._approver.text, "Reviewer name")
++	assert_eq(_panel._approval_date.text, "2026-12-06")
++	assert_false(_panel._approval_state.visible)
++	assert_false(_panel._image.visible)
++
++
++func test_missing_component_entry_shows_empty_data_state() -> void:
++	_panel.show_component_data({}, "")
++	assert_eq(_panel._name.text, "")
++	assert_eq(_panel._description.text, "")
++	assert_true(_panel._approval_state.visible)
++	assert_eq(_panel._approval_state.text, "No component data available")
++
++
++func test_reference_image_is_loaded_only_from_package_relative_path() -> void:
++	var folder := ProjectSettings.globalize_path("user://component-panel-test")
++	DirAccess.make_dir_recursive_absolute(folder)
++	var image := Image.create(2, 2, false, Image.FORMAT_RGBA8)
++	image.fill(Color.BLUE)
++	assert_eq(image.save_png(folder.path_join("reference.png")), OK)
++	_panel.show_component_data({"name": "Image entry", "description": "Approved", "reference_image": "reference.png"}, folder)
++	assert_true(_panel._image.visible)
++	assert_not_null(_panel._image.texture)
++	DirAccess.remove_absolute(folder.path_join("reference.png"))
++	DirAccess.remove_absolute(folder)
+diff --git a/tests/unit/test_component_info_panel.gd.uid b/tests/unit/test_component_info_panel.gd.uid
+new file mode 100644
+index 0000000..9a0dbcf
+--- /dev/null
++++ b/tests/unit/test_component_info_panel.gd.uid
+@@ -0,0 +1 @@
++uid://bg2sqocijkm8v
+diff --git a/tests/unit/test_component_manager.gd b/tests/unit/test_component_manager.gd
+index 2c5ff43..d4446e2 100644
+--- a/tests/unit/test_component_manager.gd
++++ b/tests/unit/test_component_manager.gd
+@@ -4,0 +5 @@ const TreeScript = preload("res://ui/component_tree.gd")
++const CameraScript = preload("res://viewer/model_camera.gd")
+@@ -9,0 +11 @@ var _model: Node3D
++var _wrapper: Node3D
+@@ -26 +28,4 @@ func before_each() -> void:
+-	_model.add_child(assembly)
++	_wrapper = Node3D.new()
++	_wrapper.name = "Wrapper"
++	_model.add_child(_wrapper)
++	_wrapper.add_child(assembly)
+@@ -30,0 +36,4 @@ func before_each() -> void:
++	var second_part := MeshInstance3D.new()
++	second_part.name = "SecondPart"
++	second_part.mesh = BoxMesh.new()
++	assembly.add_child(second_part)
+@@ -39,2 +48,4 @@ func before_each() -> void:
+-		{"id": "assembly", "name": "Assembly", "node_path": "Assembly", "kind": "assembly"},
+-		{"id": "panel", "name": "Panel", "node_path": "Assembly/Panel", "parent_id": "assembly", "kind": "part"},
++		{"id": "wrapper", "name": "Wrapper", "node_path": "Wrapper", "kind": "assembly"},
++		{"id": "assembly", "name": "Assembly", "node_path": "Wrapper/Assembly", "parent_id": "wrapper", "kind": "assembly"},
++		{"id": "panel", "name": "Panel", "node_path": "Wrapper/Assembly/Panel", "parent_id": "assembly", "kind": "part"},
++		{"id": "second-part", "name": "SecondPart", "node_path": "Wrapper/Assembly/SecondPart", "parent_id": "assembly", "kind": "part"},
+@@ -43 +54 @@ func before_each() -> void:
+-	])
++	], "")
+@@ -55,0 +67 @@ func test_tree_data_is_nested_and_preserves_structural_kinds() -> void:
++	assert_null(_find_tree_item(tree, "wrapper"), "A single-child meshless wrapper is collapsed from the tree.")
+@@ -120,0 +133 @@ func test_isolation_and_restore_preserve_visibility() -> void:
++	assert_true(_wrapper.visible, "An ancestor wrapper remains visible so the isolated assembly can render.")
+@@ -122 +134,0 @@ func test_isolation_and_restore_preserve_visibility() -> void:
+-	assert_false((_manager._component_nodes["wheel"] as Node3D).visible)
+@@ -123,0 +136 @@ func test_isolation_and_restore_preserve_visibility() -> void:
++	assert_false((_manager._component_nodes["wheel"] as Node3D).visible)
+@@ -128,0 +142,49 @@ func test_isolation_and_restore_preserve_visibility() -> void:
++func test_explode_moves_assemblies_and_reset_restores_exact_transforms() -> void:
++	var original: Dictionary = _manager._original_transforms.duplicate(true)
++	_manager.set_explode_amount(1.0, false)
++	var moved := false
++	for component_id in original:
++		var node: Node3D = _manager._component_nodes[component_id]
++		if node.global_position.distance_to(original[component_id].origin) > 0.00001:
++			moved = true
++	assert_true(moved, "At least one assembly and its descendants move at full explode amount.")
++	_manager.reset_visual_state()
++	for component_id in original:
++		var node: Node3D = _manager._component_nodes[component_id]
++		assert_true(_transform_within_tolerance(node.global_transform, original[component_id], 0.00001), "Transform restored for %s" % component_id)
++	assert_eq(_manager.get_explode_amount(), 0.0)
++
++
++func test_exterior_toggle_hides_selected_top_level_assembly_and_restores_visibility() -> void:
++	var assembly: Node3D = _manager._component_nodes["wrapper"]
++	assert_true(_manager.set_exterior_hidden(["wrapper"], true))
++	assert_false(assembly.visible)
++	assert_true(_manager.set_exterior_hidden(["wrapper"], false))
++	assert_true(assembly.visible)
++	assert_true(_manager.set_exterior_hidden(["wrapper"], true))
++	assert_false(assembly.visible)
++	_manager.reset_visual_state()
++	assert_true(assembly.visible)
++
++
++func test_explode_request_uses_smooth_tween() -> void:
++	_manager.set_explode_amount(1.0, true)
++	assert_true(_manager._explode_tween != null)
++	assert_true(_manager._explode_tween.is_running())
++	await get_tree().create_timer(0.6).timeout
++	assert_eq(_manager.get_explode_amount(), 1.0)
++	_manager.set_explode_amount(0.0, true)
++	await get_tree().create_timer(0.6).timeout
++	assert_eq(_manager.get_explode_amount(), 0.0)
++
++
++func test_component_focus_bounds_are_derived_from_component_subtree() -> void:
++	var camera: ModelCamera = CameraScript.new()
++	_host.add_child(camera)
++	_manager.component_focus_ready.connect(camera.frame_bounds)
++	var expected: AABB = _manager._subtree_bounds(_manager._component_nodes["assembly"])
++	assert_true(_manager.focus_component("assembly"))
++	assert_eq(camera._wanted_target, expected.get_center())
++	assert_eq(camera._home_target, expected.get_center())
++
++
+@@ -132,0 +195 @@ func test_viewport_ray_selects_nearest_mesh_component() -> void:
++	(_manager._component_nodes["second-part"] as Node3D).position = Vector3(0, 0, 3)
+@@ -140,0 +204,7 @@ func _tree_has_id(tree: ComponentTree, component_id: String) -> bool:
++func _transform_within_tolerance(actual: Transform3D, expected: Transform3D, tolerance: float) -> bool:
++	return actual.origin.distance_to(expected.origin) <= tolerance \
++		and actual.basis.x.distance_to(expected.basis.x) <= tolerance \
++		and actual.basis.y.distance_to(expected.basis.y) <= tolerance \
++		and actual.basis.z.distance_to(expected.basis.z) <= tolerance
++
++
+diff --git a/tests/unit/test_content_package_inventory.gd b/tests/unit/test_content_package_inventory.gd
+new file mode 100644
+index 0000000..0a4b688
+--- /dev/null
++++ b/tests/unit/test_content_package_inventory.gd
+@@ -0,0 +1,29 @@
++extends GutTest
++
++const LoaderScript = preload("res://core/content_package_loader.gd")
++const AuditorScript = preload("res://tools/package_auditor.gd")
++
++
++func test_every_content_package_loads_and_passes_the_asset_auditor() -> void:
++	var content_folder := ProjectSettings.globalize_path("res://content")
++	var content_directory := DirAccess.open(content_folder)
++	assert_not_null(content_directory)
++	if content_directory == null:
++		return
++	var package_count := 0
++	var auditor = AuditorScript.new()
++	for directory_name in content_directory.get_directories():
++		var package_folder := content_folder.path_join(directory_name)
++		if not FileAccess.file_exists(package_folder.path_join("package.json")):
++			continue
++		package_count += 1
++		var loaded: Dictionary = LoaderScript.new().load_package(package_folder)
++		assert_true(loaded.ok, "Runtime loader rejected %s: %s" % [directory_name, "\n".join(loaded.get("errors", []))])
++		if loaded.ok:
++			assert_not_null(loaded.model, "Runtime loader returned no model for %s." % directory_name)
++			loaded.model.free()
++		var report: Dictionary = auditor.audit_package(package_folder)
++		assert_true(report.ok, "%s asset audit failed:\n%s" % [directory_name, auditor.format_report(report)])
++		print("PASS: Runtime loader and asset auditor accepted %s" % directory_name)
++	assert_gt(package_count, 0, "No content packages with package.json were found.")
++	print("PASS: audited %d content packages" % package_count)
+diff --git a/tests/unit/test_content_package_inventory.gd.uid b/tests/unit/test_content_package_inventory.gd.uid
+new file mode 100644
+index 0000000..4ad4d1b
+--- /dev/null
++++ b/tests/unit/test_content_package_inventory.gd.uid
+@@ -0,0 +1 @@
++uid://b60a4rnu2wai7
+diff --git a/tests/unit/test_content_package_validator.gd b/tests/unit/test_content_package_validator.gd
+index b7e06a5..2765c77 100644
+--- a/tests/unit/test_content_package_validator.gd
++++ b/tests/unit/test_content_package_validator.gd
+@@ -62,0 +63,57 @@ func test_unknown_component_kind_is_rejected() -> void:
++func test_assembly_explode_metadata_accepts_direction_and_distance() -> void:
++	var result := ValidatorScript.new().validate_components_data({
++		"schema_version": 1,
++		"components": [{"id": "assembly", "name": "Assembly", "node_path": "Assembly", "kind": "assembly", "explode": {"direction": [1, 0, 0], "distance": 0.5}}]
++	})
++	assert_true(result.valid, "\n".join(result.errors))
++
++
++func test_explode_metadata_rejects_bad_direction_distance_and_non_assembly() -> void:
++	var result := ValidatorScript.new().validate_components_data({
++		"schema_version": 1,
++		"components": [{"id": "part", "name": "Part", "node_path": "Part", "kind": "part", "explode": {"direction": [0, false], "distance": -1}}]
++	})
++	assert_false(result.valid)
++	var message := "\n".join(result.errors)
++	assert_string_contains(message, "allowed only for an assembly")
++	assert_string_contains(message, "expected exactly 3 numbers")
++	assert_string_contains(message, "must be greater than zero")
++
++
++func test_component_kinds_follow_mesh_descendants_and_child_count() -> void:
++	var container := Node3D.new()
++	var wrapper := Node3D.new()
++	container.add_child(wrapper)
++	var lone_mesh := MeshInstance3D.new()
++	lone_mesh.mesh = BoxMesh.new()
++	wrapper.add_child(lone_mesh)
++	assert_eq(ValidatorScript.classify_component_node(wrapper), "helper")
++	assert_eq(ValidatorScript.classify_component_node(lone_mesh), "part")
++	var assembly := Node3D.new()
++	assembly.name = "AssemblyTest"
++	container.add_child(assembly)
++	var mesh_parent := Node3D.new()
++	mesh_parent.name = "MeshParent"
++	assembly.add_child(mesh_parent)
++	var mesh_a := MeshInstance3D.new()
++	mesh_a.name = "MeshA"
++	mesh_a.mesh = BoxMesh.new()
++	mesh_parent.add_child(mesh_a)
++	var mesh_b := MeshInstance3D.new()
++	mesh_b.name = "MeshB"
++	mesh_b.mesh = BoxMesh.new()
++	mesh_parent.add_child(mesh_b)
++	assert_eq(ValidatorScript.classify_component_node(assembly), "assembly", "Two mesh descendants classify as assembly even through one child.")
++	var multiple_children := Node3D.new()
++	multiple_children.add_child(Node3D.new())
++	multiple_children.add_child(Node3D.new())
++	assert_eq(ValidatorScript.classify_component_node(multiple_children), "assembly", "Multiple children classify as assembly even when they have no meshes.")
++	var mismatch := ValidatorScript.new().validate_component_structure(container, [
++		{"node_path": "AssemblyTest", "kind": "helper"}
++	])
++	assert_false(mismatch.valid)
++	assert_string_contains("\n".join(mismatch.errors), "expected 'assembly'")
++	container.free()
++	multiple_children.free()
++
++
+@@ -84,3 +141,18 @@ func test_open_car_package_passes_validator() -> void:
+-		assert_true(counts.assembly > 0)
+-		assert_true(counts.part > 0)
+-		assert_eq(counts.helper, 0, "The source model contains no structurally classified helper nodes.")
++		assert_eq(counts.assembly, 10)
++		assert_eq(counts.part, 249)
++		assert_eq(counts.helper, 267)
++
++
++func test_component_optional_metadata_types_and_paths_are_validated() -> void:
++	var valid_result := ValidatorScript.new().validate_components_data({
++		"schema_version": 1,
++		"components": [{"id": "metadata-part", "name": "Part", "node_path": "Part", "kind": "part", "category": "source category", "description": "approved source text", "reference_image": "images/part.png", "approver": "Reviewer", "approval_date": "2026-12-06"}]
++	})
++	assert_true(valid_result.valid, "\n".join(valid_result.errors))
++	var invalid_result := ValidatorScript.new().validate_components_data({
++		"schema_version": 1,
++		"components": [{"id": "metadata-part", "name": "Part", "node_path": "Part", "kind": "part", "reference_image": "../outside.png", "approver": "", "approval_date": "yesterday"}]
++	})
++	assert_false(invalid_result.valid)
++	assert_string_contains("\n".join(invalid_result.errors), "safe relative path")
++	assert_string_contains("\n".join(invalid_result.errors), "expected YYYY-MM-DD")
+diff --git a/tests/unit/test_exterior_controls.gd b/tests/unit/test_exterior_controls.gd
+new file mode 100644
+index 0000000..4fb343e
+--- /dev/null
++++ b/tests/unit/test_exterior_controls.gd
+@@ -0,0 +1,30 @@
++extends GutTest
++
++const ExteriorControlsScript = preload("res://ui/exterior_controls.gd")
++
++
++func test_explode_slider_emits_amount_request() -> void:
++	var controls: ExteriorControls = ExteriorControlsScript.new()
++	add_child_autofree(controls)
++	var requested: Array[float] = []
++	controls.explode_amount_requested.connect(func(amount: float) -> void: requested.append(amount))
++	controls._slider.value = 0.65
++	assert_eq(requested.size(), 1)
++	assert_almost_eq(requested[0], 0.65, 0.01)
++
++
++func test_exterior_control_uses_selected_top_level_ids() -> void:
++	var controls: ExteriorControls = ExteriorControlsScript.new()
++	add_child_autofree(controls)
++	controls.set_top_level_assemblies([{"id": "outer-a", "name": "Assembly A"}, {"id": "outer-b", "name": "Assembly B"}])
++	var requests: Array = []
++	controls.exterior_visibility_requested.connect(func(ids: Array, hidden: bool) -> void: requests.append({"ids": ids, "hidden": hidden}))
++	controls._assemblies.select(1, false)
++	controls._on_hide_toggled(true)
++	assert_eq(requests.size(), 1)
++	assert_eq(requests[0].ids, ["outer-b"])
++	assert_true(requests[0].hidden)
++	controls._on_hide_toggled(false)
++	assert_eq(requests.size(), 2)
++	assert_eq(requests[1].ids, ["outer-b"])
++	assert_false(requests[1].hidden)
+diff --git a/tests/unit/test_exterior_controls.gd.uid b/tests/unit/test_exterior_controls.gd.uid
+new file mode 100644
+index 0000000..8575d37
+--- /dev/null
++++ b/tests/unit/test_exterior_controls.gd.uid
+@@ -0,0 +1 @@
++uid://bqmxiqk1fq58x
+diff --git a/tests/unit/test_lesson_library.gd b/tests/unit/test_lesson_library.gd
+new file mode 100644
+index 0000000..11ebf97
+--- /dev/null
++++ b/tests/unit/test_lesson_library.gd
+@@ -0,0 +1,38 @@
++extends GutTest
++
++const LessonLibraryScript = preload("res://ui/lesson_library.gd")
++
++
++func test_lesson_navigation_selects_component_and_requests_camera_focus() -> void:
++	var library: LessonLibrary = LessonLibraryScript.new()
++	add_child_autofree(library)
++	library.set_lessons([
++		{"id": "lesson-a", "title": "Locate: Body", "steps": [{"component_id": "body"}, {"component_id": "wheel"}], "next_lesson_id": "lesson-b"},
++		{"id": "lesson-b", "title": "Locate: Wheel", "steps": [{"component_id": "wheel"}]}
++	], [
++		{"id": "body", "name": "Body"},
++		{"id": "wheel", "name": "Wheel"}
++	])
++	var selections: Array[String] = []
++	var focuses: Array[String] = []
++	library.lesson_component_selected.connect(func(component_id: String) -> void: selections.append(component_id))
++	library.lesson_focus_requested.connect(func(component_id: String) -> void: focuses.append(component_id))
++
++	assert_true(library.start_lesson("lesson-a"))
++	assert_eq(library.get_current_step_component_id(), "body")
++	library._on_next_step()
++	assert_eq(library.get_current_step_component_id(), "wheel")
++	library._on_previous_step()
++	assert_eq(library.get_current_step_component_id(), "body")
++	library._on_next_lesson()
++	assert_eq(library.get_current_step_component_id(), "wheel")
++	assert_eq(selections, ["body", "wheel", "body", "wheel"])
++	assert_eq(focuses, ["body", "wheel", "body", "wheel"])
++
++
++func test_lesson_library_lists_package_titles() -> void:
++	var library: LessonLibrary = LessonLibraryScript.new()
++	add_child_autofree(library)
++	library.set_lessons([{"id": "lesson-a", "title": "Locate: Body", "steps": [{"component_id": "body"}]}], [{"id": "body", "name": "Body"}])
++	assert_eq(library._library.get_child_count(), 1)
++	assert_eq((library._library.get_child(0) as Button).text, "Locate: Body")
+diff --git a/tests/unit/test_lesson_library.gd.uid b/tests/unit/test_lesson_library.gd.uid
+new file mode 100644
+index 0000000..9bec8a3
+--- /dev/null
++++ b/tests/unit/test_lesson_library.gd.uid
+@@ -0,0 +1 @@
++uid://d1dfh7uv3ac64
+diff --git a/tests/unit/test_lesson_validator.gd b/tests/unit/test_lesson_validator.gd
+new file mode 100644
+index 0000000..37d6113
+--- /dev/null
++++ b/tests/unit/test_lesson_validator.gd
+@@ -0,0 +1,58 @@
++extends GutTest
++
++const LessonValidatorScript = preload("res://core/lesson_validator.gd")
++
++var _components := [
++	{"id": "body", "name": "Body", "node_path": "Vehicle/Body", "kind": "part"},
++	{"id": "wheel", "name": "Wheel", "node_path": "Vehicle/Wheel", "kind": "part"}
++]
++
++
++func test_valid_lessons_accept_component_steps_and_reserved_media_path() -> void:
++	var result := LessonValidatorScript.new().validate_lessons_data({
++		"schema_version": 1,
++		"lessons": [
++			{"id": "locate-body", "title": "Locate: Body", "steps": [{"component_id": "body", "media_path": "reserved/ignored.mp4"}], "next_lesson_id": "locate-wheel"},
++			{"id": "locate-wheel", "title": "Locate: Wheel", "steps": [{"component_id": "wheel"}]}
++		]
++	}, _components)
++	assert_true(result.valid, "\n".join(result.errors))
++
++
++func test_missing_component_reference_fails_with_step_location() -> void:
++	var result := LessonValidatorScript.new().validate_lessons_data({
++		"schema_version": 1,
++		"lessons": [{"id": "lesson-a", "title": "Locate: unknown", "steps": [{"component_id": "unknown"}]}]
++	}, _components)
++	assert_false(result.valid)
++	assert_string_contains("\n".join(result.errors), "lessons[0].steps[0].component_id: unknown component id 'unknown'")
++
++
++func test_duplicate_lesson_ids_fail_with_both_locations() -> void:
++	var result := LessonValidatorScript.new().validate_lessons_data({
++		"schema_version": 1,
++		"lessons": [
++			{"id": "same", "title": "First", "steps": [{"component_id": "body"}]},
++			{"id": "same", "title": "Second", "steps": [{"component_id": "wheel"}]}
++		]
++	}, _components)
++	assert_false(result.valid)
++	assert_string_contains("\n".join(result.errors), "duplicate lesson id 'same'")
++
++
++func test_unknown_next_lesson_id_fails_clearly() -> void:
++	var result := LessonValidatorScript.new().validate_lessons_data({
++		"schema_version": 1,
++		"lessons": [{"id": "lesson-a", "title": "First", "steps": [{"component_id": "body"}], "next_lesson_id": "missing"}]
++	}, _components)
++	assert_false(result.valid)
++	assert_string_contains("\n".join(result.errors), "next_lesson_id 'missing' does not exist")
++
++
++func test_unsafe_reserved_media_path_is_rejected_without_loading_media() -> void:
++	var result := LessonValidatorScript.new().validate_lessons_data({
++		"schema_version": 1,
++		"lessons": [{"id": "lesson-a", "title": "Locate: Body", "steps": [{"component_id": "body", "media_path": "../outside.mp4"}]}]
++	}, _components)
++	assert_false(result.valid)
++	assert_string_contains("\n".join(result.errors), "media_path: expected a safe relative package path")
+diff --git a/tests/unit/test_lesson_validator.gd.uid b/tests/unit/test_lesson_validator.gd.uid
+new file mode 100644
+index 0000000..33fbbe3
+--- /dev/null
++++ b/tests/unit/test_lesson_validator.gd.uid
+@@ -0,0 +1 @@
++uid://b7ob2ueotffg8
+diff --git a/tests/unit/test_package_auditor.gd b/tests/unit/test_package_auditor.gd
+new file mode 100644
+index 0000000..f42be57
+--- /dev/null
++++ b/tests/unit/test_package_auditor.gd
+@@ -0,0 +1,174 @@
++extends GutTest
++
++const AuditorScript = preload("res://tools/package_auditor.gd")
++
++var _fixture_root := ""
++var _auditor: ContentPackageAuditor
++
++
++func before_each() -> void:
++	_fixture_root = ProjectSettings.globalize_path("user://asset-auditor-fixtures")
++	_remove_tree(_fixture_root)
++	DirAccess.make_dir_recursive_absolute(_fixture_root)
++	_auditor = AuditorScript.new()
++
++
++func after_each() -> void:
++	_remove_tree(_fixture_root)
++
++
++func test_complete_fixture_reports_triangle_counts_and_text_report() -> void:
++	var package_folder := _write_fixture(_base_components())
++	var report: Dictionary = _auditor.audit_package(package_folder)
++	assert_true(report.ok, "\n".join(report.hard_errors))
++	assert_true(report.missing_model_nodes.is_empty())
++	assert_true(report.entries_without_nodes.is_empty())
++	assert_gt(report.total_triangles, 0)
++	assert_eq(report.triangle_counts.size(), _node_info().size())
++	assert_eq(report.triangle_counts[0].subtree_triangles, report.total_triangles)
++	assert_string_contains(_auditor.format_report(report), "Result: PASS")
++	assert_string_contains(_auditor.format_report(report), "Triangles per component node subtree:")
++	assert_eq(_auditor.exit_code_for_report(report), 0)
++
++
++func test_model_node_without_data_entry_is_a_hard_failure() -> void:
++	var entries := _base_components()
++	entries.pop_back()
++	var report: Dictionary = _auditor.audit_package(_write_fixture(entries))
++	assert_false(report.ok)
++	assert_false(report.missing_model_nodes.is_empty())
++	assert_string_contains("\n".join(report.hard_errors), "Model node has no component data entry")
++	assert_eq(_auditor.exit_code_for_report(report), 1)
++
++
++func test_data_entry_without_model_node_is_a_hard_failure() -> void:
++	var entries := _base_components()
++	entries.append({
++		"id": "cmp-ghost-node",
++		"name": "Unmatched test node",
++		"node_path": "Fixture/DoesNotExist",
++		"kind": "helper",
++		"description": "Fixture only",
++		"approver": "Test reviewer"
++	})
++	var report: Dictionary = _auditor.audit_package(_write_fixture(entries))
++	assert_false(report.ok)
++	assert_eq(report.entries_without_nodes.size(), 1)
++	assert_string_contains(report.entries_without_nodes[0], "Unmatched test node")
++	assert_eq(_auditor.exit_code_for_report(report), 1)
++
++
++func test_duplicate_ids_are_a_hard_failure() -> void:
++	var entries := _base_components()
++	entries[1].id = entries[0].id
++	var report: Dictionary = _auditor.audit_package(_write_fixture(entries))
++	assert_false(report.ok)
++	assert_false(report.duplicate_ids.is_empty())
++	assert_string_contains("\n".join(report.hard_errors), "duplicate id")
++	assert_eq(_auditor.exit_code_for_report(report), 1)
++
++
++func test_missing_reference_image_is_a_hard_failure() -> void:
++	var entries := _base_components()
++	entries[0].reference_image = "images/missing.png"
++	var report: Dictionary = _auditor.audit_package(_write_fixture(entries))
++	assert_false(report.ok)
++	assert_eq(report.missing_images.size(), 1)
++	assert_string_contains("\n".join(report.hard_errors), "reference_image")
++	assert_eq(_auditor.exit_code_for_report(report), 1)
++
++
++func test_missing_approvers_are_reported_as_warnings() -> void:
++	var entries := _base_components()
++	entries[0].erase("approver")
++	var manifest := _manifest()
++	manifest.approver = ""
++	var report: Dictionary = _auditor.audit_package(_write_fixture(entries, manifest))
++	assert_true(report.ok, "Missing approval metadata is a warning, not a structural failure.")
++	assert_true(report.missing_approvers.has("package.json"))
++	assert_string_contains("\n".join(report.missing_approvers), "components.json.components[0]")
++	assert_string_contains("\n".join(report.warnings), "Missing or empty approver")
++
++
++func test_pending_descriptions_are_reported_without_failure() -> void:
++	var entries := _base_components()
++	entries[0].description = "pending approval"
++	var report: Dictionary = _auditor.audit_package(_write_fixture(entries))
++	assert_true(report.ok)
++	assert_eq(report.pending_descriptions.size(), 1)
++	assert_string_contains(report.pending_descriptions[0], String(entries[0].name))
++	assert_string_contains("\n".join(report.warnings), "Description pending approval")
++
++
++func _base_components() -> Array[Dictionary]:
++	var entries: Array[Dictionary] = []
++	var id_by_path: Dictionary = {}
++	var info := _node_info()
++	for item in info:
++		var path := String(item.node_path)
++		var id := "cmp-" + _slug(path)
++		var entry: Dictionary = {
++			"id": id,
++			"name": String(item.name),
++			"node_path": path,
++			"kind": String(item.kind),
++			"description": "Fixture description",
++			"approver": "Test reviewer"
++		}
++		var parent_path := path.get_base_dir()
++		if path.contains("/") and id_by_path.has(parent_path):
++			entry["parent_id"] = id_by_path[parent_path]
++		entries.append(entry)
++		id_by_path[path] = id
++	return entries
++
++
++func _node_info() -> Array[Dictionary]:
++	var model_path := ProjectSettings.globalize_path("res://content/demo-car/model.glb")
++	return _auditor.collect_model_node_info(model_path)
++
++
++func _write_fixture(entries: Array[Dictionary], manifest: Dictionary = {}) -> String:
++	var package_folder := _fixture_root.path_join("fixture-package")
++	DirAccess.make_dir_recursive_absolute(package_folder)
++	var model_path := package_folder.path_join("model.glb")
++	var model_file := FileAccess.open(model_path, FileAccess.WRITE)
++	model_file.store_buffer(FileAccess.get_file_as_bytes(ProjectSettings.globalize_path("res://content/demo-car/model.glb")))
++	var manifest_data := manifest if not manifest.is_empty() else _manifest()
++	_write_json(package_folder.path_join("package.json"), manifest_data)
++	_write_json(package_folder.path_join("components.json"), {"schema_version": 1, "components": entries})
++	return package_folder
++
++
++func _manifest() -> Dictionary:
++	return {
++		"name": "Fixture package",
++		"version": "1.0.0",
++		"source": "Test fixture",
++		"licence": "CC0-1.0",
++		"approver": "Test reviewer"
++	}
++
++
++func _write_json(path: String, value: Dictionary) -> void:
++	var file := FileAccess.open(path, FileAccess.WRITE)
++	file.store_string(JSON.stringify(value, "\t"))
++
++
++func _slug(value: String) -> String:
++	var regex := RegEx.new()
++	regex.compile("[^a-z0-9]+")
++	return regex.sub(value.to_lower(), "-", true).trim_prefix("-").trim_suffix("-")
++
++
++func _remove_tree(path: String) -> void:
++	if not DirAccess.dir_exists_absolute(path):
++		return
++	var dir := DirAccess.open(path)
++	if dir == null:
++		return
++	for file_name in dir.get_files():
++		DirAccess.remove_absolute(path.path_join(file_name))
++	for directory_name in dir.get_directories():
++		_remove_tree(path.path_join(directory_name))
++	DirAccess.remove_absolute(path)
+diff --git a/tests/unit/test_package_auditor.gd.uid b/tests/unit/test_package_auditor.gd.uid
+new file mode 100644
+index 0000000..1f66a7b
+--- /dev/null
++++ b/tests/unit/test_package_auditor.gd.uid
+@@ -0,0 +1 @@
++uid://8xdk15b84yo4
+diff --git a/tests/unit/test_project_smoke.gd b/tests/unit/test_project_smoke.gd
+index f9b5467..3faac35 100644
+--- a/tests/unit/test_project_smoke.gd
++++ b/tests/unit/test_project_smoke.gd
+@@ -11,0 +12,6 @@ func test_menu_start_action_is_wired_to_loadable_viewer() -> void:
++func test_main_menu_displays_configured_project_version() -> void:
++	var menu: Control = (load("res://scenes/main_menu.tscn") as PackedScene).instantiate()
++	add_child_autofree(menu)
++	assert_eq(menu.get_node("VersionLabel").text, "Version 0.1.0")
++
++
+diff --git a/tests/unit/test_viewer_package_flow.gd b/tests/unit/test_viewer_package_flow.gd
+index f648a11..7dffa5c 100644
+--- a/tests/unit/test_viewer_package_flow.gd
++++ b/tests/unit/test_viewer_package_flow.gd
+@@ -59 +59 @@ func test_open_car_package_loads_with_complete_component_mapping() -> void:
+-			var expected_kind := "assembly" if _has_children(mapped_node) else ("part" if mapped_node is MeshInstance3D else "helper")
++			var expected_kind := ContentPackageValidator.classify_component_node(mapped_node)
+@@ -76,0 +77,40 @@ func test_open_car_package_loads_through_picker_and_is_framed() -> void:
++func test_open_car_package_loads_lessons_from_picker() -> void:
++	var viewer: Node3D = (load("res://scenes/viewer.tscn") as PackedScene).instantiate()
++	add_child_autofree(viewer)
++	var folder := ProjectSettings.globalize_path("res://content/open-car")
++	viewer._on_package_folder_selected(folder)
++	var library: LessonLibrary = viewer.get_node("Overlay/LessonLibrary")
++	assert_eq(library._lessons.size(), 10)
++	assert_eq(library._library.get_child_count(), 10)
++	library.open_library()
++	assert_true(library.visible)
++	assert_eq((library._library.get_child(0) as Button).text, "Locate: Sketchfab_model")
++	var first_lesson: Dictionary = library._lessons[0]
++	var focus_id := String(first_lesson.steps[0].component_id)
++	var manager: ComponentManager = viewer.get_node("ComponentManager")
++	var camera: ModelCamera = viewer.get_node("Camera3D")
++	var focus_bounds: AABB = manager._subtree_bounds(manager._component_nodes[focus_id])
++	assert_true(library.start_lesson(String(first_lesson.id)))
++	assert_eq(manager.selected_component_id, focus_id)
++	assert_eq(camera._wanted_target, focus_bounds.get_center())
++
++
++func test_selecting_component_updates_information_panel_from_package_record() -> void:
++	var viewer: Node3D = (load("res://scenes/viewer.tscn") as PackedScene).instantiate()
++	add_child_autofree(viewer)
++	var folder := ProjectSettings.globalize_path("res://content/open-car")
++	viewer._on_package_folder_selected(folder)
++	var manager: ComponentManager = viewer.get_node("ComponentManager")
++	var component_id: String = manager._component_order[0]
++	var expected: Dictionary = manager._components[component_id]
++	manager.select_component(component_id)
++	var panel: Node = viewer.get_node("Overlay/ComponentInfoPanel")
++	var name_label: Label = panel.get("_name")
++	var description_label: Label = panel.get("_description")
++	var approval_state: Label = panel.get("_approval_state")
++	assert_eq(name_label.text, expected.name)
++	assert_eq(description_label.text, expected.description)
++	assert_true(approval_state.visible)
++	assert_eq(approval_state.text, "No approved data")
++
++
+@@ -84 +123,0 @@ func _count_nodes(root: Node) -> int:
+-
+@@ -91,4 +129,0 @@ func _count_model_nodes(node: Node3D) -> int:
+-
+-
+-func _has_children(node: Node) -> bool:
+-	return not node.get_children().is_empty()
+=== Committed-branch removal found during this review ===
+COMMAND: git diff --unified=0 main..HEAD -- tests/unit/test_component_manager.gd | Select-String '^-.*panel.*visible'
+-	assert_true((_manager._component_nodes["panel"] as Node3D).visible)
+=== Review restoration in working tree ===
+COMMAND: git diff --unified=0 HEAD -- tests/unit/test_component_manager.gd | Select-String '^\+.*panel.*visible'
++	assert_true((_manager._component_nodes["panel"] as Node3D).visible)
+=== Other assertion deletions in committed diff ===
+-	assert_true((_manager._component_nodes["panel"] as Node3D).visible)
+-		assert_true(counts.assembly > 0)
+-		assert_true(counts.part > 0)
+-		assert_eq(counts.helper, 0, "The source model contains no structurally classified helper nodes.")

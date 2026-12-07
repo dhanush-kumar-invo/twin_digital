@@ -1,0 +1,53 @@
+Godot executable: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe
+APPDATA: C:\dev\vehicle-twin\.godot\test-data\roaming
+LOCALAPPDATA: C:\dev\vehicle-twin\.godot\test-data\local
+Fixture package: C:\dev\vehicle-twin\.godot\test-data\phase10-applier
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/apply_engine_bay_export.gd -- "C:\dev\vehicle-twin\.godot\test-data\phase10-applier" "C:\dev\vehicle-twin\.godot\test-data\phase10-applier\valid.txt"
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Applied 2 Engine Bay IDs; added 2 missing curation rows.
+VALID_EXIT_CODE: 0
+VALID_COMPONENTS_JSON:
+{
+	"components": [
+		{
+			"description": "pending approval",
+			"id": "engine-a",
+			"kind": "part",
+			"name": "EngineMeshA",
+			"node_path": "Root/EngineMeshA"
+		},
+		{
+			"description": "pending approval",
+			"id": "engine-b",
+			"kind": "part",
+			"name": "EngineMeshB",
+			"node_path": "Root/EngineMeshB"
+		}
+	],
+	"focus_groups": [
+		{
+			"component_ids": [
+				"engine-a",
+				"engine-b"
+			],
+			"id": "engine-bay",
+			"label": "Engine Bay"
+		}
+	],
+	"schema_version": 1.0
+}
+VALID_CURATION_CSV:
+component_id,node_name,display_name,category,description,source_url,approver,approval_date
+engine-a,EngineMeshA,,,,,,
+engine-b,EngineMeshB,,,,,,
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://tools/apply_engine_bay_export.gd -- "C:\dev\vehicle-twin\.godot\test-data\phase10-applier" "C:\dev\vehicle-twin\.godot\test-data\phase10-applier\unknown.txt"
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Export references unknown component ID 'unknown'.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/apply_engine_bay_export.gd:45)
+UNKNOWN_EXIT_CODE: 2
+COMPONENTS_UNCHANGED_ON_UNKNOWN: True
+CURATION_CSV_UNCHANGED_ON_UNKNOWN: True

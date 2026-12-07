@@ -1,0 +1,6 @@
+COMMAND: "C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe" --path . --script "C:\dev\vehicle-twin\.godot\test-data\clipboard_copy_check.gd"
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+PASS: copy button placed cmp-windowed-copy-test on the system clipboard.
+EXIT_CODE: 0

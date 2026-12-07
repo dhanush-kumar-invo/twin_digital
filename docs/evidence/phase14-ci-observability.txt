@@ -1,0 +1,8 @@
+COMMAND: Get-Command gh -ErrorAction SilentlyContinue | Select-Object Name,Source; rg -n "PR #|pull request|pull_request|/pull/" docs STATE.md
+GH_COMMAND=NOT_FOUND
+docs\evidence\phase0-push.txt:4:remote: Create a pull request for 'overnight-build' on GitHub by visiting:        
+docs\evidence\phase0-push.txt:5:remote:      https://github.com/dhanush-kumar-invo/twin_digital/pull/new/overnight-build        
+docs\evidence\phase14-ci-observability.txt:1:COMMAND: Get-Command gh -ErrorAction SilentlyContinue | Select-Object Name,Source; rg -n "PR #|pull request|pull_request|/pull/" docs STATE.md
+docs\evidence\phase14-ci-observability.txt:3:docs\evidence\phase0-push.txt:4:remote: Create a pull request for 'overnight-build' on GitHub by visiting:        
+docs\evidence\phase14-ci-observability.txt:4:docs\evidence\phase0-push.txt:5:remote:      https://github.com/dhanush-kumar-invo/twin_digital/pull/new/overnight-build        
+CONNECTOR_LIMITATION=read_pull_request_check_diagnostics requires pullRequest.hostname, number, owner and repository; project search found no PR number.

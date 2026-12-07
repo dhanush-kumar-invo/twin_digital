@@ -1,0 +1,11 @@
+COMMAND: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe --headless --path C:\dev\vehicle-twin --script res://tools/apply_engine_bay_export.gd -- C:\dev\vehicle-twin\.godot\test-data\phase11-guide C:\dev\vehicle-twin\.godot\test-data\phase11-guide\visible-components.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Applied 1 Engine Bay IDs; added 1 missing curation rows.
+EXIT_CODE: 0
+
+COMMAND: C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe --headless --path C:\dev\vehicle-twin --script res://tools/import_curation_csv.gd -- C:\dev\vehicle-twin\.godot\test-data\phase11-guide C:\dev\vehicle-twin\.godot\test-data\phase11-guide\approved-row.csv
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Imported 1 curation rows into C:\dev\vehicle-twin\.godot\test-data\phase11-guide/components.json
+EXIT_CODE: 0

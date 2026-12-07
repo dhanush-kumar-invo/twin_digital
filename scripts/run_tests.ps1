@@ -34,3 +34,8 @@ if ($GutText -notmatch "Tests\s+[1-9][0-9]*" -or $GutText -notmatch "All tests p
 if ($LASTEXITCODE -ne 0) {
 	exit $LASTEXITCODE
 }
+
+& $Godot --headless --path $ProjectPath --script res://tests/integration/explode_transform_restore.gd
+if ($LASTEXITCODE -ne 0) {
+	exit $LASTEXITCODE
+}
