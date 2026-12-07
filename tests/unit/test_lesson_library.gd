@@ -33,6 +33,24 @@ func test_lesson_navigation_selects_component_and_requests_camera_focus() -> voi
 func test_lesson_library_lists_package_titles() -> void:
 	var library: LessonLibrary = LessonLibraryScript.new()
 	add_child_autofree(library)
-	library.set_lessons([{"id": "lesson-a", "title": "Locate: Body", "steps": [{"component_id": "body"}]}], [{"id": "body", "name": "Body"}])
+	var title := "Locate: complete structural assembly with a long visible title"
+	library.set_lessons([{"id": "lesson-a", "title": title, "steps": [{"component_id": "body"}]}], [{"id": "body", "name": "Body"}])
 	assert_eq(library._library.get_child_count(), 1)
-	assert_eq((library._library.get_child(0) as Button).text, "Locate: Body")
+	assert_eq((library._library.get_child(0) as Button).text, title)
+	assert_eq((library._library.get_child(0) as Button).text_overrun_behavior, TextServer.OVERRUN_TRIM_ELLIPSIS)
+	assert_eq((library._library.get_child(0) as Button).tooltip_text, title)
+
+
+func test_library_open_and_close_signals_track_panel_visibility() -> void:
+	var library: LessonLibrary = LessonLibraryScript.new()
+	add_child_autofree(library)
+	var opened: Array[bool] = []
+	var closed: Array[bool] = []
+	library.opened.connect(func() -> void: opened.append(true))
+	library.closed.connect(func() -> void: closed.append(true))
+	library.open_library()
+	assert_true(library.visible)
+	assert_eq(opened.size(), 1)
+	library._on_close_pressed()
+	assert_false(library.visible)
+	assert_eq(closed.size(), 1)

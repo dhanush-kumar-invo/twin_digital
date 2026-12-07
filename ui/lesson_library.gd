@@ -1,6 +1,8 @@
 class_name LessonLibrary
 extends PanelContainer
 
+signal opened
+signal closed
 signal lesson_component_selected(component_id: String)
 signal lesson_focus_requested(component_id: String)
 
@@ -8,6 +10,7 @@ var _lessons: Array = []
 var _components_by_id: Dictionary = {}
 var _lesson_indexes: Dictionary = {}
 var _library: VBoxContainer
+var _library_scroll: ScrollContainer
 var _player: VBoxContainer
 var _lesson_title: Label
 var _step_status: Label
@@ -22,6 +25,8 @@ var _step_index := 0
 func _ready() -> void:
 	custom_minimum_size = Vector2(300, 0)
 	var layout := VBoxContainer.new()
+	layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(layout)
 	var header := HBoxContainer.new()
 	var title := Label.new()
@@ -30,11 +35,16 @@ func _ready() -> void:
 	header.add_child(title, true)
 	var close_button := Button.new()
 	close_button.text = "Close"
-	close_button.pressed.connect(func() -> void: visible = false)
+	close_button.pressed.connect(_on_close_pressed)
 	header.add_child(close_button)
 	layout.add_child(header)
 	_library = VBoxContainer.new()
-	layout.add_child(_library)
+	_library.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_library_scroll = ScrollContainer.new()
+	_library_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_library_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_library_scroll.add_child(_library)
+	layout.add_child(_library_scroll)
 	_player = VBoxContainer.new()
 	_player.visible = false
 	layout.add_child(_player)
@@ -76,6 +86,7 @@ func set_lessons(lessons: Array, components: Array) -> void:
 func open_library() -> void:
 	visible = true
 	_show_library()
+	opened.emit()
 
 
 func start_lesson(lesson_id: String) -> bool:
@@ -113,6 +124,9 @@ func _build_library() -> void:
 			continue
 		var button := Button.new()
 		button.text = String(lesson.get("title", ""))
+		button.tooltip_text = button.text
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var lesson_id := String(lesson.get("id", ""))
 		button.pressed.connect(start_lesson.bind(lesson_id))
 		_library.add_child(button)
@@ -178,3 +192,8 @@ func _add_button(parent: HBoxContainer, text: String, callback: Callable) -> But
 	button.pressed.connect(callback)
 	parent.add_child(button)
 	return button
+
+
+func _on_close_pressed() -> void:
+	visible = false
+	closed.emit()

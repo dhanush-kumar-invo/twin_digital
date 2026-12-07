@@ -25,6 +25,8 @@ var _isolation_active := false
 func _ready() -> void:
 	custom_minimum_size = Vector2(300, 0)
 	var layout := VBoxContainer.new()
+	layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(layout)
 	_search = LineEdit.new()
 	_search.placeholder_text = "Search components"
@@ -42,6 +44,8 @@ func _ready() -> void:
 	_focus_groups.item_selected.connect(_on_focus_group_selected)
 	layout.add_child(_focus_groups)
 	_tree = Tree.new()
+	_tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tree.columns = 2
 	_tree.hide_root = true
 	_tree.column_titles_visible = true
@@ -66,6 +70,7 @@ func _ready() -> void:
 
 func set_tree_data(data: Array) -> void:
 	_records = data
+	_status.text = "Package ready" if not _records.is_empty() else "No package loaded"
 	_rebuild()
 
 
@@ -178,7 +183,12 @@ func _select_tree_item(component_id: String) -> void:
 	while not pending.is_empty():
 		var item: TreeItem = pending.pop_back()
 		if String(item.get_metadata(0)) == component_id:
+			var ancestor := item.get_parent()
+			while ancestor != null and ancestor != root:
+				ancestor.collapsed = false
+				ancestor = ancestor.get_parent()
 			item.select(0)
+			_tree.scroll_to_item(item, true)
 			return
 		for child in item.get_children():
 			pending.append(child)

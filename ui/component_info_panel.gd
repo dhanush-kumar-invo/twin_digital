@@ -17,8 +17,10 @@ var _clipboard_writer: Callable
 
 func _ready() -> void:
 	_clipboard_writer = Callable(self, "_write_to_clipboard")
-	custom_minimum_size = Vector2(360, 340)
+	custom_minimum_size = Vector2(400, 300)
 	var layout := VBoxContainer.new()
+	layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(layout)
 	_package_status = Label.new()
 	_package_status.name = "ContentStatusBanner"
@@ -42,17 +44,17 @@ func _ready() -> void:
 	layout.add_child(_copy_id_button)
 	_category = _add_field(layout, "Category")
 	_description = _add_field(layout, "Description")
-	_description.custom_minimum_size.y = 54
+	_description.custom_minimum_size.y = 38
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_approver = _add_field(layout, "Approver")
 	_approval_date = _add_field(layout, "Approval date")
 	_approval_state = Label.new()
-	_approval_state.text = "No component data available"
+	_approval_state.text = "No approved data"
 	_approval_state.add_theme_color_override("font_color", Color(1.0, 0.58, 0.18))
 	_approval_state.add_theme_font_size_override("font_size", 16)
 	layout.add_child(_approval_state)
 	_image = TextureRect.new()
-	_image.custom_minimum_size = Vector2(240, 120)
+	_image.custom_minimum_size = Vector2(240, 0)
 	_image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 	_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	layout.add_child(_image)
@@ -73,6 +75,8 @@ func show_component_data(component_data: Dictionary, package_folder: String) -> 
 	var missing := component_data.is_empty()
 	_component_id.text = String(component_data.get("component_id", component_data.get("id", "")))
 	_node_path.text = String(component_data.get("node_path", ""))
+	_component_id.tooltip_text = _component_id.text
+	_node_path.tooltip_text = _node_path.text
 	_copy_id_button.disabled = _component_id.text.is_empty()
 	_name.text = String(component_data.get("name", ""))
 	_category.text = String(component_data.get("category", ""))
@@ -81,7 +85,7 @@ func show_component_data(component_data: Dictionary, package_folder: String) -> 
 	_approval_date.text = String(component_data.get("approval_date", ""))
 	var description := String(component_data.get("description", "")).strip_edges()
 	var pending := missing or description.is_empty() or description.to_lower() == "pending approval"
-	_approval_state.text = "No component data available" if missing else "No approved data"
+	_approval_state.text = "No approved data"
 	_approval_state.visible = pending
 	_image.texture = null
 	_image.visible = false
@@ -109,7 +113,10 @@ func _add_field(layout: VBoxContainer, label_text: String) -> Label:
 	label.custom_minimum_size.x = 108
 	row.add_child(label)
 	var value := Label.new()
-	value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	value.autowrap_mode = TextServer.AUTOWRAP_OFF
+	value.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	value.custom_minimum_size.y = 20
 	row.add_child(value, true)
 	layout.add_child(row)
 	return value

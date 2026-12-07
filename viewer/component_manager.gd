@@ -6,7 +6,7 @@ signal selection_changed(component_id: String)
 signal isolation_changed(active: bool)
 signal model_bounds_ready(bounds: AABB)
 signal component_info_changed(component_data: Dictionary, package_folder: String)
-signal top_level_assemblies_changed(assemblies: Array)
+signal hideable_assemblies_changed(assemblies: Array)
 signal exterior_visibility_changed(component_ids: Array, hidden: bool)
 signal explode_amount_changed(amount: float)
 signal component_focus_ready(bounds: AABB)
@@ -43,9 +43,9 @@ func _ready() -> void:
 	_highlight_material = StandardMaterial3D.new()
 	_highlight_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_highlight_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_highlight_material.albedo_color = Color(1.0, 0.62, 0.08, 0.42)
+	_highlight_material.albedo_color = Color(0.0, 0.88, 1.0, 0.78)
 	_highlight_material.emission_enabled = true
-	_highlight_material.emission = Color(1.0, 0.4, 0.02)
+	_highlight_material.emission = Color(0.0, 0.95, 1.0)
 
 
 func accept_package(model_root: Node3D, component_records: Array, package_folder: String, focus_groups: Array = []) -> void:
@@ -105,7 +105,7 @@ func accept_package(model_root: Node3D, component_records: Array, package_folder
 	tree_data_changed.emit(get_tree_data())
 	var bounds := _model_bounds(_model_root)
 	model_bounds_ready.emit(bounds)
-	top_level_assemblies_changed.emit(_get_top_level_assemblies())
+	hideable_assemblies_changed.emit(_get_hideable_assemblies())
 	focus_groups_changed.emit(_focus_groups.duplicate(true))
 	component_info_changed.emit({}, _package_folder)
 
@@ -324,7 +324,7 @@ func set_exterior_hidden(component_ids: Array, hidden: bool) -> bool:
 	if hidden:
 		for raw_id in component_ids:
 			var component_id := String(raw_id)
-			if not _components.has(component_id) or not _is_top_level_assembly(component_id):
+			if not _components.has(component_id) or String(_components[component_id].get("kind", "")) != "assembly":
 				continue
 			var node: Node = _component_nodes[component_id]
 			if not node is Node3D:
@@ -362,6 +362,8 @@ func _apply_explode_amount(amount: float) -> void:
 		target_transform.origin += offset * _explode_amount
 		(node as Node3D).global_transform = target_transform
 	explode_amount_changed.emit(_explode_amount)
+	if is_instance_valid(_model_root):
+		model_bounds_ready.emit(_model_bounds(_model_root))
 
 
 func _prepare_assembly_explode_deltas() -> void:
@@ -395,19 +397,12 @@ func _prepare_assembly_explode_deltas() -> void:
 		_assembly_explode_deltas[component_id] = direction.normalized() * distance
 
 
-func _get_top_level_assemblies() -> Array:
+func _get_hideable_assemblies() -> Array:
 	var result: Array = []
 	for component_id in _component_order:
-		if _is_top_level_assembly(component_id):
+		if String(_components[component_id].get("kind", "")) == "assembly" and _component_nodes[component_id] is Node3D:
 			result.append({"id": component_id, "name": String(_components[component_id].get("name", component_id))})
 	return result
-
-
-func _is_top_level_assembly(component_id: String) -> bool:
-	if not _components.has(component_id) or String(_components[component_id].get("kind", "")) != "assembly":
-		return false
-	var parent_id := String(_components[component_id].get("parent_id", ""))
-	return parent_id.is_empty() or not _components.has(parent_id)
 
 
 func _restore_exterior_visibility(emit_change: bool = true) -> void:

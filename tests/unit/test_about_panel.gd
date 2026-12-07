@@ -18,6 +18,8 @@ func test_about_panel_shows_version_attribution_licence_and_content_status() -> 
 	assert_eq(_panel._status.text, "Content status: demo")
 	assert_string_contains(_panel._attribution.text, "Ricy")
 	assert_string_contains(_panel._attribution.text, "Creative Commons Attribution 4.0")
+	assert_eq(_panel._licence.autowrap_mode, TextServer.AUTOWRAP_WORD_SMART)
+	assert_eq(_panel._attribution.autowrap_mode, TextServer.AUTOWRAP_WORD_SMART)
 
 
 func test_about_panel_reports_missing_package_attribution_file() -> void:

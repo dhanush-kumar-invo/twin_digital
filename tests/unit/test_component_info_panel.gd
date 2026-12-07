@@ -47,7 +47,7 @@ func test_missing_component_entry_shows_empty_data_state() -> void:
 	assert_eq(_panel._name.text, "")
 	assert_eq(_panel._description.text, "")
 	assert_true(_panel._approval_state.visible)
-	assert_eq(_panel._approval_state.text, "No component data available")
+	assert_eq(_panel._approval_state.text, "No approved data")
 
 
 func test_package_status_has_a_visible_banner() -> void:
@@ -65,6 +65,10 @@ func test_selection_id_and_node_path_are_visible_and_id_can_be_copied() -> void:
 	}, "")
 	assert_eq(_panel._component_id.text, "cmp-engine")
 	assert_eq(_panel._node_path.text, "Root/EngineNode")
+	assert_eq(_panel._component_id.autowrap_mode, TextServer.AUTOWRAP_OFF)
+	assert_eq(_panel._node_path.autowrap_mode, TextServer.AUTOWRAP_OFF)
+	assert_eq(_panel._component_id.text_overrun_behavior, TextServer.OVERRUN_TRIM_ELLIPSIS)
+	assert_eq(_panel._node_path.text_overrun_behavior, TextServer.OVERRUN_TRIM_ELLIPSIS)
 	assert_false(_panel._copy_id_button.disabled)
 	var copied_ids: Array[String] = []
 	_panel._clipboard_writer = func(value: String) -> void: copied_ids.append(value)

@@ -69,6 +69,23 @@ func test_tree_data_is_nested_and_preserves_structural_kinds() -> void:
 	assert_true(assembly_item.collapsed)
 	assembly_item.collapsed = false
 	assert_false(assembly_item.collapsed)
+	assert_eq(tree._status.text, "Package ready")
+
+
+func test_selected_tree_item_expands_ancestors_and_scrolls_into_visible_rows() -> void:
+	var tree: ComponentTree = TreeScript.new()
+	tree.custom_minimum_size = Vector2(300, 120)
+	add_child_autofree(tree)
+	await get_tree().process_frame
+	tree._tree.custom_minimum_size = Vector2(280, 80)
+	tree.set_tree_data(_manager.get_tree_data())
+	tree.set_selected_component("panel")
+	await get_tree().process_frame
+	var item := _find_tree_item(tree, "panel")
+	assert_not_null(item)
+	assert_false(_find_tree_item(tree, "assembly").collapsed)
+	assert_true(Rect2(Vector2.ZERO, tree._tree.size).intersects(tree._tree.get_item_area_rect(item)))
+	assert_eq(item.get_text(0), "Approved panel")
 
 
 func test_tree_hides_helpers_until_toggled_and_filters_search() -> void:
@@ -111,6 +128,8 @@ func test_selection_highlights_and_clear_restores_original_overlay() -> void:
 	_panel.material_overlay = original
 	_manager.select_component("panel")
 	assert_ne(_panel.material_overlay, original)
+	assert_eq(_manager._highlight_material.albedo_color, Color(0.0, 0.88, 1.0, 0.78), "Selection uses the high-contrast cyan overlay.")
+	assert_eq(_manager._highlight_material.emission, Color(0.0, 0.95, 1.0))
 	var replacement := StandardMaterial3D.new()
 	_panel.material_overlay = replacement
 	_manager.select_component("wheel")
@@ -176,6 +195,30 @@ func test_exterior_toggle_hides_selected_top_level_assembly_and_restores_visibil
 	assert_false(assembly.visible)
 	_manager.reset_visual_state()
 	assert_true(assembly.visible)
+
+
+func test_hide_list_accepts_nested_structural_assemblies_only_when_user_selected() -> void:
+	var candidates := _manager._get_hideable_assemblies()
+	assert_eq(candidates.size(), 2)
+	assert_true(_manager.set_exterior_hidden(["assembly"], true))
+	assert_false((_manager._component_nodes["assembly"] as Node3D).visible)
+	assert_true((_manager._component_nodes["wrapper"] as Node3D).visible)
+	assert_true(_manager._component_nodes["wheel"].visible)
+	assert_true(_manager.set_exterior_hidden(["assembly"], false))
+	assert_true((_manager._component_nodes["assembly"] as Node3D).visible)
+
+
+func test_exploded_bounds_update_camera_and_reset_bounds_to_original() -> void:
+	var camera: ModelCamera = CameraScript.new()
+	_host.add_child(camera)
+	_manager.model_bounds_ready.connect(camera.frame_bounds)
+	_manager.model_bounds_ready.emit(_manager._model_bounds(_model))
+	var initial_distance: float = camera._wanted_distance
+	_manager.set_explode_amount(0.5, false)
+	var exploded_distance: float = camera._wanted_distance
+	assert_gt(exploded_distance, initial_distance, "Camera framing expands to the actual exploded model bounds.")
+	_manager.reset_visual_state()
+	assert_almost_eq(camera._wanted_distance, initial_distance, 0.00001)
 
 
 func test_explode_request_uses_smooth_tween() -> void:

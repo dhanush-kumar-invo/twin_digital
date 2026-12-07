@@ -20,20 +20,23 @@ func _ready() -> void:
 	_slider.min_value = 0.0
 	_slider.max_value = 1.0
 	_slider.step = 0.01
+	_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_slider.value_changed.connect(_on_explode_value_changed)
 	layout.add_child(_slider)
 	_hide_toggle = CheckButton.new()
-	_hide_toggle.text = "Hide selected exterior assemblies"
+	_hide_toggle.text = "Hide selected assembly nodes"
 	_hide_toggle.toggled.connect(_on_hide_toggled)
 	layout.add_child(_hide_toggle)
 	_assemblies = ItemList.new()
 	_assemblies.select_mode = ItemList.SELECT_MULTI
-	_assemblies.custom_minimum_size = Vector2(0, 84)
+	_assemblies.custom_minimum_size = Vector2(0, 140)
+	_assemblies.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_assemblies.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_assemblies.multi_selected.connect(_on_assembly_selection_changed)
 	layout.add_child(_assemblies)
 
 
-func set_top_level_assemblies(assemblies: Array) -> void:
+func set_hideable_assemblies(assemblies: Array) -> void:
 	if _assemblies == null:
 		return
 	_assemblies.clear()

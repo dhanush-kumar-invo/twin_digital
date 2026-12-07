@@ -13,10 +13,11 @@ func test_explode_slider_emits_amount_request() -> void:
 	assert_almost_eq(requested[0], 0.65, 0.01)
 
 
-func test_exterior_control_uses_selected_top_level_ids() -> void:
+func test_exterior_control_uses_only_the_assembly_ids_selected_in_its_list() -> void:
 	var controls: ExteriorControls = ExteriorControlsScript.new()
 	add_child_autofree(controls)
-	controls.set_top_level_assemblies([{"id": "outer-a", "name": "Assembly A"}, {"id": "outer-b", "name": "Assembly B"}])
+	controls.set_hideable_assemblies([{"id": "outer-a", "name": "Assembly A"}, {"id": "outer-b", "name": "Assembly B"}])
+	assert_eq(controls._hide_toggle.text, "Hide selected assembly nodes")
 	var requests: Array = []
 	controls.exterior_visibility_requested.connect(func(ids: Array, hidden: bool) -> void: requests.append({"ids": ids, "hidden": hidden}))
 	controls._assemblies.select(1, false)

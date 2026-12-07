@@ -107,7 +107,7 @@ offset_right = -20.0
 offset_bottom = 620.0
 script = ExtResource("8_lessons")
 
-[node name="AboutPanel" type="PanelContainer" parent="Overlay"]
+[node name="AboutPanel" type="Panel" parent="Overlay"]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -170,7 +170,7 @@ filters = PackedStringArray("*.txt ; Curation export (*.txt)")
 [connection signal="restore_isolation_requested" from="Overlay/ComponentTree" to="ComponentManager" method="restore_isolation"]
 [connection signal="package_ready" from="." to="ComponentManager" method="accept_package"]
 [connection signal="component_info_changed" from="ComponentManager" to="Overlay/ComponentInfoPanel" method="show_component_data"]
-[connection signal="top_level_assemblies_changed" from="ComponentManager" to="Overlay/ExteriorControls" method="set_top_level_assemblies"]
+[connection signal="hideable_assemblies_changed" from="ComponentManager" to="Overlay/ExteriorControls" method="set_hideable_assemblies"]
 [connection signal="exterior_visibility_changed" from="ComponentManager" to="Overlay/ExteriorControls" method="set_exterior_hidden"]
 [connection signal="explode_amount_changed" from="ComponentManager" to="Overlay/ExteriorControls" method="set_explode_amount"]
 [connection signal="exterior_visibility_requested" from="Overlay/ExteriorControls" to="ComponentManager" method="set_exterior_hidden"]
