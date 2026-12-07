@@ -65,7 +65,7 @@ Changed: the measurement runner now starts and waits for the selected executable
 Commands: Godot help confirmed --disable-vsync and --max-fps 0; the Windows per-app preference was set to GpuPreference=2; for NVIDIA and GpuPreference=1; for AMD; pwsh tools/measure_open_car_windowed.ps1; pwsh scripts/run_tests.ps1.
 Result: VERIFIED. Godot startup named NVIDIA GeForce RTX 3060 Laptop GPU and AMD Radeon(TM) Graphics. Both reported VSync mode 0 and Engine max FPS 0. Frame values are in docs/performance.md. TIME_PROCESS discrepancy remains UNKNOWN and marked unreliable. Full suite: 32/32 GUT tests, 1,704 assertions, plus Start transition PASS.
 Evidence: docs/evidence/phase1-settings-and-machine.txt; docs/evidence/phase1-nvidia-run.txt; docs/evidence/phase1-amd-run.txt; docs/evidence/phase1-tests.txt.
-Commit: pending.
+Commit: a43a79f49d04b84f58ce67f40a9c0710616447ae.
 [2026-12-07 02:04:39 +05:30] Phase 1 commit recorded.
 Changed: committed the uncapped OpenGL measurements for both GPUs, measurement harness flags/status output, updated performance documentation and REQ-014 traceability.
 Commands: git add -- <Phase 1 paths>; git commit --only -m "phase 1: record uncapped windowed measurements" -- <Phase 1 paths>; git rev-parse HEAD.
@@ -77,7 +77,7 @@ Changed: added tools/audit_package.gd and tools/package_auditor.gd with readable
 Commands: Godot 4.7.2 headless editor import; Godot GUT command --headless --path . --script res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit; Godot Start transition integration script; CLI audit commands for content/demo-car and content/open-car; optional JSON audit for open-car.
 Result: VERIFIED locally. GUT 39/39 passed, 1,737 assertions; Start transition PASS; both package audits PASS, exit code 0. The demo-car audit reports 344 total triangles; open-car reports 115,107 total triangles. Approver and pending-description findings are warnings, not hard failures. Workflow changes are configured but GitHub execution remains UNVERIFIED because gh is unavailable.
 Evidence: docs/evidence/phase2-tests.txt; docs/evidence/phase2-demo-car-audit.txt; docs/evidence/phase2-open-car-audit.txt; docs/evidence/phase2-open-car-audit-json.txt; docs/evidence/phase2-gut-direct.txt.
-Commit: pending.
+Commit: a43a79f49d04b84f58ce67f40a9c0710616447ae.
 [2026-12-07 02:20:58 +05:30] Phase 2 implementation commit recorded.
 Changed: committed the package auditor, fixture tests, demo-car structural mapping entries, CI package-audit steps, traceability update, and raw Phase 2 evidence.
 Commands: git commit --only -m "phase 2: add content package auditor" -- <Phase 2 paths>; git rev-parse HEAD.
@@ -89,7 +89,7 @@ Changed: components schema and validator now accept optional assembly explode di
 Commands: Godot 4.7.2 headless editor import; GUT command --headless --path . --script res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit; pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 executable>; integration scripts for Start transition and transform restoration; asset auditor CLI for demo-car and open-car; git diff --check.
 Result: VERIFIED locally. GUT 46/46 passed with 1,768 assertions; full test runner exit code 0; Start transition PASS; the headless integration check restored 526 mapped transforms within 0.00001 units (maximum reported axis error 0.000000434); both package audits exited 0. No model files were changed. A physical cutaway plane/shader is not implemented; the tested internal view mechanism is exterior assembly hiding.
 Evidence: docs/evidence/phase3-tests.txt; docs/evidence/phase3-runner.txt; docs/evidence/phase3-transform-restore.txt; docs/evidence/phase3-start.txt; docs/evidence/phase3-demo-car-audit.txt; docs/evidence/phase3-open-car-audit.txt.
-Commit: pending.
+Commit: a43a79f49d04b84f58ce67f40a9c0710616447ae.
 [2026-12-07 02:35:34 +05:30] Phase 3 implementation commit recorded.
 Changed: committed explode metadata validation, reversible animated transforms, exterior visibility controls, docs, tests, and evidence. The commit also includes the already-dirty viewer/package mapping and information-panel foundation required by the integrated project.
 Commands: git commit --only -m "phase 3: add exploded view and exterior controls" -- <Phase 3 paths>; git rev-parse HEAD.
@@ -101,7 +101,7 @@ Changed: added lessons.schema.json and LessonValidator; optional lessons.json is
 Commands: Python structural generation script at .godot/generate_open_car_lessons.py; Godot 4.7.2 headless editor import; GUT command --headless --path . --script res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit; pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 executable>; Python JSON parse check.
 Result: VERIFIED. Final GUT run passed 55/55 tests with 1,796 assertions; the full runner exited 0 and both lesson JSON files parsed. Attempts 1 and 2 failed before fixes: attempt 1 reported an uninferable lessons_path type and a stale queued UI label; attempt 2 rejected the JSON numeric schema version as non-integer. These were corrected and the third run passed. Lesson media paths are validated as safe relative strings but ignored by the player.
 Evidence: docs/evidence/phase4-lessons-generated.txt; docs/evidence/phase4-tests-attempt1.txt; docs/evidence/phase4-tests-attempt2.txt; docs/evidence/phase4-tests-attempt3.txt; docs/evidence/phase4-tests.txt; docs/evidence/phase4-runner.txt.
-Commit: pending.
+Commit: a43a79f49d04b84f58ce67f40a9c0710616447ae.
 [2026-12-07 02:47:55 +05:30] Phase 4 implementation commit recorded.
 Changed: committed the lesson schema, validator, open-car sample lesson package data, lesson library/player UI, camera focus wiring, requirements/traceability updates, and raw test evidence including failed attempts and the passing rerun.
 Commands: git commit --only -m "phase 4: add package lessons and tour player" -- <Phase 4 paths>; git rev-parse HEAD.
@@ -113,7 +113,7 @@ Changed: added 	ools/generate_test_assembly.gd, which authors three named primit
 Commands: Godot reflection script inspected GLTFDocument method signatures; godot --headless --path . --script res://tools/generate_test_assembly.gd; asset audit CLI for content/test-assembly; headless editor import; GUT command --headless --path . --script res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit; pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 executable>; git diff --stat -- core viewer ui scenes.
 Result: VERIFIED. Godot exported the GLB and reported 9 mapped nodes, 3 lessons, 3 assemblies, and 6 parts. The asset audit passed with zero unmapped model nodes, unresolved entries, duplicate IDs, or missing images; audit total was 12,696 triangles. The automated inventory test reports demo-car, open-car, and test-assembly all accepted by the runtime loader and auditor. GUT passed 56/56 tests with 1,807 assertions; the full runner exited 0. The application script/scene diff stat was empty; no application change was made for this package.
 Evidence: docs/evidence/phase5-gltf-api.txt; docs/evidence/phase5-generation-attempt1.txt; docs/evidence/phase5-test-assembly-audit.txt; docs/evidence/phase5-tests.txt; docs/evidence/phase5-runner.txt; docs/evidence/phase5-no-app-diff.txt.
-Commit: pending.
+Commit: a43a79f49d04b84f58ce67f40a9c0710616447ae.
 [2026-12-07 03:09:05 +05:30] Phase 5 implementation commit recorded.
 Changed: committed the generated CC0 test-assembly GLB/package, generator, content inventory test, requirements/traceability/architecture updates, and raw evidence.
 Commands: git commit --only -m "phase 5: add generated test package" -- <Phase 5 paths>; git rev-parse HEAD.
@@ -126,11 +126,12 @@ Changed: added docs/licences.md with repository-supported dependency and asset l
 Commands: `pwsh -NoLogo -NoProfile -File .\scripts\run_tests.ps1 -Godot <Godot 4.7.2 console executable>`; `Select-String -Path $files -Pattern $pattern -CaseSensitive:$false` against the saved runtime script inventory; Godot 4.7.2 GUI `--path C:\dev\vehicle-twin --quit-after 600` with project-scoped APPDATA/LOCALAPPDATA and `Get-NetTCPConnection`/`Get-NetUDPEndpoint` for its PID; `git diff --check`.
 Result: VERIFIED locally. Static scan found no matching network tokens in application scripts. At the recorded process snapshot no TCP connections or UDP endpoints were observed; this does not establish machine-wide network inactivity. GUT passed 56/56 tests with 1,807 assertions; Start transition and 526-transform restoration integration checks passed; runner exit code 0. The exact certificate-store warning text was unavailable, so its cause and association with any request remain UNKNOWN. CI/export remain UNVERIFIED.
 Evidence: docs/evidence/phase6-static-network-scan.txt; docs/evidence/phase6-runtime-script-inventory.txt; docs/evidence/phase6-runtime-network-check.txt; docs/evidence/phase6-runtime.stdout.txt; docs/evidence/phase6-runtime.stderr.txt; docs/evidence/phase6-tests.txt; docs/evidence/phase6-doc-review.txt.
-Commit: pending.
+Commit: a43a79f49d04b84f58ce67f40a9c0710616447ae.
 
 [2026-12-07 11:05:09 +05:30] Review audit completed locally.
 Changed: audited VERIFIED evidence citations; downgraded unsupported offline-acceptance and guide-content claims in STATE.md, retained supported traceability statuses; restored a removed isolation visibility assertion; recorded a scoped AMD 640x360 window measurement; captured test, file inventory and pending-description results.
 Commands: exact commands and output are in docs/evidence/review-*.txt; GUT runner in review-tests.txt; windowed Godot harness command in review-amd-small-window.txt; git Phase 5 and branch-to-main inventory in review-git-and-content-inventory.txt.
 Result: GUT 57/57, 1,809 assertions; Start and transform integration checks passed; AMD Radeon(TM) Graphics confirmed; VSync mode 0; engine max FPS 0; 640x360 sustained; idle average interval 0.656181233595799 ms, orbit 0.676445955086581 ms. One-run-per-size comparison; no push performed.
 Evidence: docs/evidence/review-label-audit.txt; docs/evidence/review-test-diff.txt; docs/evidence/review-tests.txt; docs/evidence/review-amd-small-window.txt; docs/evidence/review-pending-descriptions.txt; docs/evidence/review-git-and-content-inventory.txt.
-Commit: pending.
+Commit: a43a79f49d04b84f58ce67f40a9c0710616447ae.
+

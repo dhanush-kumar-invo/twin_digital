@@ -478,3 +478,169 @@ open-car      1990 Mazda Miata NA                              526             5
 test-assembly Original Primitive Test Assembly                   9               9
 
 
+
+=== Final review commit inventory ===
+COMMAND: git diff --name-status main..HEAD
+FILES CHANGED IN COMMITS SINCE main (after review commit a43a79f49d04b84f58ce67f40a9c0710616447ae):
+M	.github/workflows/ci.yml
+A	CHANGELOG.md
+M	STATE.md
+M	content/components.schema.json
+M	content/demo-car/components.json
+A	content/lessons.schema.json
+M	content/open-car/components.json
+A	content/open-car/lessons.json
+A	content/test-assembly/LICENSE.txt
+A	content/test-assembly/components.json
+A	content/test-assembly/lessons.json
+A	content/test-assembly/model.glb
+A	content/test-assembly/package.json
+M	core/content_package_loader.gd
+M	core/content_package_validator.gd
+A	core/lesson_validator.gd
+A	core/lesson_validator.gd.uid
+M	docs/architecture.md
+M	docs/asset-spec.md
+A	docs/evidence/permission-write-check.txt
+A	docs/evidence/permissions.txt
+A	docs/evidence/phase0-godot-help.txt
+A	docs/evidence/phase0-push.txt
+A	docs/evidence/phase0-start.txt
+A	docs/evidence/phase0-tests.txt
+A	docs/evidence/phase0-workflow-inspection.txt
+A	docs/evidence/phase1-amd-run.txt
+A	docs/evidence/phase1-amd-stderr.txt
+A	docs/evidence/phase1-amd-stdout.txt
+A	docs/evidence/phase1-amd.txt
+A	docs/evidence/phase1-gui-help-stderr.txt
+A	docs/evidence/phase1-gui-help-stdout.txt
+A	docs/evidence/phase1-nvidia-run.txt
+A	docs/evidence/phase1-nvidia-stderr.txt
+A	docs/evidence/phase1-nvidia-stdout.txt
+A	docs/evidence/phase1-nvidia.txt
+A	docs/evidence/phase1-settings-and-machine.txt
+A	docs/evidence/phase1-start.txt
+A	docs/evidence/phase1-tests.txt
+A	docs/evidence/phase2-demo-audit-initial.txt
+A	docs/evidence/phase2-demo-car-audit.txt
+A	docs/evidence/phase2-gut-direct.txt
+A	docs/evidence/phase2-import-and-parse.txt
+A	docs/evidence/phase2-open-car-audit-initial.txt
+A	docs/evidence/phase2-open-car-audit-json.txt
+A	docs/evidence/phase2-open-car-audit.txt
+A	docs/evidence/phase2-start.txt
+A	docs/evidence/phase2-tests.txt
+A	docs/evidence/phase3-demo-car-audit.txt
+A	docs/evidence/phase3-open-car-audit.txt
+A	docs/evidence/phase3-runner.txt
+A	docs/evidence/phase3-start.txt
+A	docs/evidence/phase3-tests-attempt1.txt
+A	docs/evidence/phase3-tests.txt
+A	docs/evidence/phase3-transform-restore.txt
+A	docs/evidence/phase4-lessons-generated.txt
+A	docs/evidence/phase4-runner.txt
+A	docs/evidence/phase4-tests-attempt1.txt
+A	docs/evidence/phase4-tests-attempt2.txt
+A	docs/evidence/phase4-tests-attempt3.txt
+A	docs/evidence/phase4-tests.txt
+A	docs/evidence/phase5-generation-attempt1.txt
+A	docs/evidence/phase5-gltf-api.txt
+A	docs/evidence/phase5-no-app-diff.txt
+A	docs/evidence/phase5-runner.txt
+A	docs/evidence/phase5-test-assembly-audit.txt
+A	docs/evidence/phase5-tests-attempt1.txt
+A	docs/evidence/phase5-tests.txt
+A	docs/evidence/phase6-doc-review.txt
+A	docs/evidence/phase6-runtime-network-check.txt
+A	docs/evidence/phase6-runtime-script-inventory.txt
+A	docs/evidence/phase6-runtime.stderr.txt
+A	docs/evidence/phase6-runtime.stdout.txt
+A	docs/evidence/phase6-static-network-scan.txt
+A	docs/evidence/phase6-tests.txt
+A	docs/evidence/phase7-export-attempt.txt
+A	docs/evidence/phase7-release-check.txt
+A	docs/evidence/phase7-tests.txt
+A	docs/evidence/phase8-doc-review.txt
+A	docs/evidence/phase8-generic-boundary-inspection.txt
+A	docs/evidence/phase8-push.txt
+A	docs/evidence/phase8-tests-and-audits.txt
+A	docs/evidence/review-amd-small-window-attempt1.txt
+A	docs/evidence/review-amd-small-window.txt
+A	docs/evidence/review-certificate-search.txt
+A	docs/evidence/review-git-and-content-inventory.txt
+A	docs/evidence/review-guide-and-pds-labels.txt
+A	docs/evidence/review-label-audit.txt
+A	docs/evidence/review-license-records.txt
+A	docs/evidence/review-pending-descriptions.txt
+A	docs/evidence/review-test-diff.txt
+A	docs/evidence/review-tests.txt
+A	docs/evidence/review-working-tree-inventory.txt
+A	docs/evidence/step0-branch.txt
+A	docs/evidence/step0-docs-read.txt
+A	docs/instructor-guide.md
+A	docs/licences.md
+A	docs/network-audit.md
+A	docs/overnight-brief.md
+A	docs/overnight-log.md
+A	docs/performance.md
+A	docs/portable-release.md
+M	docs/requirements.md
+A	docs/technical-guide.md
+M	docs/traceability.md
+A	docs/user-guide.md
+M	project.godot
+M	scenes/main_menu.tscn
+M	scenes/viewer.tscn
+M	scripts/run_tests.ps1
+A	tests/integration/explode_transform_restore.gd
+A	tests/integration/explode_transform_restore.gd.uid
+A	tests/unit/test_component_info_panel.gd
+A	tests/unit/test_component_info_panel.gd.uid
+M	tests/unit/test_component_manager.gd
+A	tests/unit/test_content_package_inventory.gd
+A	tests/unit/test_content_package_inventory.gd.uid
+M	tests/unit/test_content_package_validator.gd
+A	tests/unit/test_exterior_controls.gd
+A	tests/unit/test_exterior_controls.gd.uid
+A	tests/unit/test_lesson_library.gd
+A	tests/unit/test_lesson_library.gd.uid
+A	tests/unit/test_lesson_validator.gd
+A	tests/unit/test_lesson_validator.gd.uid
+A	tests/unit/test_package_auditor.gd
+A	tests/unit/test_package_auditor.gd.uid
+M	tests/unit/test_project_smoke.gd
+M	tests/unit/test_viewer_package_flow.gd
+A	tools/audit_package.gd
+A	tools/audit_package.gd.uid
+A	tools/generate_test_assembly.gd
+A	tools/generate_test_assembly.gd.uid
+A	tools/measure_open_car_windowed.ps1
+A	tools/measure_package.gd
+A	tools/measure_packages.ps1
+A	tools/measure_small_window_review.ps1
+A	tools/package_auditor.gd
+A	tools/package_auditor.gd.uid
+A	ui/component_info_panel.gd
+A	ui/component_info_panel.gd.uid
+M	ui/component_tree.gd
+A	ui/exterior_controls.gd
+A	ui/exterior_controls.gd.uid
+A	ui/lesson_library.gd
+A	ui/lesson_library.gd.uid
+M	ui/main_menu.gd
+M	viewer/component_manager.gd
+M	viewer/viewer_controller.gd
+
+COMMAND: git status --short
+REMAINING STAGED/UNTRACKED STATUS:
+A  README.md
+ M docs/evidence/review-git-and-content-inventory.txt
+?? docs/evidence/review-amd-small-window-attempt2.txt
+?? tools/measure_package.gd.uid
+?? tools/reclassify_components.gd
+?? tools/reclassify_components.gd.uid
+CLASSIFICATION:
+README.md (staged) — staged README. The saved permissions/branch transcript mentions the path, but no verification result depends on its content; left staged and uncommitted.
+docs/evidence/review-amd-small-window-attempt2.txt — successful 640x360 sampling transcript from before scoping APPDATA/LOCALAPPDATA; final result uses the later scoped run. No committed claim depends on this attempt; left untracked.
+tools/measure_package.gd.uid — generated UID sidecar for the tracked measurement script; no evidence command depends on it; left untracked.
+tools/reclassify_components.gd and tools/reclassify_components.gd.uid — exploratory reclassifier and generated sidecar; no evidence invokes it or depends on it; left untracked.

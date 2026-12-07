@@ -49,11 +49,11 @@ The project is **not finished for customer deployment**. Work is on branch `over
 - Phase 5: `1b49f993ecb9ec143e0580c8a2e39bbe24d340d7`, `02acf90c3d53c8f8e7f9b2d627ae7bd13797b8fb`
 - Phase 6: `e208db49edd8619a4e641d7cfee1a7593e2360cb`, `bc5e8ea76e27b7600376c8a5a2bad11332f3f95d`
 - Phase 7: `d079e148889cd4d925b08c871b3ad4d261db8aef`, `579421cb3ba5273311298f4d46a5fb2ed37ed91a`
-- Phase 8: `8c28ef6838e342602643e67a6fea8185ecce19e2`.
+- Phase 8: `8c28ef6838e342602643e67a6fea8185ecce19e2`; review `a43a79f49d04b84f58ce67f40a9c0710616447ae`.
 
 ## Resume point
 
-- Current phase: Phase 8 (Final review), local tests/audits and traceability rebuild complete; `overnight-build` is pushed. **VERIFIED locally** — `docs/evidence/review-tests.txt`, `docs/evidence/phase8-doc-review.txt`, `docs/evidence/phase8-push.txt`. Commit `8c28ef6838e342602643e67a6fea8185ecce19e2`.
+- Current phase: Phase 8 (Final review) complete locally; review commit `a43a79f49d04b84f58ce67f40a9c0710616447ae` is on `overnight-build`; no push was made during this review. **VERIFIED locally** — `docs/evidence/review-tests.txt`, `docs/evidence/phase8-doc-review.txt`, `docs/evidence/phase8-push.txt`. Prior phase commit `8c28ef6838e342602643e67a6fea8185ecce19e2`; review commit `a43a79f49d04b84f58ce67f40a9c0710616447ae`.
 - Last completed step: all 34 requirement IDs appear in traceability; GUT passed 57/57 with 1,809 assertions; Start and transform restoration checks passed; audits for demo-car, open-car, and test-assembly exited 0. **VERIFIED** — `docs/evidence/review-tests.txt` and `docs/evidence/phase8-doc-review.txt`.
 - Next step: none. The reviewed branch was pushed; GitHub Actions run status remains unobserved. **VERIFIED push** — `docs/evidence/phase8-push.txt`; CI **UNVERIFIED**.
 - Open blockers: the branch CI run remains **UNVERIFIED** because `gh` is not installed. `Performance.TIME_PROCESS` remains **UNKNOWN** and unreliable; see `docs/performance.md`. A direct GUT run reported a temporary output path under the Windows user AppData directory; whether it wrote persistent data there is **UNKNOWN** (see `docs/evidence/phase2-gut-direct.txt`). Future test runs must use the project-scoped APPDATA setup in `scripts/run_tests.ps1`.
@@ -107,3 +107,4 @@ Updated: 2026-12-07
 - AMD window-size comparison: the corrected run forced a 640 × 360 client area for the entire sampling period on AMD Radeon(TM) Graphics, with VSync off and no frame cap. Idle average interval changed from 1.15113489871087 ms in the earlier AMD run to 0.656181233595799 ms; orbit average changed from 1.24694089775561 ms to 0.676445955086581 ms. **VERIFIED observation; single-run comparison only** — `docs/evidence/review-amd-small-window.txt`; the first failed sizing attempt is separately retained as `docs/evidence/review-amd-small-window-attempt1.txt`.
 - Evidence-dependent files committed by this review: `tools/measure_packages.ps1` (referenced by the saved Phase 0 performance record) and `tools/measure_small_window_review.ps1` (the exact runner used for the successful 640 × 360 measurement). README and unrelated generated/reclassification files have no dependent evidence and remain untouched.
 - No feature was added and no push was made during this review.
+
