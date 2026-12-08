@@ -1,0 +1,22 @@
+COMMAND: Get-CimInstance Win32_Processor, Win32_ComputerSystem, Win32_OperatingSystem and Win32_VideoController (separately)
+
+Name                                            NumberOfLogicalProcessors
+----                                            -------------------------
+AMD Ryzen 7 5800H with Radeon Graphics                                 16
+
+
+Manufacturer Model TotalPhysicalMemory
+------------ ----- -------------------
+LENOVO       82JU          14877257728
+
+
+Caption                                   BuildNumber
+-------                                   -----------
+Microsoft Windows 11 Home Single Language 26200
+
+
+Name                               DriverVersion
+----                               -------------
+NVIDIA GeForce RTX 3060 Laptop GPU 31.0.15.4630
+AMD Radeon(TM) Graphics            31.0.12044.3
+

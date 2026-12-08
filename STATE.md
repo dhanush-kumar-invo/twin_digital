@@ -2,7 +2,8 @@
 
 ## Resume point
 
-- Demo night Task 3: VERIFIED all ten real-input moments at both sizes. Semantic hide remains open; seam cause UNKNOWN. Next: Task 4 measurements. Evidence: docs/evidence/demo-night/.
+- Demo night Task 4: VERIFIED 12 windowed benchmark combinations and first interactive model frame. Target acceptance UNVERIFIED. Next: Task 5 export verification. Evidence: docs/evidence/demo-night/.
+
 
 
 

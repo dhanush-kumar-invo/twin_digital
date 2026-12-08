@@ -11,3 +11,6 @@ Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-
 [2026-12-08 11:44:31 +05:30] Task 2 commit 3133089fca40453fb93d349909369d6440538eb6. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
 
 [2026-12-08 11:47:09 +05:30] Task 3. Previous commit 3133089. VERIFIED all ten real-input moments at both sizes. Semantic hide remains open; seam cause UNKNOWN. Next: Task 4 measurements. Commands and results: docs/evidence/demo-night/task-3-tests.txt and task-3-integrity.txt, plus task-specific evidence.
+[2026-12-08 11:47:09 +05:30] Task 3 commit c6f71778946b12e515410e235367ff39cf5e6439. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
+
+[2026-12-08 11:52:52 +05:30] Task 4. Previous commit c6f7177. VERIFIED 12 windowed benchmark combinations and first interactive model frame. Target acceptance UNVERIFIED. Next: Task 5 export verification. Commands and results: docs/evidence/demo-night/task-4-tests.txt and task-4-integrity.txt, plus task-specific evidence.

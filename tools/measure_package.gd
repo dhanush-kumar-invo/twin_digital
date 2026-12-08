@@ -27,7 +27,8 @@ func _measure() -> void:
 		return
 	if windowed:
 		DisplayServer.window_set_title("Vehicle Viewer Performance Measurement")
-		DisplayServer.window_set_size(Vector2i(1600, 900))
+		if not args.has("--keep-resolution"):
+			DisplayServer.window_set_size(Vector2i(1600, 900))
 	var memory_before := OS.get_static_memory_usage()
 	var started := Time.get_ticks_usec()
 	var result: Dictionary = LoaderScript.new().load_package(folder)
@@ -54,6 +55,10 @@ func _measure() -> void:
 	light.rotation_degrees = Vector3(-35, -25, 0)
 	stage.add_child(light)
 	await process_frame
+	var first_draw_ms: Variant = null
+	if windowed:
+		await RenderingServer.frame_post_draw
+		first_draw_ms = float(Time.get_ticks_usec()) / 1000.0
 	RenderingServer.force_draw(false)
 	await process_frame
 	var triangles := _triangle_count(model)
@@ -72,6 +77,8 @@ func _measure() -> void:
 		"package": String(result.manifest.get("name", folder.get_file())),
 		"folder": folder,
 		"load_time_ms": float(load_usec) / 1000.0,
+		"engine_first_model_frame_ms": first_draw_ms,
+		"viewport_size": str(root.get_visible_rect().size),
 		"triangles": triangles,
 		"draw_calls": draw_calls,
 		"primitives": primitives,

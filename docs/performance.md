@@ -70,3 +70,24 @@ Observed average frame intervals were lower in the 640 × 360 review run during 
 - The Windows graphics preference selected each adapter as confirmed by Godot's own startup output. Preference values were temporary and removed after each run.
 - The process-memory counters are Godot allocator values only. Whole-process RSS/private bytes were not measured.
 - The `TIME_PROCESS` monitor remains unresolved and unreliable as described above.
+
+## Demo night 1920×1080 measurements
+
+VERIFIED on the development laptop using the project’s Compatibility renderer. [Machine inventory](evidence/demo-night/machine.txt). The Windows per-app preference selected each adapter and was restored afterward. Raw startup lines identify the GPU. Each row links the complete 10-second idle and orbit results, including draw calls, primitives and Godot allocator memory. Whole-process memory is unavailable from these counters. VSync-on timing is display-paced. VSync-off timing measures uncapped engine intervals and does not imply the display shows each frame.
+
+| Run | Load ms | Idle avg / p95 / max ms | Orbit avg / p95 / max ms |
+|---|---:|---:|---:|
+| [demo-car-amd-off](evidence/demo-night/perf-demo-car-amd-off.txt) | 3.454 | 1.13157139624349 / 1.621 / 2.662 | 1.1558650023116 / 1.638 / 3.803 |
+| [demo-car-amd-on](evidence/demo-night/perf-demo-car-amd-on.txt) | 3.314 | 6.05694185342217 / 6.343 / 7.976 | 6.05993519079345 / 6.321 / 7.014 |
+| [demo-car-nvidia-off](evidence/demo-night/perf-demo-car-nvidia-off.txt) | 3.634 | 1.37110680010968 / 1.68 / 6.327 | 1.351050391786 / 1.59 / 5.886 |
+| [demo-car-nvidia-on](evidence/demo-night/perf-demo-car-nvidia-on.txt) | 3.302 | 6.057 / 6.276 / 10.189 | 6.05994367050275 / 6.268 / 8.848 |
+| [open-car-amd-off](evidence/demo-night/perf-open-car-amd-off.txt) | 1488.798 | 1.57316860648002 / 2.251 / 4.629 | 1.62495532087734 / 2.278 / 4.102 |
+| [open-car-amd-on](evidence/demo-night/perf-open-car-amd-on.txt) | 1455.387 | 6.05533595641646 / 6.339 / 7.553 | 6.06004239854633 / 6.334 / 7.194 |
+| [open-car-nvidia-off](evidence/demo-night/perf-open-car-nvidia-off.txt) | 1426.837 | 1.68242042395692 / 2.158 / 18.174 | 1.67898304231028 / 2.178 / 6.322 |
+| [open-car-nvidia-on](evidence/demo-night/perf-open-car-nvidia-on.txt) | 1480.039 | 6.06714008489994 / 6.276 / 30.554 | 6.05990672319806 / 6.266 / 9.354 |
+| [test-assembly-amd-off](evidence/demo-night/perf-test-assembly-amd-off.txt) | 6.345 | 1.25018577322166 / 1.936 / 20.264 | 1.2185439259169 / 1.803 / 6.202 |
+| [test-assembly-amd-on](evidence/demo-night/perf-test-assembly-amd-on.txt) | 5.969 | 6.0567627118644 / 6.396 / 7.262 | 5.77703290993071 / 6.443 / 19.816 |
+| [test-assembly-nvidia-off](evidence/demo-night/perf-test-assembly-nvidia-off.txt) | 6.041 | 1.61467516951889 / 2.534 / 7.059 | 1.54074996148513 / 2.133 / 18.494 |
+| [test-assembly-nvidia-on](evidence/demo-night/perf-test-assembly-nvidia-on.txt) | 6.302 | 6.05543220338983 / 6.282 / 6.816 | 6.07471281117182 / 6.436 / 30.718 |
+
+VERIFIED: open-car load times in the matrix were below three seconds. A separate probe sends an Experience click as soon as the menu renders and samples the first frame after the Miata is loaded. The clock is Godot’s engine-start clock, and the probe does not measure human reaction time. [First interactive model frame](evidence/demo-night/first-interactive-frame.txt). Target hardware acceptance remains UNVERIFIED.
