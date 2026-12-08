@@ -1,0 +1,37 @@
+COMMAND: Get-ItemProperty HKLM:/SOFTWARE/Khronos/OpenXR/1 -Name ActiveRuntime
+ActiveRuntime absent at standard 64-bit key
+COMMAND: Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion,CurrentHorizontalResolution,CurrentVerticalResolution,CurrentRefreshRate
+
+Name                        : NVIDIA GeForce RTX 3060 Laptop GPU
+DriverVersion               : 31.0.15.4630
+CurrentHorizontalResolution : 
+CurrentVerticalResolution   : 
+CurrentRefreshRate          : 
+
+Name                        : AMD Radeon(TM) Graphics
+DriverVersion               : 31.0.12044.3
+CurrentHorizontalResolution : 2560
+CurrentVerticalResolution   : 1440
+CurrentRefreshRate          : 165
+
+
+COMMAND: [Windows.Forms.Screen]::AllScreens (after loading System.Windows.Forms)
+
+DeviceName  : \\.\DISPLAY1
+Primary     : True
+Bounds      : {X=0,Y=0,Width=1707,Height=960}
+WorkingArea : {X=0,Y=0,Width=1707,Height=912}
+
+
+COMMAND: Test-Path for Meta Horizon Link and legacy Oculus client paths
+C:\Program Files\Meta Horizon\Support\oculus-client\OculusClient.exe EXISTS=False
+C:\Program Files\Oculus\Support\oculus-client\OculusClient.exe EXISTS=False
+C:\Program Files\Meta Horizon Link\Support\oculus-client\OculusClient.exe EXISTS=False
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --version
+4.7.2.stable.official.ed1daf0bf
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --help | Select-String 'xr-mode|rendering-method|user arguments'
+
+  --rendering-method <renderer>     R  Renderer name. Requires driver support.
+  --xr-mode <mode>                  R  Select XR (Extended Reality) mode ["default", "off", "on"].
+
+

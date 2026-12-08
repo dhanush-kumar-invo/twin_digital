@@ -22,6 +22,8 @@
 
 ## Resume point
 
+- VR spike: VERIFIED locally, 112/112 GUT tests and 2,227 assertions, two integration scripts, windowed desktop fallback, and headless open-car scene load. See docs/evidence/vr-spike-tests.txt, vr-spike-fallback.txt, vr-spike-scene.txt and vr-spike-integrity.txt. BLOCKED here on an active PC OpenXR runtime. Quest Link session, tracking, stereo, trigger bindings, panel readability and comfort are UNVERIFIED. Use docs/vr-test-script.md for the headset check.
+
 - Demo review: VERIFIED locally, 107/107 GUT tests, 2,213 assertions and both integration scripts. The integrity guard recorded 107 tests and 402 assertion call sites. The stage probe measured 4,611.508 ms to the first rendered model frame. See docs/evidence/demo-night/review-tests.txt, review-integrity.txt and review-startup.txt. Course scope and recording validation remain open.
 
 - Demo night Task 8: VERIFIED suite, integrity, three package audits and requirement coverage. PARTIAL overall; approved maintenance content and semantic labels remain outstanding. Final push VERIFIED at e4e0dfe; draft PR #4 and run #28 passed. See docs/evidence/demo-night/task-8-push.txt and final-ci.txt. Resume with the human content handoff. Evidence: docs/evidence/demo-night/.

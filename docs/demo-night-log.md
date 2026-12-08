@@ -34,3 +34,5 @@ Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-
 [2026-12-08 12:03:55 +05:30] Task 8 final push and CI VERIFIED for e4e0dfe. Commands: git push origin HEAD:refs/heads/demo-build and gh pr checks 4. Outputs: docs/evidence/demo-night/task-8-push.txt and final-ci.txt. Draft PR remains open.
 
 [2026-12-08 12:20:29 +05:30] Demo review. VERIFIED locally: 107 GUT tests, both integration scripts, integrity guard and startup stage probe. Commands and raw output: docs/evidence/demo-night/review-tests.txt, review-integrity.txt and review-startup.txt. Claims changes and recorder preflight are in the same folder. No course scope selected. Next: branch push and PR #4 checks.
+
+[2026-12-08 17:49:36 +05:30] VR spike commit b85e437. VERIFIED: Godot suite 112/112, 2,227 assertions, both integration scripts and the integrity guard. Windowed Compatibility rejected unavailable XR and returned to desktop with exit 0. Commands and outputs: docs/evidence/vr-spike-tests.txt, vr-spike-integrity.txt, vr-spike-fallback.txt and vr-spike-scene.txt. Headset UNVERIFIED.
