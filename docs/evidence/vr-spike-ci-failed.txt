@@ -1,0 +1,857 @@
+COMMAND: gh run view 48058494573 --log-failed
+verify	Run GUT tests	﻿2026-12-08T12:20:24.7812325Z ##[group]Run ./scripts/run_tests.ps1 -Godot $env:GODOT_CONSOLE
+verify	Run GUT tests	2026-12-08T12:20:24.7812783Z ^[[36;1m./scripts/run_tests.ps1 -Godot $env:GODOT_CONSOLE^[[0m
+verify	Run GUT tests	2026-12-08T12:20:24.7867561Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+verify	Run GUT tests	2026-12-08T12:20:24.7867838Z env:
+verify	Run GUT tests	2026-12-08T12:20:24.7868004Z   GODOT: C:\Users\runneradmin\bin\godot
+verify	Run GUT tests	2026-12-08T12:20:24.7868228Z   GODOT4: C:\Users\runneradmin\bin\godot
+verify	Run GUT tests	2026-12-08T12:20:24.7868836Z   GODOT_CONSOLE: C:\Users\runneradmin\godot\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe
+verify	Run GUT tests	2026-12-08T12:20:24.7869284Z ##[endgroup]
+verify	Run GUT tests	2026-12-08T12:20:25.3171158Z Prepared GUT from the pinned vendor/Gut submodule.
+verify	Run GUT tests	2026-12-08T12:20:25.4357421Z Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+verify	Run GUT tests	2026-12-08T12:20:25.4620518Z 
+verify	Run GUT tests	2026-12-08T12:20:33.4511203Z [   0% ] ^[[90m^[[1mfirst_scan_filesystem^[[22m | Started Project initialization (5 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:33.4512098Z [   0% ] ^[[90m^[[1mfirst_scan_filesystem^[[22m | Scanning file structure...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:33.4590000Z [  16% ] ^[[90m^[[1mfirst_scan_filesystem^[[22m | Loading global class names...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:33.5072450Z [  33% ] ^[[90m^[[1mfirst_scan_filesystem^[[22m | Verifying GDExtensions...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:33.5073293Z [  50% ] ^[[90m^[[1mfirst_scan_filesystem^[[22m | Creating autoload scripts...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:33.5073950Z [  66% ] ^[[90m^[[1mfirst_scan_filesystem^[[22m | Initializing plugins...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:33.5074698Z [  83% ] ^[[90m^[[1mfirst_scan_filesystem^[[22m | Starting file scan...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:33.5075220Z ^[[92m[ DONE ]^[[39m ^[[1mfirst_scan_filesystem^[[22m
+verify	Run GUT tests	2026-12-08T12:20:33.5075607Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1909092Z [   0% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | Started Registering global classes... (153 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1909862Z [   0% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1910306Z [   0% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1910765Z [   1% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1911193Z [   1% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1911614Z [   2% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1912010Z [   3% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1912415Z [   3% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1912863Z [   4% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1913238Z [   5% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1913669Z [   5% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1914430Z [   6% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1914861Z [   7% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1915271Z [   7% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1915770Z [   8% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1916215Z [   9% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1916592Z [   9% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1917018Z [  10% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1917408Z [  11% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1917808Z [  11% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1918191Z [  12% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1918552Z [  12% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1918921Z [  13% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1919342Z [  14% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1919818Z [  14% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1920244Z [  15% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1922576Z [  16% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1923061Z [  16% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1923480Z [  17% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1923896Z [  18% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1924337Z [  18% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1924724Z [  19% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1925087Z [  20% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1925596Z [  20% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1926015Z [  21% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1926405Z [  22% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1926832Z [  22% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1927204Z [  23% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1927648Z [  24% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1928067Z [  24% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1928618Z [  25% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutErrorTracker^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1929169Z [  25% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1929593Z [  26% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1930045Z [  27% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutMain^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1930449Z [  27% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1930852Z [  28% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1931255Z [  29% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1931721Z [  29% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutConstants^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1932211Z [  30% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1932644Z [  31% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1933053Z [  31% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1933425Z [  32% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1933779Z [  33% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1952799Z [  33% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutTrackedError^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1954088Z [  34% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1955162Z [  35% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutHookScript^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1955969Z [  35% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1957287Z [  36% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutInputFactory^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1958070Z [  37% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutInputSender^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1958621Z [  37% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1959084Z [  38% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1959513Z [  38% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1959977Z [  39% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1960406Z [  40% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1960824Z [  40% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1961244Z [  41% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1961674Z [  42% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1962065Z [  42% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1962536Z [  43% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1962967Z [  44% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1963381Z [  44% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1963774Z [  45% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1965000Z [  46% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1965573Z [  46% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutStringUtils^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1966087Z [  47% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1966509Z [  48% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1966957Z [  48% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1967398Z [  49% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1967845Z [  50% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutTest^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1968357Z [  50% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1968763Z [  51% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1969144Z [  51% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1969571Z [  52% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1970054Z [  53% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | GutUtils^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1970541Z [  53% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1970947Z [  54% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1971327Z [  55% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1971783Z [  55% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ContentPackageLoader^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1972417Z [  56% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ContentPackageValidator^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1973027Z [  57% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | CurationExport^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1973573Z [  57% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | LessonValidator^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1974100Z [  58% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | PackageSmokeTest^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1974588Z [  59% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1975090Z [  59% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1975619Z [  60% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1976058Z [  61% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1976491Z [  61% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1976882Z [  62% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1977187Z [  62% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1977463Z [  63% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1977724Z [  64% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1977983Z [  64% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1978760Z [  65% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1979029Z [  66% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1979289Z [  66% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1979554Z [  67% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1979816Z [  68% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1980080Z [  68% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1980342Z [  69% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1980600Z [  70% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1980869Z [  70% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1981137Z [  71% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1981395Z [  72% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1981656Z [  72% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1981917Z [  73% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1982185Z [  74% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1982453Z [  74% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1982806Z [  75% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1983073Z [  75% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1983342Z [  76% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1983607Z [  77% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1983947Z [  77% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ComponentCurationImporter^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1984292Z [  78% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1984637Z [  79% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | EngineBayExportApplier^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1984971Z [  79% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1985232Z [  80% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1985709Z [  81% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1986025Z [  81% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1986303Z [  82% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1986649Z [  83% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1986916Z [  83% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1987176Z [  84% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1987504Z [  85% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ContentPackageAuditor^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1987839Z [  85% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1988129Z [  86% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1988419Z [  87% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1988689Z [  87% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1988956Z [  88% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1989217Z [  88% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1989518Z [  89% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | AboutPanel^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1989875Z [  90% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ComponentInfoPanel^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1990244Z [  90% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ComponentTree^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1990644Z [  91% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | CurationHelperPanel^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1991007Z [  92% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ExteriorControls^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1991363Z [  92% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | LessonLibrary^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1991701Z [  93% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1992075Z [  94% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1992347Z [  94% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1992617Z [  95% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1992878Z [  96% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1993193Z [  96% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ComponentManager^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1993543Z [  97% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ModelCamera^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1993877Z [  98% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1994143Z [  98% ] ^[[90m^[[1mupdate_scripts_classes^[[22m | ^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1994425Z ^[[92m[ DONE ]^[[39m ^[[1mupdate_scripts_classes^[[22m
+verify	Run GUT tests	2026-12-08T12:20:34.1994660Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.1996161Z [   0% ] ^[[90m^[[1m_update_scan_actions^[[22m | Started Scanning actions... (94 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2001222Z [   0% ] ^[[90m^[[1m_update_scan_actions^[[22m | AnonymousPro-Bold.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2005525Z [   1% ] ^[[90m^[[1m_update_scan_actions^[[22m | AnonymousPro-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2009835Z [   2% ] ^[[90m^[[1m_update_scan_actions^[[22m | AnonymousPro-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2013880Z [   3% ] ^[[90m^[[1m_update_scan_actions^[[22m | AnonymousPro-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2018479Z [   4% ] ^[[90m^[[1m_update_scan_actions^[[22m | CourierPrime-Bold.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2022447Z [   5% ] ^[[90m^[[1m_update_scan_actions^[[22m | CourierPrime-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2026803Z [   6% ] ^[[90m^[[1m_update_scan_actions^[[22m | CourierPrime-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2031288Z [   7% ] ^[[90m^[[1m_update_scan_actions^[[22m | CourierPrime-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2036204Z [   8% ] ^[[90m^[[1m_update_scan_actions^[[22m | LobsterTwo-Bold.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2040270Z [   9% ] ^[[90m^[[1m_update_scan_actions^[[22m | LobsterTwo-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2044192Z [  10% ] ^[[90m^[[1m_update_scan_actions^[[22m | LobsterTwo-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2048509Z [  11% ] ^[[90m^[[1m_update_scan_actions^[[22m | LobsterTwo-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2052631Z [  12% ] ^[[90m^[[1m_update_scan_actions^[[22m | arrow.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2057859Z [  13% ] ^[[90m^[[1m_update_scan_actions^[[22m | play.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2061984Z [  14% ] ^[[90m^[[1m_update_scan_actions^[[22m | eyey.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2066359Z [  15% ] ^[[90m^[[1m_update_scan_actions^[[22m | Folder.svg^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2070449Z [  16% ] ^[[90m^[[1m_update_scan_actions^[[22m | green.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2074621Z [  17% ] ^[[90m^[[1m_update_scan_actions^[[22m | GutIconV2_base.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2079054Z [  18% ] ^[[90m^[[1m_update_scan_actions^[[22m | GutIconV2_no_shine.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2083127Z [  20% ] ^[[90m^[[1m_update_scan_actions^[[22m | HSplitContainer.svg^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2087704Z [  21% ] ^[[90m^[[1m_update_scan_actions^[[22m | red.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2091757Z [  22% ] ^[[90m^[[1m_update_scan_actions^[[22m | Script.svg^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2095964Z [  23% ] ^[[90m^[[1m_update_scan_actions^[[22m | VSplitContainer.svg^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2100052Z [  24% ] ^[[90m^[[1m_update_scan_actions^[[22m | yellow.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2103519Z [  25% ] ^[[90m^[[1m_update_scan_actions^[[22m | icon.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2107613Z [  26% ] ^[[90m^[[1m_update_scan_actions^[[22m | source_code_pro.fnt^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2108658Z [  27% ] ^[[90m^[[1m_update_scan_actions^[[22m | model.glb^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2112244Z [  28% ] ^[[90m^[[1m_update_scan_actions^[[22m | course_script.csv^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2115944Z [  29% ] ^[[90m^[[1m_update_scan_actions^[[22m | curation.csv^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2116949Z [  30% ] ^[[90m^[[1m_update_scan_actions^[[22m | model.glb^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2120497Z [  31% ] ^[[90m^[[1m_update_scan_actions^[[22m | tutorial_script.csv^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2121572Z [  32% ] ^[[90m^[[1m_update_scan_actions^[[22m | model.glb^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2122608Z [  33% ] ^[[90m^[[1m_update_scan_actions^[[22m | release-experience.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2123454Z [  34% ] ^[[90m^[[1m_update_scan_actions^[[22m | review-1366x768.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2124229Z [  35% ] ^[[90m^[[1m_update_scan_actions^[[22m | review-1920x1080.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2125179Z [  36% ] ^[[90m^[[1m_update_scan_actions^[[22m | 01-main-menu.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2126245Z [  37% ] ^[[90m^[[1m_update_scan_actions^[[22m | 02-package-loaded-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2127087Z [  38% ] ^[[90m^[[1m_update_scan_actions^[[22m | 03-component-selected-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2127956Z [  40% ] ^[[90m^[[1m_update_scan_actions^[[22m | 04-hide-exterior-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2128897Z [  41% ] ^[[90m^[[1m_update_scan_actions^[[22m | 06-exploded-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2129691Z [  42% ] ^[[90m^[[1m_update_scan_actions^[[22m | 07-lesson-library-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2130592Z [  43% ] ^[[90m^[[1m_update_scan_actions^[[22m | 08-lesson-step-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2131577Z [  44% ] ^[[90m^[[1m_update_scan_actions^[[22m | 09-about-screen-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2132526Z [  45% ] ^[[90m^[[1m_update_scan_actions^[[22m | 10-test-assembly-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2133567Z [  46% ] ^[[90m^[[1m_update_scan_actions^[[22m | 11-demo-car-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2134311Z [  47% ] ^[[90m^[[1m_update_scan_actions^[[22m | 01-main-menu.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2135194Z [  48% ] ^[[90m^[[1m_update_scan_actions^[[22m | 02-package-loaded-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2136205Z [  49% ] ^[[90m^[[1m_update_scan_actions^[[22m | 03-component-selected-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2137155Z [  50% ] ^[[90m^[[1m_update_scan_actions^[[22m | 04-hide-exterior-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2137874Z [  51% ] ^[[90m^[[1m_update_scan_actions^[[22m | 06-exploded-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2138746Z [  52% ] ^[[90m^[[1m_update_scan_actions^[[22m | 07-lesson-library-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2139488Z [  53% ] ^[[90m^[[1m_update_scan_actions^[[22m | 08-lesson-step-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2140353Z [  54% ] ^[[90m^[[1m_update_scan_actions^[[22m | 09-about-screen-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2141086Z [  55% ] ^[[90m^[[1m_update_scan_actions^[[22m | 10-test-assembly-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2141920Z [  56% ] ^[[90m^[[1m_update_scan_actions^[[22m | 11-demo-car-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2142708Z [  57% ] ^[[90m^[[1m_update_scan_actions^[[22m | 01-main-menu.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2143589Z [  58% ] ^[[90m^[[1m_update_scan_actions^[[22m | 02-open-car-default.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2144302Z [  60% ] ^[[90m^[[1m_update_scan_actions^[[22m | 03-component-selected.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2145129Z [  61% ] ^[[90m^[[1m_update_scan_actions^[[22m | 04-hide-exterior.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2146306Z [  62% ] ^[[90m^[[1m_update_scan_actions^[[22m | 06-exploded.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2147076Z [  63% ] ^[[90m^[[1m_update_scan_actions^[[22m | 07-lesson-library.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2147892Z [  64% ] ^[[90m^[[1m_update_scan_actions^[[22m | 08-lesson-step.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2148682Z [  65% ] ^[[90m^[[1m_update_scan_actions^[[22m | 09-about-screen.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2149573Z [  66% ] ^[[90m^[[1m_update_scan_actions^[[22m | 10-test-assembly.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2150255Z [  67% ] ^[[90m^[[1m_update_scan_actions^[[22m | 11-demo-car.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2151220Z [  68% ] ^[[90m^[[1m_update_scan_actions^[[22m | 01-about-button-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2151988Z [  69% ] ^[[90m^[[1m_update_scan_actions^[[22m | 02-package-loaded-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2152858Z [  70% ] ^[[90m^[[1m_update_scan_actions^[[22m | 03-component-selected-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2153753Z [  71% ] ^[[90m^[[1m_update_scan_actions^[[22m | 04-lesson-library-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2154610Z [  72% ] ^[[90m^[[1m_update_scan_actions^[[22m | 05-lesson-step-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2155792Z [  73% ] ^[[90m^[[1m_update_scan_actions^[[22m | 06-about-overlay-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2156338Z [  74% ] ^[[90m^[[1m_update_scan_actions^[[22m | 07-exploded-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2157376Z [  75% ] ^[[90m^[[1m_update_scan_actions^[[22m | 08-hide-selection-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2158056Z [  76% ] ^[[90m^[[1m_update_scan_actions^[[22m | 01-about-button-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2159092Z [  77% ] ^[[90m^[[1m_update_scan_actions^[[22m | 02-package-loaded-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2159914Z [  78% ] ^[[90m^[[1m_update_scan_actions^[[22m | 03-component-selected-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2161175Z [  80% ] ^[[90m^[[1m_update_scan_actions^[[22m | 04-lesson-library-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2161991Z [  81% ] ^[[90m^[[1m_update_scan_actions^[[22m | 05-lesson-step-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2163276Z [  82% ] ^[[90m^[[1m_update_scan_actions^[[22m | 06-about-overlay-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2164154Z [  83% ] ^[[90m^[[1m_update_scan_actions^[[22m | 07-exploded-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2165694Z [  84% ] ^[[90m^[[1m_update_scan_actions^[[22m | 08-hide-selection-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2166353Z [  85% ] ^[[90m^[[1m_update_scan_actions^[[22m | 02-package-loaded-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2167443Z [  86% ] ^[[90m^[[1m_update_scan_actions^[[22m | 03-component-selected-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2167957Z [  87% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata.glb^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2172227Z [  88% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_0.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2176027Z [  89% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_1.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2179631Z [  90% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_2.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2183064Z [  91% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_3.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2186952Z [  92% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_4.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2190450Z [  93% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_5.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2193870Z [  94% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_6.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2197870Z [  95% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_7.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2201313Z [  96% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_8.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2204701Z [  97% ] ^[[90m^[[1m_update_scan_actions^[[22m | miata_9.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2205006Z ^[[92m[ DONE ]^[[39m ^[[1m_update_scan_actions^[[22m
+verify	Run GUT tests	2026-12-08T12:20:34.2205396Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2207272Z [   0% ] ^[[90m^[[1mreimport^[[22m | Started (Re)Importing Assets (91 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2208261Z [   0% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2213180Z [   1% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2219993Z [   2% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2223684Z [   3% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2227216Z [   4% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2230239Z [   5% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2233231Z [   6% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2236663Z [   7% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2239757Z [   8% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2242712Z [   9% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2245991Z [  10% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2249211Z [  11% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2252404Z [  13% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2256088Z [  14% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2258927Z [  15% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2261933Z [  16% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2264894Z [  17% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2268365Z [  18% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2271378Z [  19% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2274483Z [  20% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2277861Z [  21% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2280874Z [  22% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2283794Z [  23% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2287475Z [  25% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2290474Z [  26% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2293305Z [  27% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2296620Z [  28% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2298654Z [  29% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2300389Z [  30% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2302085Z [  31% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2304225Z [  32% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2306750Z [  33% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2309061Z [  34% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2311149Z [  35% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2313213Z [  36% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2315212Z [  38% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2317633Z [  39% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2319679Z [  40% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2321665Z [  41% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2323625Z [  42% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2325843Z [  43% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2328066Z [  44% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2330105Z [  45% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2332052Z [  46% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2334034Z [  47% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2336541Z [  48% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2338626Z [  50% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2340590Z [  51% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2342595Z [  52% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2344589Z [  53% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2347198Z [  54% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2349208Z [  55% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2351213Z [  56% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2353046Z [  57% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2354939Z [  58% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2357444Z [  59% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2359350Z [  60% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2361159Z [  61% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2362951Z [  63% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2364768Z [  64% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2366984Z [  65% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2368878Z [  66% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2370726Z [  67% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2372645Z [  68% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2374646Z [  69% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2376927Z [  70% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2378806Z [  71% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2380655Z [  72% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2382512Z [  73% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2384341Z [  75% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2386606Z [  76% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2388559Z [  77% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2390408Z [  78% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2392308Z [  79% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2394180Z [  80% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2396396Z [  81% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2398437Z [  82% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2400359Z [  83% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2402249Z [  84% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2404082Z [  85% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2406215Z [  86% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2408068Z [  88% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2410929Z [  89% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2413735Z [  90% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2417014Z [  91% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2419821Z [  92% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2422541Z [  93% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2425272Z [  94% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2428555Z [  95% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2431308Z [  96% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2434059Z [  97% ] ^[[90m^[[1mreimport^[[22m | Preparing files to reimport...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2437556Z [   0% ] ^[[90m^[[1mreimport^[[22m | Executing pre-reimport operations...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2579149Z [   0% ] ^[[90m^[[1mreimport^[[22m | source_code_pro.fnt^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2640579Z [   1% ] ^[[90m^[[1mreimport^[[22m | source_code_pro.fnt^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2729696Z [   2% ] ^[[90m^[[1mreimport^[[22m | LobsterTwo-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2748917Z [   3% ] ^[[90m^[[1mreimport^[[22m | LobsterTwo-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2771222Z [   4% ] ^[[90m^[[1mreimport^[[22m | LobsterTwo-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2821314Z [   5% ] ^[[90m^[[1mreimport^[[22m | LobsterTwo-Bold.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2829786Z [   6% ] ^[[90m^[[1mreimport^[[22m | CourierPrime-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2835605Z [   7% ] ^[[90m^[[1mreimport^[[22m | CourierPrime-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2897242Z [   8% ] ^[[90m^[[1mreimport^[[22m | CourierPrime-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2903581Z [   9% ] ^[[90m^[[1mreimport^[[22m | CourierPrime-Bold.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2932874Z [  10% ] ^[[90m^[[1mreimport^[[22m | AnonymousPro-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2975746Z [  11% ] ^[[90m^[[1mreimport^[[22m | AnonymousPro-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2976384Z [  13% ] ^[[90m^[[1mreimport^[[22m | AnonymousPro-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.2988143Z [  14% ] ^[[90m^[[1mreimport^[[22m | source_code_pro.fnt^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.3644185Z [  15% ] ^[[90m^[[1mreimport^[[22m | LobsterTwo-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.4283284Z [  16% ] ^[[90m^[[1mreimport^[[22m | LobsterTwo-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.6873368Z [  17% ] ^[[90m^[[1mreimport^[[22m | LobsterTwo-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.7463491Z [  18% ] ^[[90m^[[1mreimport^[[22m | LobsterTwo-Bold.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:34.8153034Z [  19% ] ^[[90m^[[1mreimport^[[22m | CourierPrime-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.0664679Z [  20% ] ^[[90m^[[1mreimport^[[22m | CourierPrime-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.1338973Z [  21% ] ^[[90m^[[1mreimport^[[22m | CourierPrime-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.1938990Z [  22% ] ^[[90m^[[1mreimport^[[22m | CourierPrime-Bold.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.2074541Z [  23% ] ^[[90m^[[1mreimport^[[22m | AnonymousPro-Regular.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.2574761Z [  25% ] ^[[90m^[[1mreimport^[[22m | AnonymousPro-Italic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.5682743Z [  26% ] ^[[90m^[[1mreimport^[[22m | AnonymousPro-BoldItalic.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.5955111Z [  27% ] ^[[90m^[[1mreimport^[[22m | AnonymousPro-Bold.ttf^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.6382188Z [  28% ] ^[[90m^[[1mreimport^[[22m | 01-about-button-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:35.9537504Z [  29% ] ^[[90m^[[1mreimport^[[22m | 08-hide-selection-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.0044379Z [  30% ] ^[[90m^[[1mreimport^[[22m | 07-exploded-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.0367421Z [  31% ] ^[[90m^[[1mreimport^[[22m | 06-about-overlay-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.0913201Z [  32% ] ^[[90m^[[1mreimport^[[22m | 05-lesson-step-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.1123710Z [  33% ] ^[[90m^[[1mreimport^[[22m | 04-lesson-library-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.2607850Z [  34% ] ^[[90m^[[1mreimport^[[22m | 03-component-selected-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.3247526Z [  35% ] ^[[90m^[[1mreimport^[[22m | 02-package-loaded-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.3377093Z [  36% ] ^[[90m^[[1mreimport^[[22m | 01-about-button-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.3504811Z [  38% ] ^[[90m^[[1mreimport^[[22m | 11-demo-car.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.3544281Z [  39% ] ^[[90m^[[1mreimport^[[22m | 10-test-assembly.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.3700206Z [  40% ] ^[[90m^[[1mreimport^[[22m | 09-about-screen.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.3769997Z [  41% ] ^[[90m^[[1mreimport^[[22m | 08-lesson-step.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.3811673Z [  42% ] ^[[90m^[[1mreimport^[[22m | 07-lesson-library.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.3895223Z [  43% ] ^[[90m^[[1mreimport^[[22m | 06-exploded.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.6811290Z [  44% ] ^[[90m^[[1mreimport^[[22m | 04-hide-exterior.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.7970991Z [  45% ] ^[[90m^[[1mreimport^[[22m | 03-component-selected.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:36.8739394Z [  46% ] ^[[90m^[[1mreimport^[[22m | 02-open-car-default.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.0953623Z [  47% ] ^[[90m^[[1mreimport^[[22m | 01-main-menu.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.0954671Z [  48% ] ^[[90m^[[1mreimport^[[22m | miata_9.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.2900759Z [  50% ] ^[[90m^[[1mreimport^[[22m | miata_8.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.3138384Z [  51% ] ^[[90m^[[1mreimport^[[22m | miata_7.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.5045459Z [  52% ] ^[[90m^[[1mreimport^[[22m | miata_6.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.5046466Z [  53% ] ^[[90m^[[1mreimport^[[22m | miata_5.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.7468656Z [  54% ] ^[[90m^[[1mreimport^[[22m | miata_4.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.7512651Z [  55% ] ^[[90m^[[1mreimport^[[22m | miata_3.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:37.7822880Z [  56% ] ^[[90m^[[1mreimport^[[22m | miata_2.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.1184818Z [  57% ] ^[[90m^[[1mreimport^[[22m | miata_1.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.1689987Z [  58% ] ^[[90m^[[1mreimport^[[22m | miata_0.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.1739771Z [  59% ] ^[[90m^[[1mreimport^[[22m | 03-component-selected-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.1795548Z [  60% ] ^[[90m^[[1mreimport^[[22m | 02-package-loaded-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.1902709Z [  61% ] ^[[90m^[[1mreimport^[[22m | 08-hide-selection-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.1924703Z [  63% ] ^[[90m^[[1mreimport^[[22m | 07-exploded-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.2025102Z [  64% ] ^[[90m^[[1mreimport^[[22m | 06-about-overlay-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.2242691Z [  65% ] ^[[90m^[[1mreimport^[[22m | 05-lesson-step-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.3072537Z [  66% ] ^[[90m^[[1mreimport^[[22m | 04-lesson-library-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.4147606Z [  67% ] ^[[90m^[[1mreimport^[[22m | 03-component-selected-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.4158226Z [  68% ] ^[[90m^[[1mreimport^[[22m | 02-package-loaded-baseline.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.4286934Z [  69% ] ^[[90m^[[1mreimport^[[22m | 02-package-loaded-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.4353703Z [  70% ] ^[[90m^[[1mreimport^[[22m | 01-main-menu.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.4480652Z [  71% ] ^[[90m^[[1mreimport^[[22m | review-1920x1080.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.4672134Z [  72% ] ^[[90m^[[1mreimport^[[22m | review-1366x768.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.6038432Z [  73% ] ^[[90m^[[1mreimport^[[22m | release-experience.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.7789283Z [  75% ] ^[[90m^[[1mreimport^[[22m | icon.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:38.9126394Z [  76% ] ^[[90m^[[1mreimport^[[22m | yellow.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:39.0086121Z [  77% ] ^[[90m^[[1mreimport^[[22m | VSplitContainer.svg^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:39.3335244Z [  78% ] ^[[90m^[[1mreimport^[[22m | Script.svg^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:39.4635624Z [  79% ] ^[[90m^[[1mreimport^[[22m | red.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:39.8042908Z [  80% ] ^[[90m^[[1mreimport^[[22m | HSplitContainer.svg^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:39.9016117Z [  81% ] ^[[90m^[[1mreimport^[[22m | GutIconV2_no_shine.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.2199771Z [  82% ] ^[[90m^[[1mreimport^[[22m | GutIconV2_base.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.3047942Z [  83% ] ^[[90m^[[1mreimport^[[22m | green.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.3151665Z [  84% ] ^[[90m^[[1mreimport^[[22m | Folder.svg^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.3788368Z [  85% ] ^[[90m^[[1mreimport^[[22m | eyey.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.4116752Z [  86% ] ^[[90m^[[1mreimport^[[22m | play.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.4461137Z [  88% ] ^[[90m^[[1mreimport^[[22m | arrow.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.6404564Z [  89% ] ^[[90m^[[1mreimport^[[22m | 11-demo-car-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.7024607Z [  90% ] ^[[90m^[[1mreimport^[[22m | 10-test-assembly-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.8939007Z [  91% ] ^[[90m^[[1mreimport^[[22m | 09-about-screen-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:40.9261151Z [  92% ] ^[[90m^[[1mreimport^[[22m | 08-lesson-step-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:41.0891444Z [  93% ] ^[[90m^[[1mreimport^[[22m | 07-lesson-library-after.png^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:41.1215025Z [  94% ] ^[[90m^[[1mreimport^[[22m | miata.glb^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:41.1560530Z [   0% ] ^[[90m^[[1mimport^[[22m | Started Import Scene (104 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:41.1561075Z [   0% ] ^[[90m^[[1mimport^[[22m | Importing Scene...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.4300938Z [   1% ] ^[[90m^[[1mimport^[[22m | Running Custom Script...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.4301590Z [  99% ] ^[[90m^[[1mimport^[[22m | Saving...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.5265831Z ^[[92m[ DONE ]^[[39m ^[[1mimport^[[22m
+verify	Run GUT tests	2026-12-08T12:20:43.5266333Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.5701330Z [  95% ] ^[[90m^[[1mreimport^[[22m | model.glb^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.5705979Z [   0% ] ^[[90m^[[1mimport^[[22m | Started Import Scene (104 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.5706584Z [   0% ] ^[[90m^[[1mimport^[[22m | Importing Scene...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.5731869Z [   1% ] ^[[90m^[[1mimport^[[22m | Running Custom Script...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.5732340Z [  99% ] ^[[90m^[[1mimport^[[22m | Saving...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.5762147Z ^[[92m[ DONE ]^[[39m ^[[1mimport^[[22m
+verify	Run GUT tests	2026-12-08T12:20:43.5762776Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.5785736Z [  96% ] ^[[90m^[[1mreimport^[[22m | model.glb^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.6118291Z [   0% ] ^[[90m^[[1mimport^[[22m | Started Import Scene (104 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:43.6118898Z [   0% ] ^[[90m^[[1mimport^[[22m | Importing Scene...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.1167661Z [   1% ] ^[[90m^[[1mimport^[[22m | Running Custom Script...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.1168148Z [  99% ] ^[[90m^[[1mimport^[[22m | Saving...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2096688Z ^[[92m[ DONE ]^[[39m ^[[1mimport^[[22m
+verify	Run GUT tests	2026-12-08T12:20:49.2097003Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2508822Z [  97% ] ^[[90m^[[1mreimport^[[22m | model.glb^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2517216Z [   0% ] ^[[90m^[[1mimport^[[22m | Started Import Scene (104 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2517722Z [   0% ] ^[[90m^[[1mimport^[[22m | Importing Scene...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2719272Z [   1% ] ^[[90m^[[1mimport^[[22m | Running Custom Script...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2719647Z [  99% ] ^[[90m^[[1mimport^[[22m | Saving...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2795134Z ^[[92m[ DONE ]^[[39m ^[[1mimport^[[22m
+verify	Run GUT tests	2026-12-08T12:20:49.2795437Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2829075Z [  98% ] ^[[90m^[[1mreimport^[[22m | Finalizing Asset Import...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2850068Z ^[[92m[ DONE ]^[[39m ^[[1mreimport^[[22m
+verify	Run GUT tests	2026-12-08T12:20:49.2850456Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2851321Z [   0% ] ^[[90m^[[1mreimport^[[22m | Started (Re)Importing Assets (91 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2851977Z [   0% ] ^[[90m^[[1mreimport^[[22m | Executing post-reimport operations...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.2852309Z ^[[92m[ DONE ]^[[39m ^[[1mreimport^[[22m
+verify	Run GUT tests	2026-12-08T12:20:49.2852508Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.3023038Z [   0% ] ^[[90m^[[1mloading_editor_layout^[[22m | Started Loading editor (5 steps)^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.3023910Z [   0% ] ^[[90m^[[1mloading_editor_layout^[[22m | Loading editor layout...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.3024769Z [  16% ] ^[[90m^[[1mloading_editor_layout^[[22m | Loading docks...^[[39m^[[0m
+verify	Run GUT tests	2026-12-08T12:20:49.3025508Z ^[[92m[ DONE ]^[[39m ^[[1mloading_editor_layout^[[22m
+verify	Run GUT tests	2026-12-08T12:20:49.3025855Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.3208845Z Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+verify	Run GUT tests	2026-12-08T12:21:38.3209376Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3209645Z ---  GUT  ---
+verify	Run GUT tests	2026-12-08T12:21:38.3212053Z ^[[1m[INFO]:  ^[[0musing [D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer] for temporary output.
+verify	Run GUT tests	2026-12-08T12:21:38.3212798Z Godot version:  4.7.2
+verify	Run GUT tests	2026-12-08T12:21:38.3213799Z GUT version:  9.7.1
+verify	Run GUT tests	2026-12-08T12:21:38.3214950Z ^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3216106Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3217104Z res://tests/unit/test_about_panel.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3218421Z ^[[0m* test_about_panel_shows_version_attribution_licence_and_content_status
+verify	Run GUT tests	2026-12-08T12:21:38.3219013Z * test_about_panel_reports_missing_package_attribution_file
+verify	Run GUT tests	2026-12-08T12:21:38.3220336Z ^[[1m2/2 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3221497Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3222507Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3223927Z res://tests/unit/test_component_curation_importer.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3225467Z ^[[0m* test_valid_row_imports_only_listed_component_and_preserves_focus_groups
+verify	Run GUT tests	2026-12-08T12:21:38.3226068Z * test_unknown_component_id_is_rejected
+verify	Run GUT tests	2026-12-08T12:21:38.3227266Z * test_blank_description_is_rejected
+verify	Run GUT tests	2026-12-08T12:21:38.3228463Z * test_blank_source_url_is_rejected
+verify	Run GUT tests	2026-12-08T12:21:38.3229338Z * test_blank_approver_is_rejected
+verify	Run GUT tests	2026-12-08T12:21:38.3230239Z * test_malformed_or_impossible_approval_date_is_rejected
+verify	Run GUT tests	2026-12-08T12:21:38.3231086Z * test_approved_entry_requires_explicit_overwrite_flag
+verify	Run GUT tests	2026-12-08T12:21:38.3232160Z * test_wrong_node_name_and_duplicate_csv_ids_are_rejected
+verify	Run GUT tests	2026-12-08T12:21:38.3233013Z ^[[1m8/8 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3234154Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3235038Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3236187Z res://tests/unit/test_component_info_panel.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3237165Z ^[[0m* test_pending_description_shows_no_approved_data_state
+verify	Run GUT tests	2026-12-08T12:21:38.3237851Z * test_approved_metadata_displays_only_component_json_values
+verify	Run GUT tests	2026-12-08T12:21:38.3239546Z * test_missing_component_entry_shows_empty_data_state
+verify	Run GUT tests	2026-12-08T12:21:38.3240613Z * test_package_status_has_a_visible_banner
+verify	Run GUT tests	2026-12-08T12:21:38.3241630Z * test_selection_id_and_node_path_are_visible_and_id_can_be_copied
+verify	Run GUT tests	2026-12-08T12:21:38.3243410Z * test_copy_button_is_disabled_without_a_selected_component_id
+verify	Run GUT tests	2026-12-08T12:21:38.3243930Z * test_reference_image_is_loaded_only_from_package_relative_path
+verify	Run GUT tests	2026-12-08T12:21:38.3244356Z ^[[1m7/7 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3246118Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3247179Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3248392Z res://tests/unit/test_component_manager.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3249831Z ^[[0m* test_tree_data_is_nested_and_preserves_structural_kinds
+verify	Run GUT tests	2026-12-08T12:21:38.3250588Z * test_selected_tree_item_expands_ancestors_and_scrolls_into_visible_rows
+verify	Run GUT tests	2026-12-08T12:21:38.3251864Z * test_tree_hides_helpers_until_toggled_and_filters_search
+verify	Run GUT tests	2026-12-08T12:21:38.3252979Z * test_tree_uses_approved_display_name_and_filters_to_approved_entries
+verify	Run GUT tests	2026-12-08T12:21:38.3254075Z * test_selection_highlights_and_clear_restores_original_overlay
+verify	Run GUT tests	2026-12-08T12:21:38.3255222Z * test_visibility_show_all_and_reset_restore_original_state
+verify	Run GUT tests	2026-12-08T12:21:38.3256456Z * test_isolation_and_restore_preserve_visibility
+verify	Run GUT tests	2026-12-08T12:21:38.3257836Z * test_explode_moves_assemblies_and_reset_restores_exact_transforms
+verify	Run GUT tests	2026-12-08T12:21:38.3258938Z * test_exterior_toggle_hides_selected_top_level_assembly_and_restores_visibility
+verify	Run GUT tests	2026-12-08T12:21:38.3259872Z * test_hide_list_accepts_nested_structural_assemblies_only_when_user_selected
+verify	Run GUT tests	2026-12-08T12:21:38.3260794Z * test_exploded_bounds_update_camera_and_reset_bounds_to_original
+verify	Run GUT tests	2026-12-08T12:21:38.3261481Z * test_explode_request_uses_smooth_tween
+verify	Run GUT tests	2026-12-08T12:21:38.3262735Z * test_component_focus_bounds_are_derived_from_component_subtree
+verify	Run GUT tests	2026-12-08T12:21:38.3263954Z * test_focus_group_frames_isolates_and_restores_prior_visibility
+verify	Run GUT tests	2026-12-08T12:21:38.3264977Z * test_empty_focus_group_does_not_change_visibility
+verify	Run GUT tests	2026-12-08T12:21:38.3265752Z * test_tree_lists_focus_group_labels_and_emits_selected_id
+verify	Run GUT tests	2026-12-08T12:21:38.3266944Z * test_viewport_ray_selects_nearest_mesh_component
+verify	Run GUT tests	2026-12-08T12:21:38.3267964Z ^[[1m17/17 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3268662Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3269643Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3270823Z res://tests/unit/test_content_package_inventory.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3272036Z ^[[0m* test_every_content_package_loads_and_passes_the_asset_auditor
+verify	Run GUT tests	2026-12-08T12:21:38.3272544Z PASS: Runtime loader and asset auditor accepted demo-car
+verify	Run GUT tests	2026-12-08T12:21:38.3273863Z PASS: Runtime loader and asset auditor accepted open-car
+verify	Run GUT tests	2026-12-08T12:21:38.3274658Z PASS: Runtime loader and asset auditor accepted test-assembly
+verify	Run GUT tests	2026-12-08T12:21:38.3275746Z PASS: audited 3 content packages
+verify	Run GUT tests	2026-12-08T12:21:38.3276764Z ^[[1m1/1 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3277589Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3278369Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3279345Z res://tests/unit/test_content_package_validator.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3280767Z ^[[0m* test_valid_components_and_manifest_are_accepted
+verify	Run GUT tests	2026-12-08T12:21:38.3281924Z * test_missing_required_fields_fail_with_field_names
+verify	Run GUT tests	2026-12-08T12:21:38.3282610Z * test_duplicate_component_ids_fail_with_both_locations
+verify	Run GUT tests	2026-12-08T12:21:38.3283762Z * test_bad_json_field_types_fail_clearly
+verify	Run GUT tests	2026-12-08T12:21:38.3285098Z * test_unknown_component_kind_is_rejected
+verify	Run GUT tests	2026-12-08T12:21:38.3286578Z * test_assembly_explode_metadata_accepts_direction_and_distance
+verify	Run GUT tests	2026-12-08T12:21:38.3287192Z * test_explode_metadata_rejects_bad_direction_distance_and_non_assembly
+verify	Run GUT tests	2026-12-08T12:21:38.3288681Z * test_component_kinds_follow_mesh_descendants_and_child_count
+verify	Run GUT tests	2026-12-08T12:21:38.3289730Z * test_demo_package_loads_from_its_folder
+verify	Run GUT tests	2026-12-08T12:21:38.3290615Z * test_open_car_package_passes_validator
+verify	Run GUT tests	2026-12-08T12:21:38.3291279Z * test_component_optional_metadata_types_and_paths_are_validated
+verify	Run GUT tests	2026-12-08T12:21:38.3292392Z * test_source_url_and_focus_group_ids_are_validated
+verify	Run GUT tests	2026-12-08T12:21:38.3293094Z * test_manifest_requires_a_known_content_status
+verify	Run GUT tests	2026-12-08T12:21:38.3294197Z ^[[1m13/13 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3295005Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3295659Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3296610Z res://tests/unit/test_course_script.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3297585Z ^[[0m* test_approved_caption_and_srt_use_only_imported_text
+verify	Run GUT tests	2026-12-08T12:21:38.3298424Z * test_invalid_narration_metadata_is_rejected
+verify	Run GUT tests	2026-12-08T12:21:38.3299299Z ^[[1m2/2 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3300115Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3300871Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3301901Z res://tests/unit/test_curation_tooling.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3302725Z ^[[0m* test_visible_export_writes_only_effectively_visible_mesh_ids_and_names
+verify	Run GUT tests	2026-12-08T12:21:38.3303498Z * test_selected_export_writes_only_current_selected_mesh_id_and_name
+verify	Run GUT tests	2026-12-08T12:21:38.3304957Z * test_helper_mode_is_off_unless_setting_or_flag_enables_it
+verify	Run GUT tests	2026-12-08T12:21:38.3306166Z ^[[1m3/3 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3307284Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3308213Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3309395Z res://tests/unit/test_engine_bay_export_applier.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3310195Z ^[[0m* test_valid_export_fills_engine_group_and_adds_blank_curation_rows
+verify	Run GUT tests	2026-12-08T12:21:38.3311173Z * test_export_rejects_unknown_component_id_without_changes
+verify	Run GUT tests	2026-12-08T12:21:38.3312114Z * test_export_rejects_name_mismatch_and_duplicate_ids
+verify	Run GUT tests	2026-12-08T12:21:38.3312754Z * test_export_rejects_malformed_row_and_missing_engine_bay_group
+verify	Run GUT tests	2026-12-08T12:21:38.3313743Z * test_existing_curation_row_is_not_duplicated
+verify	Run GUT tests	2026-12-08T12:21:38.3314647Z ^[[1m5/5 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3315787Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3316747Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3317972Z res://tests/unit/test_exterior_controls.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3318604Z ^[[0m* test_explode_slider_emits_amount_request
+verify	Run GUT tests	2026-12-08T12:21:38.3319785Z * test_exterior_control_uses_only_the_assembly_ids_selected_in_its_list
+verify	Run GUT tests	2026-12-08T12:21:38.3320787Z ^[[1m2/2 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3321912Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3322777Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3324184Z res://tests/unit/test_lesson_library.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3325198Z ^[[0m* test_lesson_navigation_selects_component_and_requests_camera_focus
+verify	Run GUT tests	2026-12-08T12:21:38.3325740Z * test_lesson_library_lists_package_titles
+verify	Run GUT tests	2026-12-08T12:21:38.3326940Z * test_library_open_and_close_signals_track_panel_visibility
+verify	Run GUT tests	2026-12-08T12:21:38.3328069Z ^[[1m3/3 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3329142Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3330063Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3331135Z res://tests/unit/test_lesson_validator.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3332200Z ^[[0m* test_valid_lessons_accept_component_steps_and_reserved_media_path
+verify	Run GUT tests	2026-12-08T12:21:38.3332768Z * test_missing_component_reference_fails_with_step_location
+verify	Run GUT tests	2026-12-08T12:21:38.3333934Z * test_duplicate_lesson_ids_fail_with_both_locations
+verify	Run GUT tests	2026-12-08T12:21:38.3334832Z * test_unknown_next_lesson_id_fails_clearly
+verify	Run GUT tests	2026-12-08T12:21:38.3335810Z * test_unsafe_reserved_media_path_is_rejected_without_loading_media
+verify	Run GUT tests	2026-12-08T12:21:38.3336547Z ^[[1m5/5 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3337665Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3338599Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3339539Z res://tests/unit/test_model_camera.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3340497Z ^[[0m* test_framing_centers_model_and_fits_bounding_box
+verify	Run GUT tests	2026-12-08T12:21:38.3341083Z * test_reset_restores_framed_camera_pose
+verify	Run GUT tests	2026-12-08T12:21:38.3342350Z * test_zoom_clamps_to_configured_limits
+verify	Run GUT tests	2026-12-08T12:21:38.3343596Z * test_orbit_and_pan_update_camera_targets_with_damping
+verify	Run GUT tests	2026-12-08T12:21:38.3344636Z * test_separate_input_script_routes_camera_controls
+verify	Run GUT tests	2026-12-08T12:21:38.3345573Z ^[[1m5/5 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3346462Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3347127Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3348036Z res://tests/unit/test_package_auditor.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3349105Z ^[[0m* test_complete_fixture_reports_triangle_counts_and_text_report
+verify	Run GUT tests	2026-12-08T12:21:38.3350053Z * test_model_node_without_data_entry_is_a_hard_failure
+verify	Run GUT tests	2026-12-08T12:21:38.3351007Z * test_data_entry_without_model_node_is_a_hard_failure
+verify	Run GUT tests	2026-12-08T12:21:38.3351868Z * test_duplicate_ids_are_a_hard_failure
+verify	Run GUT tests	2026-12-08T12:21:38.3352639Z * test_missing_reference_image_is_a_hard_failure
+verify	Run GUT tests	2026-12-08T12:21:38.3353908Z * test_missing_approvers_are_reported_as_warnings
+verify	Run GUT tests	2026-12-08T12:21:38.3355077Z * test_pending_descriptions_are_reported_without_failure
+verify	Run GUT tests	2026-12-08T12:21:38.3356185Z ^[[1m7/7 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3357282Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3358361Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3359466Z res://tests/unit/test_package_smoke_test.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3360228Z ^[[0m* test_smoke_arguments_without_flag_leave_normal_startup_enabled
+verify	Run GUT tests	2026-12-08T12:21:38.3361180Z * test_smoke_arguments_accept_flag_and_package_folder
+verify	Run GUT tests	2026-12-08T12:21:38.3362093Z * test_smoke_arguments_reject_missing_folder
+verify	Run GUT tests	2026-12-08T12:21:38.3363068Z * test_smoke_arguments_reject_extra_or_misordered_values
+verify	Run GUT tests	2026-12-08T12:21:38.3363865Z ^[[1m4/4 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3365040Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3365712Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3366852Z res://tests/unit/test_presenter_overlay.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3367551Z ^[[0m* test_presenter_real_key_events_toggle_and_advance
+verify	Run GUT tests	2026-12-08T12:21:38.3368454Z ^[[1m1/1 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3369453Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3370156Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3371182Z res://tests/unit/test_presenter_rehearsal.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3372254Z ^[[0mPRESENTER_REHEARSAL 1920x1080 exit=0
+verify	Run GUT tests	2026-12-08T12:21:38.3373214Z Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+verify	Run GUT tests	2026-12-08T12:21:38.3374386Z WARNING: Your video card drivers seem not to support the required OpenGL 3.3 version, switching to ANGLE.
+verify	Run GUT tests	2026-12-08T12:21:38.3382751Z    at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8227)
+verify	Run GUT tests	2026-12-08T12:21:38.3384329Z OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.26100.33648)
+verify	Run GUT tests	2026-12-08T12:21:38.3385606Z ERROR: Condition "hr != ((HRESULT)0x00000000)" is true. Returning: ERR_CANT_OPEN
+verify	Run GUT tests	2026-12-08T12:21:38.3386191Z    at: audio_device_init (drivers/wasapi/audio_driver_wasapi.cpp:275)
+verify	Run GUT tests	2026-12-08T12:21:38.3386588Z ERROR: WASAPI: init_output_device error.
+verify	Run GUT tests	2026-12-08T12:21:38.3386964Z    at: init (drivers/wasapi/audio_driver_wasapi.cpp:600)
+verify	Run GUT tests	2026-12-08T12:21:38.3387419Z WARNING: All audio drivers failed, falling back to the dummy driver.
+verify	Run GUT tests	2026-12-08T12:21:38.3387889Z    at: initialize (servers/audio/audio_server.cpp:258)
+verify	Run GUT tests	2026-12-08T12:21:38.3388143Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3388758Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/00-opening.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3389967Z PASS orbit-zoom â€” camera moved after drag and wheel
+verify	Run GUT tests	2026-12-08T12:21:38.3390805Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/01-orbit-zoom.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3392291Z TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+verify	Run GUT tests	2026-12-08T12:21:38.3393467Z PASS tree-pick â€” tree selection
+verify	Run GUT tests	2026-12-08T12:21:38.3394128Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/02-tree.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3394952Z PASS viewport-pick â€” mesh picked through viewport
+verify	Run GUT tests	2026-12-08T12:21:38.3395749Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/03-viewport.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3396505Z PASS hide â€” chosen structural assemblies hidden
+verify	Run GUT tests	2026-12-08T12:21:38.3397195Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/04-hide.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3398974Z TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+verify	Run GUT tests	2026-12-08T12:21:38.3400184Z PASS isolation-active â€” isolation activated from tree button
+verify	Run GUT tests	2026-12-08T12:21:38.3401033Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/05-isolate.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3401851Z PASS isolation-restored â€” restore cleared isolation
+verify	Run GUT tests	2026-12-08T12:21:38.3402714Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/05-restore.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3403608Z PASS explode-fits â€” exploded bounds within viewport
+verify	Run GUT tests	2026-12-08T12:21:38.3404724Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/06-explode.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3405504Z PASS explode-reset â€” reset returns explode amount to zero
+verify	Run GUT tests	2026-12-08T12:21:38.3405859Z PASS layout-active-panels â€” active panel rects disjoint
+verify	Run GUT tests	2026-12-08T12:21:38.3406676Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/07-library.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3407508Z PASS lesson-step â€” step active
+verify	Run GUT tests	2026-12-08T12:21:38.3408069Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/07-step.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3408707Z PASS picker-open â€” developer shortcut
+verify	Run GUT tests	2026-12-08T12:21:38.3408962Z PASS swap â€” second package selected
+verify	Run GUT tests	2026-12-08T12:21:38.3409731Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/08-swap.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3410476Z PASS about â€” credits panel visible
+verify	Run GUT tests	2026-12-08T12:21:38.3411038Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/09-about.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3412277Z PASS return â€” opening screen restored
+verify	Run GUT tests	2026-12-08T12:21:38.3412853Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1920x1080/10-return.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3413817Z FINAL_FAILURES=[]
+verify	Run GUT tests	2026-12-08T12:21:38.3413930Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3414178Z PRESENTER_REHEARSAL 1366x768 exit=0
+verify	Run GUT tests	2026-12-08T12:21:38.3415425Z Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+verify	Run GUT tests	2026-12-08T12:21:38.3416458Z WARNING: Your video card drivers seem not to support the required OpenGL 3.3 version, switching to ANGLE.
+verify	Run GUT tests	2026-12-08T12:21:38.3417075Z    at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8227)
+verify	Run GUT tests	2026-12-08T12:21:38.3418659Z OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.26100.33648)
+verify	Run GUT tests	2026-12-08T12:21:38.3419810Z ERROR: Condition "hr != ((HRESULT)0x00000000)" is true. Returning: ERR_CANT_OPEN
+verify	Run GUT tests	2026-12-08T12:21:38.3420787Z    at: audio_device_init (drivers/wasapi/audio_driver_wasapi.cpp:275)
+verify	Run GUT tests	2026-12-08T12:21:38.3421709Z ERROR: WASAPI: init_output_device error.
+verify	Run GUT tests	2026-12-08T12:21:38.3422528Z    at: init (drivers/wasapi/audio_driver_wasapi.cpp:600)
+verify	Run GUT tests	2026-12-08T12:21:38.3423372Z WARNING: All audio drivers failed, falling back to the dummy driver.
+verify	Run GUT tests	2026-12-08T12:21:38.3424714Z    at: initialize (servers/audio/audio_server.cpp:258)
+verify	Run GUT tests	2026-12-08T12:21:38.3425067Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3426522Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/00-opening.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3427491Z PASS orbit-zoom â€” camera moved after drag and wheel
+verify	Run GUT tests	2026-12-08T12:21:38.3428384Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/01-orbit-zoom.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3430519Z TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+verify	Run GUT tests	2026-12-08T12:21:38.3432128Z PASS tree-pick â€” tree selection
+verify	Run GUT tests	2026-12-08T12:21:38.3433018Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/02-tree.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3433776Z PASS viewport-pick â€” mesh picked through viewport
+verify	Run GUT tests	2026-12-08T12:21:38.3434859Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/03-viewport.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3435855Z PASS hide â€” chosen structural assemblies hidden
+verify	Run GUT tests	2026-12-08T12:21:38.3436505Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/04-hide.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3437853Z TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+verify	Run GUT tests	2026-12-08T12:21:38.3439200Z PASS isolation-active â€” isolation activated from tree button
+verify	Run GUT tests	2026-12-08T12:21:38.3439822Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/05-isolate.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3440735Z PASS isolation-restored â€” restore cleared isolation
+verify	Run GUT tests	2026-12-08T12:21:38.3441509Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/05-restore.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3442715Z PASS explode-fits â€” exploded bounds within viewport
+verify	Run GUT tests	2026-12-08T12:21:38.3443580Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/06-explode.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3444737Z PASS explode-reset â€” reset returns explode amount to zero
+verify	Run GUT tests	2026-12-08T12:21:38.3445743Z PASS layout-active-panels â€” active panel rects disjoint
+verify	Run GUT tests	2026-12-08T12:21:38.3446762Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/07-library.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3447472Z PASS lesson-step â€” step active
+verify	Run GUT tests	2026-12-08T12:21:38.3448870Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/07-step.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3450155Z PASS picker-open â€” developer shortcut
+verify	Run GUT tests	2026-12-08T12:21:38.3450579Z PASS swap â€” second package selected
+verify	Run GUT tests	2026-12-08T12:21:38.3452056Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/08-swap.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3454427Z PASS about â€” credits panel visible
+verify	Run GUT tests	2026-12-08T12:21:38.3455235Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/09-about.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3456021Z PASS return â€” opening screen restored
+verify	Run GUT tests	2026-12-08T12:21:38.3456593Z CAPTURE D:/a/twin_digital/twin_digital/.godot/test-data/roaming/Godot/app_userdata/Vehicle Component Training Viewer/presenter-rehearsal/1366x768/10-return.png size=1028x749 save_error=0
+verify	Run GUT tests	2026-12-08T12:21:38.3457684Z FINAL_FAILURES=[]
+verify	Run GUT tests	2026-12-08T12:21:38.3457942Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3459195Z * test_presenter_orbit_and_zoom
+verify	Run GUT tests	2026-12-08T12:21:38.3460019Z * test_presenter_tree_selection
+verify	Run GUT tests	2026-12-08T12:21:38.3460892Z * test_presenter_viewport_selection
+verify	Run GUT tests	2026-12-08T12:21:38.3461688Z * test_presenter_hide_selected_assemblies
+verify	Run GUT tests	2026-12-08T12:21:38.3462916Z * test_presenter_isolate_and_restore
+verify	Run GUT tests	2026-12-08T12:21:38.3463728Z * test_presenter_explode_and_reset
+verify	Run GUT tests	2026-12-08T12:21:38.3464536Z * test_presenter_guided_lesson
+verify	Run GUT tests	2026-12-08T12:21:38.3465322Z * test_presenter_package_swap
+verify	Run GUT tests	2026-12-08T12:21:38.3466119Z * test_presenter_credits
+verify	Run GUT tests	2026-12-08T12:21:38.3466909Z * test_presenter_return_to_opening
+verify	Run GUT tests	2026-12-08T12:21:38.3467742Z ^[[1m10/10 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3468495Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3469277Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3470385Z res://tests/unit/test_project_smoke.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3471298Z ^[[0m* test_menu_start_action_is_wired_to_loadable_viewer
+verify	Run GUT tests	2026-12-08T12:21:38.3472086Z * test_main_menu_displays_configured_project_version
+verify	Run GUT tests	2026-12-08T12:21:38.3472931Z * test_viewer_has_a_folder_picker_for_runtime_packages
+verify	Run GUT tests	2026-12-08T12:21:38.3473733Z ^[[1m3/3 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3474538Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3475322Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3476420Z res://tests/unit/test_viewer_layout.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3477395Z ^[[0m* test_viewer_controls_fit_and_visible_panels_do_not_overlap_at_1920x1080
+verify	Run GUT tests	2026-12-08T12:21:38.3478127Z * test_viewer_controls_fit_and_visible_panels_do_not_overlap_at_1366x768
+verify	Run GUT tests	2026-12-08T12:21:38.3479087Z ^[[1m2/2 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.3479849Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.3480599Z 
+verify	Run GUT tests	2026-12-08T12:21:38.3481785Z res://tests/unit/test_viewer_package_flow.gd
+verify	Run GUT tests	2026-12-08T12:21:38.3482796Z ^[[0m* test_selecting_valid_package_displays_model_and_name
+verify	Run GUT tests	2026-12-08T12:21:38.3483512Z * test_malformed_package_shows_local_error
+verify	Run GUT tests	2026-12-08T12:21:38.3957540Z ^[[31;1mERROR: Package could not be loaded:^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.3965987Z ^[[31;1mPackage is missing required file 'model.glb'.^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.3969249Z ^[[31;1mpackage.json: invalid JSON at line 0: Expected key^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.3972158Z ^[[31;1mPackage is missing required file 'components.json'.^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.3993896Z ^[[31;1m   at: push_error (core/variant/variant_utility.cpp:1023)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.3997338Z ^[[31;1m   GDScript backtrace (most recent call first):^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4000510Z ^[[31;1m       [0] _on_package_folder_selected (res://viewer/viewer_controller.gd:61)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4003601Z ^[[31;1m       [1] test_malformed_package_shows_local_error (res://tests/unit/test_viewer_package_flow.gd:21)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4006204Z ^[[31;1m       [2] _run_test (res://addons/gut/gut.gd:622)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4009059Z ^[[31;1m       [3] _test_the_scripts (res://addons/gut/gut.gd:835)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4010190Z ^[[34m[ExpectedError]^[[0mExpected push_error error containing 'Package could not be loaded'.  
+verify	Run GUT tests	2026-12-08T12:21:38.4010868Z * test_failed_package_load_keeps_previously_loaded_model
+verify	Run GUT tests	2026-12-08T12:21:38.4013590Z ^[[31;1mERROR: Package could not be loaded:^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4016295Z ^[[31;1mPackage is missing required file 'model.glb'.^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4019375Z ^[[31;1mpackage.json: invalid JSON at line 0: Expected key^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4022221Z ^[[31;1mPackage is missing required file 'components.json'.^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4025571Z ^[[31;1m   at: push_error (core/variant/variant_utility.cpp:1023)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4028236Z ^[[31;1m   GDScript backtrace (most recent call first):^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4030971Z ^[[31;1m       [0] _on_package_folder_selected (res://viewer/viewer_controller.gd:61)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4033905Z ^[[31;1m       [1] test_failed_package_load_keeps_previously_loaded_model (res://tests/unit/test_viewer_package_flow.gd:38)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4036472Z ^[[31;1m       [2] _run_test (res://addons/gut/gut.gd:622)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4039333Z ^[[31;1m       [3] _test_the_scripts (res://addons/gut/gut.gd:835)^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4040435Z ^[[34m[ExpectedError]^[[0mExpected push_error error containing 'Package could not be loaded'.  
+verify	Run GUT tests	2026-12-08T12:21:38.4041225Z * test_open_car_package_loads_with_complete_component_mapping
+verify	Run GUT tests	2026-12-08T12:21:38.4041863Z * test_open_car_package_loads_through_picker_and_is_framed
+verify	Run GUT tests	2026-12-08T12:21:38.4042967Z * test_open_car_package_loads_lessons_from_picker
+verify	Run GUT tests	2026-12-08T12:21:38.4043854Z * test_selecting_component_updates_information_panel_from_package_record
+verify	Run GUT tests	2026-12-08T12:21:38.4044645Z ^[[1m7/7 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.4045429Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.4046239Z 
+verify	Run GUT tests	2026-12-08T12:21:38.4047446Z res://tests/unit/test_vr_spike.gd
+verify	Run GUT tests	2026-12-08T12:21:38.4048388Z ^[[0m* test_only_exact_vr_user_flag_requests_vr
+verify	Run GUT tests	2026-12-08T12:21:38.4049152Z * test_headless_launch_uses_readable_desktop_fallback
+verify	Run GUT tests	2026-12-08T12:21:38.4050149Z VR_FALLBACK: VR unavailable. Start Meta Horizon Link and check the active OpenXR runtime. Desktop mode is available.
+verify	Run GUT tests	2026-12-08T12:21:38.4050720Z * test_panel_uses_pending_state_until_source_and_approval_exist
+verify	Run GUT tests	2026-12-08T12:21:38.4051891Z ^[[31m    [Failed]:  ^[[0m["Wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4052822Z     ID: wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4053880Z     No approved data"] expected to equal ["Wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4054711Z     ID: wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4055604Z     No approved data"]:  
+verify	Run GUT tests	2026-12-08T12:21:38.4056569Z       at line 24
+verify	Run GUT tests	2026-12-08T12:21:38.4057645Z ^[[31m    [Failed]:  ^[[0m["Wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4058304Z     ID: wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4059212Z     Fixture text"] expected to equal ["Wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4060230Z     ID: wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4061154Z     Fixture text"]:  
+verify	Run GUT tests	2026-12-08T12:21:38.4062126Z       at line 28
+verify	Run GUT tests	2026-12-08T12:21:38.4063087Z * test_panel_projection_uses_viewport_pixels
+verify	Run GUT tests	2026-12-08T12:21:38.4063915Z * test_fake_controller_ray_selects_real_manager_mesh
+verify	Run GUT tests	2026-12-08T12:21:38.4064695Z ^[[1m4/5 passed.
+verify	Run GUT tests	2026-12-08T12:21:38.4065466Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4066098Z 
+verify	Run GUT tests	2026-12-08T12:21:38.4066850Z 
+verify	Run GUT tests	2026-12-08T12:21:38.4067672Z 
+verify	Run GUT tests	2026-12-08T12:21:38.4068790Z ^[[33m==============================================
+verify	Run GUT tests	2026-12-08T12:21:38.4069577Z ^[[0m^[[33m= Run Summary
+verify	Run GUT tests	2026-12-08T12:21:38.4070449Z ^[[0m^[[33m==============================================
+verify	Run GUT tests	2026-12-08T12:21:38.4071208Z ^[[0m^[[4m
+verify	Run GUT tests	2026-12-08T12:21:38.4072154Z res://tests/unit/test_vr_spike.gd
+verify	Run GUT tests	2026-12-08T12:21:38.4073288Z ^[[0m- test_panel_uses_pending_state_until_source_and_approval_exist
+verify	Run GUT tests	2026-12-08T12:21:38.4074078Z ^[[31m    [Failed]:  ^[[0m["Wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4074835Z     ID: wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4075762Z     No approved data"] expected to equal ["Wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4076656Z     ID: wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4077668Z     No approved data"]:  
+verify	Run GUT tests	2026-12-08T12:21:38.4078651Z           at line 24
+verify	Run GUT tests	2026-12-08T12:21:38.4079746Z ^[[31m    [Failed]:  ^[[0m["Wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4080542Z     ID: wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4081456Z     Fixture text"] expected to equal ["Wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4082435Z     ID: wheel
+verify	Run GUT tests	2026-12-08T12:21:38.4083452Z     Fixture text"]:  
+verify	Run GUT tests	2026-12-08T12:21:38.4084506Z           at line 28
+verify	Run GUT tests	2026-12-08T12:21:38.4085317Z 
+verify	Run GUT tests	2026-12-08T12:21:38.4086226Z Totals
+verify	Run GUT tests	2026-12-08T12:21:38.4087077Z ------
+verify	Run GUT tests	2026-12-08T12:21:38.4088052Z Scripts              21
+verify	Run GUT tests	2026-12-08T12:21:38.4088953Z Tests               112
+verify	Run GUT tests	2026-12-08T12:21:38.4089845Z Passing Tests       111
+verify	Run GUT tests	2026-12-08T12:21:38.4090604Z Failing Tests         1
+verify	Run GUT tests	2026-12-08T12:21:38.4091362Z Asserts           2225/2227
+verify	Run GUT tests	2026-12-08T12:21:38.4092388Z Time              47.034s
+verify	Run GUT tests	2026-12-08T12:21:38.4093120Z 
+verify	Run GUT tests	2026-12-08T12:21:38.4093828Z 
+verify	Run GUT tests	2026-12-08T12:21:38.4095503Z ^[[31m---- 1 failing tests ----
+verify	Run GUT tests	2026-12-08T12:21:38.4096760Z ^[[0m
+verify	Run GUT tests	2026-12-08T12:21:38.4319000Z ##[error]Process completed with exit code 1.

@@ -36,3 +36,7 @@ Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-
 [2026-12-08 12:20:29 +05:30] Demo review. VERIFIED locally: 107 GUT tests, both integration scripts, integrity guard and startup stage probe. Commands and raw output: docs/evidence/demo-night/review-tests.txt, review-integrity.txt and review-startup.txt. Claims changes and recorder preflight are in the same folder. No course scope selected. Next: branch push and PR #4 checks.
 
 [2026-12-08 17:49:36 +05:30] VR spike commit b85e437. VERIFIED: Godot suite 112/112, 2,227 assertions, both integration scripts and the integrity guard. Windowed Compatibility rejected unavailable XR and returned to desktop with exit 0. Commands and outputs: docs/evidence/vr-spike-tests.txt, vr-spike-integrity.txt, vr-spike-fallback.txt and vr-spike-scene.txt. Headset UNVERIFIED.
+
+[2026-12-08 17:51:21 +05:30] VR evidence commit ed67feb pushed to vr-spike. git push origin HEAD:refs/heads/vr-spike exited 0. gh pr create --draft --base demo-build --head vr-spike created PR #5. Evidence: docs/evidence/vr-spike-push.txt and vr-spike-pr.txt. Headset validation remains UNVERIFIED.
+
+[2026-12-08 17:53:07 +05:30] Run #31 failed in two new VR text assertions. Replaced implicit source-file line endings with explicit newline escapes, preserving exact string equality. Full suite and integrity guard passed locally again. Evidence: docs/evidence/vr-spike-ci-failed.txt and vr-spike-tests.txt.

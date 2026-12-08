@@ -21,13 +21,9 @@ func test_headless_launch_uses_readable_desktop_fallback() -> void:
 func test_panel_uses_pending_state_until_source_and_approval_exist() -> void:
 	assert_eq(Viewer.component_text({}), "Point at a component and press the trigger.")
 	var data := {"name": "Wheel", "component_id": "wheel", "description": "pending approval"}
-	assert_eq(Viewer.component_text(data), "Wheel
-ID: wheel
-No approved data")
+	assert_eq(Viewer.component_text(data), "Wheel\nID: wheel\nNo approved data")
 	data.merge({"description": "Fixture text", "source_url": "https://example.invalid", "approver": "Fixture", "approval_date": "2026-12-08"}, true)
-	assert_eq(Viewer.component_text(data), "Wheel
-ID: wheel
-Fixture text")
+	assert_eq(Viewer.component_text(data), "Wheel\nID: wheel\nFixture text")
 
 func test_panel_projection_uses_viewport_pixels() -> void:
 	var panel := Transform3D(Basis.IDENTITY, Vector3(0, 0, -1))
