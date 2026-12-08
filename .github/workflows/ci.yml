@@ -49,6 +49,7 @@ jobs:
           Get-ChildItem build/windows -Filter "VehicleTrainingViewer*.exe" | Copy-Item -Destination $releaseRoot
           Copy-Item build/windows/VehicleTrainingViewer.pck $releaseRoot
           Copy-Item content (Join-Path $releaseRoot "content") -Recurse
+          Copy-Item scripts/run_demo.bat,scripts/README_DEMO.txt $releaseRoot
       - name: Smoke test exported Windows application
         shell: pwsh
         run: |
@@ -82,5 +83,6 @@ jobs:
           path: build/VehicleTrainingViewer-windows.zip
           if-no-files-found: error
           retention-days: 14
+
 
 

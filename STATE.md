@@ -2,7 +2,8 @@
 
 ## Resume point
 
-- Demo night Task 4: VERIFIED 12 windowed benchmark combinations and first interactive model frame. Target acceptance UNVERIFIED. Next: Task 5 export verification. Evidence: docs/evidence/demo-night/.
+- Demo night Task 5: VERIFIED local suite. Portable GUI and package swap verification pending CI artifact. Evidence: docs/evidence/demo-night/.
+
 
 
 
