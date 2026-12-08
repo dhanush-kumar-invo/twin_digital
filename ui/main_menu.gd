@@ -1,6 +1,7 @@
 extends Control
 
 const SmokeTest = preload("res://core/package_smoke_test.gd")
+const VRLaunch = preload("res://viewer/vr/vr_launch.gd")
 
 
 func _ready() -> void:
@@ -8,6 +9,14 @@ func _ready() -> void:
 	if smoke_request.requested:
 		call_deferred("_run_smoke_test", smoke_request)
 		return
+	if get_tree().has_meta(VRLaunch.NOTICE):
+		_show_vr_notice(String(get_tree().get_meta(VRLaunch.NOTICE)))
+		get_tree().remove_meta(VRLaunch.NOTICE)
+	elif VRLaunch.requested(OS.get_cmdline_user_args()):
+		if VRLaunch.initialize_runtime():
+			get_tree().call_deferred("change_scene_to_file", "res://scenes/vr/vr_viewer.tscn")
+			return
+		_show_vr_notice(VRLaunch.FALLBACK)
 	var version_label: Label = get_node("VersionLabel")
 	var version := str(ProjectSettings.get_setting("application/config/version", "UNKNOWN"))
 	version_label.text = "Version %s" % version
@@ -44,3 +53,14 @@ func _run_smoke_test(request: Dictionary) -> void:
 func _on_tutorial_button_pressed() -> void:
 	_open_viewer(true)
 
+
+func _show_vr_notice(message: String) -> void:
+	var label := Label.new()
+	label.name = "VRNotice"
+	label.text = message
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 18)
+	add_child(label)
+	label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	label.position.y -= 85.0
+	print("VR_FALLBACK: ", message)

@@ -133,3 +133,12 @@ The visible review of 20 screenshots (10 per resolution; Engine Bay skipped beca
 ## Demo night verification boundary
 
 VERIFIED: all ten presenter actions were exercised at both target sizes. The structural hide action and sample lesson are demonstrable. Semantic labels and approved maintenance instruction remain BLOCKED. [Rehearsal](evidence/demo-night/OBSERVATIONS.md) · [Final suite](evidence/demo-night/task-8-tests.txt).
+
+## VR spike evidence
+
+| Area | Status | Evidence |
+|---|---|---|
+| REQ-028 and REQ-042, controller-ray adapter and pending panel text | VERIFIED locally with a fake pose and data fixture | [GUT suite](evidence/vr-spike-tests.txt) |
+| REQ-033, VR lesson handover, highlight and pointer | UNVERIFIED on headset | [Headset script](vr-test-script.md) |
+| Desktop startup after opt-in XR changes | VERIFIED locally for existing tests and no-runtime fallback | [Suite](evidence/vr-spike-tests.txt), [fallback](evidence/vr-spike-fallback.txt) |
+| Headset runtime, stereo and controller input | UNVERIFIED | [Environment](evidence/vr-spike-environment.txt), [headset script](vr-test-script.md) |

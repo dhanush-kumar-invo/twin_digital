@@ -20,3 +20,9 @@ default_package="content/open-car"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 
+
+[xr]
+
+openxr/default_action_map="res://viewer/vr/quest_actions.tres"
+openxr/startup_alert=false
+shaders/enabled=true
