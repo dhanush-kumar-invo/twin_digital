@@ -1,0 +1,6 @@
+COMMAND: compare original untracked paths to current paths and report missing; git diff --check
+ORIGINAL_UNTRACKED_COUNT=39
+MISSING_COUNT=0
+warning: in the working copy of 'STATE.md', LF will be replaced by CRLF the next time Git touches it
+STATE.md:183: new blank line at EOF.
+DIFF_CHECK_EXIT=2

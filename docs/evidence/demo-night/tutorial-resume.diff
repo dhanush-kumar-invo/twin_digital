@@ -1,0 +1,18 @@
+diff --git a/STATE.md b/STATE.md
+index ff8d8b2..29505a2 100644
+--- a/STATE.md
++++ b/STATE.md
+@@ -2,6 +2,8 @@
+ 
+ ## Resume point
+ 
++- Demo night Task 1: VERIFIED local merge of tutorial-flow at a2ca8a5d3d36c5826334055a2565e641e165f601 and passing suite and guard. See docs/evidence/demo-night/tutorial-flow-tests.txt and tutorial-flow-integrity.txt.
++
+ - Phase 17 is on tutorial-flow. VERIFIED: local Tutorial entry and same-model handover at both capture sizes, local OGV recording and decoded sample frames, 94 passing GUT tests and passing integrity guard. See docs/tutorial-verification.md and its raw evidence. UNVERIFIED: released tutorial playback. BLOCKED: oil-change content pending author choice and approved script; Higgsfield key absent. Draft PR targets overnight-build.
+ 
+ - Current phase: Phase 16 on overnight-build. CI run #22 passed at a897cca. Downloaded ZIP 88,724,692 bytes, EXE 109,513,728 bytes, PCK 21,603,600 bytes. Exported EXE accepted --headless and loaded adjacent open-car with exit 0. VERIFIED — docs/evidence/handover-green.txt and handover-artifact.txt.
+@@ -179,3 +181,4 @@ Updated: 2026-12-07
+ 
+ 
+ 
++

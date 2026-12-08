@@ -1,0 +1,13 @@
+COMMAND: gh pr list --state all --limit 20
+3	Miata course recording and edit plan	video-tool	DRAFT	2026-12-07T20:30:56Z
+2	Tutorial and hands-on experience flow	tutorial-flow	DRAFT	2026-12-07T17:11:59Z
+1	Windows viewer verification	overnight-build	DRAFT	2026-12-07T16:10:09Z
+COMMAND: gh pr checks 1
+verify	pass	2m3s	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47864123912/job/146785739107	
+EXIT=0
+COMMAND: gh pr checks 2
+verify	pass	1m38s	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47875794301/job/146826972827	
+EXIT=0
+COMMAND: gh pr checks 3
+verify	pass	2m16s	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47912269813/job/146952649734	
+EXIT=0

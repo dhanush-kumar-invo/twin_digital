@@ -1,0 +1,46 @@
+COMMAND: git branch --list --verbose --no-abbrev; git status --short --branch; Get-FileHash of source and preserved brief
+  main            b252236baa1085fb949ecfec821f638c8289d758 Initial commit
+  overnight-build dbd8ed49719621a85e19b1763a7d01f5f287d4c4 phase 16: record Windows proof and reference rendering
+  tutorial-flow   5d82d132108a2e44a29af747911ee6d0d43c59a7 phase 17: connect tutorial modules to hands-on experience
+* video-tool      a39ba9f0b06627bbd07d226897d342f294be2d8f phase 18: record course handover and document scene inputs
+## video-tool
+A  README.md
+?? docs/demo-night-brief.md
+?? docs/demo-night-log.md
+?? docs/evidence/demo-night/
+?? docs/evidence/engine-test-integrity.txt
+?? docs/evidence/phase13-about-panel-test.txt
+?? docs/evidence/phase13-layout-debug.txt
+?? docs/evidence/phase13-layout-debug2.txt
+?? docs/evidence/phase13-layout-probe.txt
+?? docs/evidence/phase13-layout-probe2.txt
+?? docs/evidence/phase13-layout-probe3.txt
+?? docs/evidence/phase13-layout-probe4.txt
+?? docs/evidence/phase13-layout-probe5.txt
+?? docs/evidence/phase13-main-menu-final.txt
+?? docs/evidence/phase13-repro-before.txt
+?? docs/evidence/phase13-ui-1366-final.txt
+?? docs/evidence/phase13-ui-1920-final.txt
+?? docs/evidence/phase13-ui-1920-final2.txt
+?? docs/evidence/phase13-ui-1920-final3.txt
+?? docs/evidence/phase13-ui-after-1920.txt
+?? docs/evidence/phase13-ui-fixed-1920.txt
+?? docs/evidence/review-amd-small-window-attempt2.txt
+?? docs/evidence/tutorial-pr-checks.txt
+?? docs/evidence/tutorial-release-local.txt
+?? docs/evidence/ui-defects-after-1920/
+?? docs/evidence/ui-defects-fixed-1920/04-lesson-library-after.png
+?? docs/evidence/ui-defects-fixed-1920/05-lesson-step-after.png
+?? docs/evidence/ui-defects-fixed-1920/06-about-overlay-after.png
+?? docs/evidence/ui-defects-fixed-1920/07-exploded-after.png
+?? docs/evidence/ui-defects-fixed-1920/08-hide-selection-after.png
+?? docs/evidence/video-course-pr.txt
+?? tools/render_references.gd.uid
+?? tools/review_tutorial_movie.gd.uid
+
+Hash : 7FCF075F0B9EA0C10F88FDAAE581177A6A476958553526C564F6F1B993F7511A
+Path : C:\Users\Dhanush Kumar S\.codex\attachments\2187f2bf-9a39-4235-9955-a186871e0070\Pasted text.txt
+
+Hash : 7FCF075F0B9EA0C10F88FDAAE581177A6A476958553526C564F6F1B993F7511A
+Path : C:\dev\vehicle-twin\docs\demo-night-brief.md
+

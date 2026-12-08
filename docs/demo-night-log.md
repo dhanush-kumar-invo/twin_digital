@@ -1,0 +1,4 @@
+[2026-12-08 11:14:28 +05:30] Task 1. git merge --no-ff tutorial-flow. Merge a2ca8a5d3d36c5826334055a2565e641e165f601 and both local verifications succeeded. Evidence: docs/evidence/demo-night/merges.txt and tutorial-flow-tests.txt / tutorial-flow-integrity.txt.
+[2026-12-08 11:14:52 +05:30] Task 1. git merge --no-ff video-tool. Merge 7e979b4724449aa41a19fc263156f02e78fa2020 and both local verifications succeeded. Evidence: docs/evidence/demo-night/merges.txt and video-tool-tests.txt / video-tool-integrity.txt.
+
+Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-night/permissions.txt and source-pr-checks.txt. Task 1 retained the original staged README blob and original untracked paths. Separate Python importer fixtures passed. See workspace-preservation.txt and python-tests.txt in the same directory.

@@ -1,0 +1,14 @@
+COMMANDS: Test-Path for approved folders; write and read a zero-content probe in each; python --version; Godot --version; gh --version
+C:\dev\vehicle-twin read_write=True
+C:\dev\twin-video-output read_write=True
+C:\dev\twin-artifact read_write=True
+C:\dev\twin-runtime-test read_write=True
+Python 3.13.0a6
+4.7.2.stable.official.ed1daf0bf
+gh version 2.106.1 (2026-12-04)
+https://github.com/cli/cli/releases/tag/v2.106.1
+7.7.0
+
+VERIFIED documentation access
+URL: https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html
+Returned title: Command line tutorial — Godot Engine (4.7) documentation in English
