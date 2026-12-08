@@ -269,3 +269,7 @@ Result: push exited 0; remote advanced `330eae2..8c05f55`, and local/remote feat
 [2026-12-07] Phase 17 — preserved the opening prototype on tutorial-flow in a72bb8c. Commands and workspace output: docs/evidence/tutorial-git-inventory.txt.
 
 [2026-12-07] Phase 17 — d236067 added tutorial narration metadata and CSV import. Python fixture tests passed. Evidence: docs/evidence/tutorial-importer-tests.txt. Windowed input, movie and local suite evidence: tutorial-capture.txt, tutorial-movie.txt, tutorial-full-tests.txt and tutorial-integrity.txt.
+
+[2026-12-07] Phase 17 — 5d82d13 pushed to tutorial-flow. Command: git push origin HEAD:refs/heads/tutorial-flow. Result: new remote branch. Draft PR #2 targets overnight-build. Check command and output: docs/evidence/tutorial-pr-checks.txt.
+
+[2026-12-08] Phase 18 — 6b5945e added course CSV validation and SRT formatting. Full runner and integrity guard passed. Raw commands and outputs: docs/evidence/video-course-tests.txt and video-course-integrity.txt. Godot movie writer recorded S9 with the same model and the fallback caption. Evidence: docs/evidence/video-course-recording.txt. No generation submitted.
