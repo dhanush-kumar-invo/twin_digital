@@ -80,7 +80,9 @@ func set_focus_groups(groups: Array) -> void:
 	_focus_groups.set_item_metadata(0, "")
 	for group in groups:
 		if typeof(group) == TYPE_DICTIONARY:
-			_focus_groups.add_item(String(group.get("label", "")))
+			var empty: bool = group.get("component_ids", []).is_empty()
+			_focus_groups.add_item("No engine group defined" if empty and group.get("id") == "engine-bay" else String(group.get("label", "")))
+			_focus_groups.set_item_disabled(_focus_groups.item_count - 1, empty)
 			_focus_groups.set_item_metadata(_focus_groups.item_count - 1, String(group.get("id", "")))
 
 

@@ -23,6 +23,7 @@ var _about_model_previous_visibility := true
 
 
 func _ready() -> void:
+	add_child(preload("res://ui/presenter_overlay.gd").new())
 	_camera.look_at(Vector3.ZERO)
 	_curation_helper.set_helper_mode_enabled(helper_mode_enabled(
 		bool(ProjectSettings.get_setting("vehicle_twin/curation_helper_mode", false)),

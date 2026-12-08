@@ -18,6 +18,7 @@ var _step_status: Label
 var _component_label: Label
 var _narration: Label
 var _video: VideoStreamPlayer
+var _video_status: Label
 var package_folder := ""
 var _previous_button: Button
 var _next_step_button: Button
@@ -70,6 +71,10 @@ func _ready() -> void:
 	_video.custom_minimum_size.y = 120
 	_video.hide()
 	_player.add_child(_video)
+	_video_status = Label.new()
+	_video_status.text = "Video unavailable. Step text remains available."
+	_video_status.hide()
+	_player.add_child(_video_status)
 	var navigation := HBoxContainer.new()
 	_previous_button = _add_button(navigation, "Previous", _on_previous_step)
 	_next_step_button = _add_button(navigation, "Next step", _on_next_step)
@@ -234,11 +239,13 @@ func enable_handover() -> void:
 func _play_module_video(lesson: Dictionary) -> void:
 	_video.stop()
 	_video.hide()
+	_video_status.hide()
 	var relative := String(lesson.get("video_path", ""))
 	if package_folder.is_empty() or relative.is_empty():
 		return
 	var path := package_folder.path_join(relative)
 	if not FileAccess.file_exists(path):
+		_video_status.show()
 		return
 	var stream := VideoStreamTheora.new()
 	stream.file = path

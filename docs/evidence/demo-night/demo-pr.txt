@@ -1,0 +1,43 @@
+COMMAND: gh pr create --draft --base overnight-build --head demo-build --title "Demo build integration" --body-file .godot/demo-night-pr.md
+https://github.com/dhanush-kumar-invo/twin_digital/pull/4
+COMMAND: gh pr view 4 --json isDraft,baseRefName,headRefName,headRefOid,url
+{"baseRefName":"overnight-build","headRefName":"demo-build","headRefOid":"9f8186149ff57f817b762f0ba302b414aba88155","isDraft":true,"url":"https://github.com/dhanush-kumar-invo/twin_digital/pull/4"}
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pending	0	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=8
+COMMAND: gh pr checks 4
+verify	pass	1m48s	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/47996727948/job/147241790667	
+EXIT=0

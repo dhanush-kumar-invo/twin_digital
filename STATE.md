@@ -2,7 +2,8 @@
 
 ## Resume point
 
-- Demo night Task 1: VERIFIED local merge of video-tool at 7e979b4724449aa41a19fc263156f02e78fa2020 and passing suite and guard. See docs/evidence/demo-night/video-tool-tests.txt and video-tool-integrity.txt.
+- Demo night Task 2: VERIFIED presenter key sequence and passing tests. Full moment rehearsal pending Task 3. Evidence: docs/evidence/demo-night/.
+
 
 - Phase 18 is on video-tool. Four existing generated clips counted, no new jobs submitted. Cost UNKNOWN. S9 sample recorded with the original loaded Miata. Course CSV is empty. S4b and S5–S8 BLOCKED pending approved course content and node mappings. Evidence: docs/evidence/video-course-inventory.txt, video-course-nodes.txt, video-course-recording.txt and video-course-tests.txt.
 
@@ -180,8 +181,3 @@ Updated: 2026-12-07
 - Commit `330eae2e51b72096f86616be98960cd94891441b` was pushed successfully to `origin/overnight-build`; raw command output is `docs/evidence/phase15-push.txt`. No push to `main` occurred. **VERIFIED**.
 - The updated workflow has not been inspected in a GitHub run. Exported EXE execution and portable artifact size/content remain **UNVERIFIED**. `gh` is unavailable locally.
 - Follow-up state/log record commit `8c05f555fcbe21829bc2b0d49d0dd0dbc7f76b1d` is also confirmed at the remote `overnight-build` tip. Exact push and `ls-remote` output is appended in `docs/evidence/phase15-push.txt`. **VERIFIED**.
-
-
-
-
-

@@ -2,3 +2,9 @@
 [2026-12-08 11:14:52 +05:30] Task 1. git merge --no-ff video-tool. Merge 7e979b4724449aa41a19fc263156f02e78fa2020 and both local verifications succeeded. Evidence: docs/evidence/demo-night/merges.txt and video-tool-tests.txt / video-tool-integrity.txt.
 
 Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-night/permissions.txt and source-pr-checks.txt. Task 1 retained the original staged README blob and original untracked paths. Separate Python importer fixtures passed. See workspace-preservation.txt and python-tests.txt in the same directory.
+
+[2026-12-08 11:15:20 +05:30] Task 1 record commit 9f8186149ff57f817b762f0ba302b414aba88155. git push origin HEAD:refs/heads/demo-build succeeded. Draft creation output in docs/evidence/demo-night/demo-pr.txt and push output in push.txt.
+
+[2026-12-08 11:17:19 +05:30] Task 1 CI VERIFIED: gh pr checks 4 reported verify pass in 1m48s against 9f81861; docs/evidence/demo-night/demo-pr.txt. Resume point updated locally.
+
+[2026-12-08 11:44:31 +05:30] Task 2. Previous commit 9f81861. VERIFIED presenter key sequence and passing tests. Full moment rehearsal pending Task 3. Commands and results: docs/evidence/demo-night/task-2-tests.txt and task-2-integrity.txt, plus task-specific evidence.

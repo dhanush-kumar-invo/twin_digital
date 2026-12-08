@@ -1,0 +1,12 @@
+[
+  "Orbit and zoom: drag with the left mouse button and scroll.",
+  "Select from the tree: click a visible row.",
+  "Select in the viewport: click a visible mesh.",
+  "Hide selected assemblies: choose an assembly and toggle its visibility.",
+  "Isolate and restore: select a component, then use Isolate and Restore.",
+  "Explode and reset: move the slider, then click Reset all.",
+  "Guided lesson: open Lessons and select a lesson.",
+  "Swap content: press F10 to open the package picker and select test-assembly.",
+  "Credits: open About.",
+  "Return to start: press F6."
+]

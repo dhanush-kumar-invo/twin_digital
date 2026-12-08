@@ -275,10 +275,13 @@ func test_tree_lists_focus_group_labels_and_emits_selected_id() -> void:
 	add_child_autofree(tree)
 	var requested: Array[String] = []
 	tree.focus_group_requested.connect(func(group_id: String) -> void: requested.append(group_id))
-	tree.set_focus_groups([{"id": "engine-bay", "label": "Engine Bay", "component_ids": []}])
+	tree.set_focus_groups([{"id": "engine-bay", "label": "Engine Bay", "component_ids": ["wheel"]}])
 	assert_eq(tree._focus_groups.get_item_text(1), "Engine Bay")
 	tree._on_focus_group_selected(1)
 	assert_eq(requested, ["engine-bay"])
+	tree.set_focus_groups([{ "id": "engine-bay", "label": "Engine Bay", "component_ids": [] }])
+	assert_eq(tree._focus_groups.get_item_text(1), "No engine group defined")
+	assert_true(tree._focus_groups.is_item_disabled(1))
 
 
 func test_viewport_ray_selects_nearest_mesh_component() -> void:
@@ -315,3 +318,4 @@ func _find_tree_item(tree: ComponentTree, component_id: String) -> TreeItem:
 		for child in item.get_children():
 			pending.append(child)
 	return null
+
