@@ -1,0 +1,9 @@
+COMMAND: Windows Shell ExtendedProperty for MP4 duration and dimensions; Get-Item length; matching JSON record cost field
+01-exterior-orbit.mp4 bytes=4511045 duration_seconds=8.042 width=1920 height=1080 recorded_cost=
+02-engine-bay-push-in.mp4 bytes=7153975 duration_seconds=8.042 width=1920 height=1080 recorded_cost=
+03-scene-02-bonnet-reveal.mp4 bytes=4404306 duration_seconds=8.042 width=1920 height=1080 recorded_cost=
+04-scene-04-engine-lift.mp4 bytes=3392929 duration_seconds=8.042 width=1920 height=1080 recorded_cost=
+COMMAND: Get-Command ffmpeg -ErrorAction SilentlyContinue
+FFMPEG_ON_PATH=False
+COMMAND: rg -il --hidden -g !.git/** -g !.godot/** jdmfsm|foxed\.ca|manualslib|allcarmanuals|miatatorque docs STATE.md content tools
+MIRROR_SEARCH_EXIT=1

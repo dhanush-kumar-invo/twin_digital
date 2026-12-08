@@ -1,0 +1,35 @@
+COMMANDS: git branch --show-current; git status --short --branch; git diff --name-status
+overnight-build
+## overnight-build
+A  README.md
+ M scenes/main_menu.tscn
+ M ui/main_menu.gd
+?? docs/evidence/engine-test-integrity.txt
+?? docs/evidence/phase13-about-panel-test.txt
+?? docs/evidence/phase13-layout-debug.txt
+?? docs/evidence/phase13-layout-debug2.txt
+?? docs/evidence/phase13-layout-probe.txt
+?? docs/evidence/phase13-layout-probe2.txt
+?? docs/evidence/phase13-layout-probe3.txt
+?? docs/evidence/phase13-layout-probe4.txt
+?? docs/evidence/phase13-layout-probe5.txt
+?? docs/evidence/phase13-main-menu-final.txt
+?? docs/evidence/phase13-repro-before.txt
+?? docs/evidence/phase13-ui-1366-final.txt
+?? docs/evidence/phase13-ui-1920-final.txt
+?? docs/evidence/phase13-ui-1920-final2.txt
+?? docs/evidence/phase13-ui-1920-final3.txt
+?? docs/evidence/phase13-ui-after-1920.txt
+?? docs/evidence/phase13-ui-fixed-1920.txt
+?? docs/evidence/review-amd-small-window-attempt2.txt
+?? docs/evidence/tutorial-git-inventory.txt
+?? docs/evidence/ui-defects-after-1920/
+?? docs/evidence/ui-defects-fixed-1920/04-lesson-library-after.png
+?? docs/evidence/ui-defects-fixed-1920/05-lesson-step-after.png
+?? docs/evidence/ui-defects-fixed-1920/06-about-overlay-after.png
+?? docs/evidence/ui-defects-fixed-1920/07-exploded-after.png
+?? docs/evidence/ui-defects-fixed-1920/08-hide-selection-after.png
+warning: in the working copy of 'scenes/main_menu.tscn', LF will be replaced by CRLF the next time Git touches it
+M	scenes/main_menu.tscn
+M	ui/main_menu.gd
+warning: in the working copy of 'ui/main_menu.gd', LF will be replaced by CRLF the next time Git touches it

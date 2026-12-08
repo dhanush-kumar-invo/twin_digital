@@ -13,6 +13,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [vehicle_twin]
 
 curation_helper_mode=false
+default_package="content/open-car"
 
 [rendering]
 

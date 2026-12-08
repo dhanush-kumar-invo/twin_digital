@@ -1,8 +1,8 @@
 class_name LessonValidator
 extends RefCounted
 
-const LESSON_FIELDS := ["id", "title", "steps", "next_lesson_id"]
-const STEP_FIELDS := ["component_id", "media_path"]
+const LESSON_FIELDS := ["id", "title", "steps", "next_lesson_id", "module_order", "objective", "video_path"]
+const STEP_FIELDS := ["component_id", "media_path", "narration_text", "source_url", "approver", "approval_date"]
 
 
 func validate_lessons_data(data: Variant, components: Array) -> Dictionary:
@@ -55,6 +55,14 @@ func validate_lessons_data(data: Variant, components: Array) -> Dictionary:
 			errors.append("%s.title: expected a non-empty string." % location)
 		if lesson.has("next_lesson_id") and typeof(lesson.next_lesson_id) != TYPE_STRING:
 			errors.append("%s.next_lesson_id: expected a string." % location)
+		if lesson.has("objective") and typeof(lesson.objective) != TYPE_STRING:
+			errors.append("%s.objective: expected a string." % location)
+		if lesson.has("module_order"):
+			var order: Variant = lesson.module_order
+			if (typeof(order) != TYPE_INT and typeof(order) != TYPE_FLOAT) or float(order) < 1 or floor(float(order)) != float(order):
+				errors.append("%s.module_order: expected a positive integer." % location)
+		if lesson.has("video_path") and (typeof(lesson.video_path) != TYPE_STRING or not _is_safe_relative_path(String(lesson.video_path)) or not String(lesson.video_path).ends_with(".ogv")):
+			errors.append("%s.video_path: expected a safe relative .ogv path." % location)
 		if typeof(lesson.get("steps", null)) != TYPE_ARRAY:
 			errors.append("%s.steps: expected an array." % location)
 			continue
@@ -75,6 +83,13 @@ func validate_lessons_data(data: Variant, components: Array) -> Dictionary:
 			for field in step.keys():
 				if not STEP_FIELDS.has(field):
 					errors.append("%s.%s: unknown field." % [step_location, field])
+			if step.has("narration_text") or step.has("source_url") or step.has("approver") or step.has("approval_date"):
+				for field in ["narration_text", "source_url", "approver", "approval_date"]:
+					var value: Variant = step.get(field)
+					if typeof(value) != TYPE_STRING or String(value).strip_edges().is_empty():
+						errors.append("%s.%s: expected non-empty approval metadata." % [step_location, field])
+				if not _valid_approval_date(str(step.get("approval_date", ""))):
+					errors.append("%s.approval_date: expected a real YYYY-MM-DD date." % step_location)
 			if step.has("media_path"):
 				if typeof(step.media_path) != TYPE_STRING:
 					errors.append("%s.media_path: expected a string." % step_location)
@@ -103,3 +118,19 @@ func _is_safe_relative_path(path: String) -> bool:
 
 func _result(errors: Array[String]) -> Dictionary:
 	return {"valid": errors.is_empty(), "errors": errors}
+
+func _valid_approval_date(value: String) -> bool:
+	var pattern := RegEx.new()
+	pattern.compile("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+	if pattern.search(value) == null:
+		return false
+	var fields := value.split("-")
+	var year := int(fields[0])
+	var month := int(fields[1])
+	var day := int(fields[2])
+	if year == 0 or month < 1 or month > 12:
+		return false
+	var days := [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+	if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):
+		days[1] = 29
+	return day >= 1 and day <= days[month - 1]

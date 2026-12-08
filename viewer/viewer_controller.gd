@@ -37,6 +37,10 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout_overlay)
 	_layout_overlay()
 	call_deferred("_layout_overlay")
+	if get_tree().has_meta("tutorial_entry"):
+		var tutorial := bool(get_tree().get_meta("tutorial_entry"))
+		get_tree().remove_meta("tutorial_entry")
+		call_deferred("_enter_training", tutorial)
 
 
 static func helper_mode_enabled(setting_enabled: bool, user_args: PackedStringArray) -> bool:
@@ -56,6 +60,7 @@ func _on_package_folder_selected(folder_path: String) -> void:
 		push_error(message)
 		return
 	package_ready.emit(result.model, result.components, result.folder, result.focus_groups)
+	$Overlay/LessonLibrary.package_folder = result.folder
 	lessons_ready.emit(result.get("lessons", []), result.components)
 	_active_package_folder = result.folder
 	_active_manifest = result.manifest.duplicate(true)
@@ -164,3 +169,23 @@ func _write_curation_export(path: String, export_kind: String) -> Dictionary:
 		_curation_helper.set_status(String(result.error))
 		push_error(String(result.error))
 	return result
+
+
+func _enter_training(tutorial: bool) -> void:
+	$Overlay/ChoosePackageButton.visible = helper_mode_enabled(
+		bool(ProjectSettings.get_setting("vehicle_twin/curation_helper_mode", false)),
+		OS.get_cmdline_user_args()
+	)
+	var relative := String(ProjectSettings.get_setting("vehicle_twin/default_package", "content/open-car"))
+	var base := ProjectSettings.globalize_path("res://") if OS.has_feature("editor") else OS.get_executable_path().get_base_dir()
+	_on_package_folder_selected(base.path_join(relative))
+	if tutorial and not _active_package_folder.is_empty():
+		$Overlay/LessonLibrary.enable_handover()
+		$Overlay/LessonLibrary.hands_on_requested.connect(_finish_tutorial)
+		$Overlay/LessonLibrary.open_library()
+
+func _finish_tutorial() -> void:
+	_component_manager.clear_selection()
+	_camera.frame_node($ModelSlot.get_child(0))
+
+

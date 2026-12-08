@@ -1,0 +1,102 @@
+COMMAND: git restore --staged -- README.md; git switch -c demo-build overnight-build
+Switched to a new branch 'demo-build'
+COMMAND: git merge --no-ff -m 'demo 1: merge tutorial-flow' tutorial-flow
+Merge made by the 'ort' strategy.
+ .gitignore                                  |   2 +
+ STATE.md                                    |   3 +
+ content/lessons.schema.json                 |  90 ++++-
+ content/open-car/tutorial_script.csv        | 269 +++++++++++++++
+ content/open-car/tutorial_script.csv.import |  10 +
+ core/lesson_validator.gd                    |  35 +-
+ docs/evidence/tutorial-capture.txt          |  45 +++
+ docs/evidence/tutorial-engine-help.txt      |   7 +
+ docs/evidence/tutorial-environment.txt      |   4 +
+ docs/evidence/tutorial-full-tests.txt       | 502 ++++++++++++++++++++++++++++
+ docs/evidence/tutorial-git-inventory.txt    |  35 ++
+ docs/evidence/tutorial-importer-tests.txt   |   6 +
+ docs/evidence/tutorial-integrity.txt        |   8 +
+ docs/evidence/tutorial-movie.txt            |  53 +++
+ docs/evidence/tutorial-oil-node-audit.txt   |  42 +++
+ docs/overnight-log.md                       |   4 +
+ docs/requirements.md                        |  11 +
+ docs/traceability.md                        |  12 +
+ docs/tutorial-verification.md               |  25 ++
+ docs/vr-spike-plan.md                       |   5 +
+ project.godot                               |   1 +
+ scenes/main_menu.tscn                       |  32 +-
+ tests/test_tutorial_importer.py             |  37 ++
+ tools/capture_tutorial_flow.gd              |  84 +++++
+ tools/capture_tutorial_flow.gd.uid          |   1 +
+ tools/import_tutorial_script.py             |  73 ++++
+ tools/list_oil_change_candidates.gd         |  82 +++++
+ tools/list_oil_change_candidates.gd.uid     |   1 +
+ tools/review_tutorial_movie.gd              |  22 ++
+ ui/lesson_library.gd                        |  53 +++
+ ui/main_menu.gd                             |   8 +
+ viewer/viewer_controller.gd                 |  25 ++
+ 32 files changed, 1574 insertions(+), 13 deletions(-)
+ create mode 100644 content/open-car/tutorial_script.csv
+ create mode 100644 content/open-car/tutorial_script.csv.import
+ create mode 100644 docs/evidence/tutorial-capture.txt
+ create mode 100644 docs/evidence/tutorial-engine-help.txt
+ create mode 100644 docs/evidence/tutorial-environment.txt
+ create mode 100644 docs/evidence/tutorial-full-tests.txt
+ create mode 100644 docs/evidence/tutorial-git-inventory.txt
+ create mode 100644 docs/evidence/tutorial-importer-tests.txt
+ create mode 100644 docs/evidence/tutorial-integrity.txt
+ create mode 100644 docs/evidence/tutorial-movie.txt
+ create mode 100644 docs/evidence/tutorial-oil-node-audit.txt
+ create mode 100644 docs/tutorial-verification.md
+ create mode 100644 docs/vr-spike-plan.md
+ create mode 100644 tests/test_tutorial_importer.py
+ create mode 100644 tools/capture_tutorial_flow.gd
+ create mode 100644 tools/capture_tutorial_flow.gd.uid
+ create mode 100644 tools/import_tutorial_script.py
+ create mode 100644 tools/list_oil_change_candidates.gd
+ create mode 100644 tools/list_oil_change_candidates.gd.uid
+ create mode 100644 tools/review_tutorial_movie.gd
+a2ca8a5d3d36c5826334055a2565e641e165f601 dbd8ed49719621a85e19b1763a7d01f5f287d4c4 5d82d132108a2e44a29af747911ee6d0d43c59a7 demo 1: merge tutorial-flow
+COMMAND: git merge --no-ff -m 'demo 1: merge video-tool' video-tool
+Merge made by the 'ort' strategy.
+ STATE.md                                  |   3 +
+ content/open-car/course_script.csv        |   1 +
+ content/open-car/course_script.csv.import |  11 ++
+ docs/evidence/video-course-integrity.txt  |   8 +
+ docs/evidence/video-course-inventory.txt  |   9 +
+ docs/evidence/video-course-nodes.txt      |  39 +++++
+ docs/evidence/video-course-recording.txt  |  41 +++++
+ docs/evidence/video-course-tests.txt      | 269 ++++++++++++++++++++++++++++++
+ docs/overnight-log.md                     |   4 +
+ docs/traceability.md                      |   9 +
+ docs/video-course-edl.md                  |  18 ++
+ docs/video-course-plan.md                 |  34 ++++
+ tests/unit/test_course_script.gd          |  23 +++
+ tests/unit/test_course_script.gd.uid      |   1 +
+ tools/capture_tutorial_flow.gd            | 122 ++++++++++++++
+ tools/course/s4-replacement-prompt.txt    |   1 +
+ tools/course/s9.json                      |   1 +
+ tools/course_script.gd                    |  57 +++++++
+ tools/course_script.gd.uid                |   1 +
+ tools/list_course_candidates.gd           |  83 +++++++++
+ tools/list_course_candidates.gd.uid       |   1 +
+ 21 files changed, 736 insertions(+)
+ create mode 100644 content/open-car/course_script.csv
+ create mode 100644 content/open-car/course_script.csv.import
+ create mode 100644 docs/evidence/video-course-integrity.txt
+ create mode 100644 docs/evidence/video-course-inventory.txt
+ create mode 100644 docs/evidence/video-course-nodes.txt
+ create mode 100644 docs/evidence/video-course-recording.txt
+ create mode 100644 docs/evidence/video-course-tests.txt
+ create mode 100644 docs/video-course-edl.md
+ create mode 100644 docs/video-course-plan.md
+ create mode 100644 tests/unit/test_course_script.gd
+ create mode 100644 tests/unit/test_course_script.gd.uid
+ create mode 100644 tools/course/s4-replacement-prompt.txt
+ create mode 100644 tools/course/s9.json
+ create mode 100644 tools/course_script.gd
+ create mode 100644 tools/course_script.gd.uid
+ create mode 100644 tools/list_course_candidates.gd
+ create mode 100644 tools/list_course_candidates.gd.uid
+7e979b4724449aa41a19fc263156f02e78fa2020 a2ca8a5d3d36c5826334055a2565e641e165f601 a39ba9f0b06627bbd07d226897d342f294be2d8f demo 1: merge video-tool
+README_STAGED_BLOB_BEFORE=7f0b386a65952377ce519e1cd3261583c8e2737e
+README_STAGED_BLOB_AFTER=7f0b386a65952377ce519e1cd3261583c8e2737e

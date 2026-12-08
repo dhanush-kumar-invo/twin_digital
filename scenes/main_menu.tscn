@@ -18,13 +18,37 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
+offset_left = 10.0
 offset_top = -24.0
-offset_right = 100.0
+offset_right = 170.0
 offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Open Viewer"
+text = "Experience"
+
+[node name="Title" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_right = 290.0
+offset_top = -125.0
+offset_bottom = -65.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+text = "Vehicle Maintenance Training"
+
+[node name="TutorialButton" type="Button" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_right = -10.0
+offset_top = -24.0
+offset_bottom = 24.0
+text = "Tutorial"
 
 [node name="VersionLabel" type="Label" parent="."]
 layout_mode = 1
@@ -42,3 +66,5 @@ grow_vertical = 0
 horizontal_alignment = 2
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+
+[connection signal="pressed" from="TutorialButton" to="." method="_on_tutorial_button_pressed"]

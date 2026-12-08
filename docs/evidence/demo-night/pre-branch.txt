@@ -1,0 +1,47 @@
+COMMAND: git status --short --branch --untracked-files=all; git diff --name-status; git diff --cached --name-status; git branch -v
+## video-tool
+A  README.md
+?? docs/demo-night-brief.md
+?? docs/demo-night-log.md
+?? docs/evidence/demo-night/orientation.txt
+?? docs/evidence/demo-night/pre-branch.txt
+?? docs/evidence/engine-test-integrity.txt
+?? docs/evidence/phase13-about-panel-test.txt
+?? docs/evidence/phase13-layout-debug.txt
+?? docs/evidence/phase13-layout-debug2.txt
+?? docs/evidence/phase13-layout-probe.txt
+?? docs/evidence/phase13-layout-probe2.txt
+?? docs/evidence/phase13-layout-probe3.txt
+?? docs/evidence/phase13-layout-probe4.txt
+?? docs/evidence/phase13-layout-probe5.txt
+?? docs/evidence/phase13-main-menu-final.txt
+?? docs/evidence/phase13-repro-before.txt
+?? docs/evidence/phase13-ui-1366-final.txt
+?? docs/evidence/phase13-ui-1920-final.txt
+?? docs/evidence/phase13-ui-1920-final2.txt
+?? docs/evidence/phase13-ui-1920-final3.txt
+?? docs/evidence/phase13-ui-after-1920.txt
+?? docs/evidence/phase13-ui-fixed-1920.txt
+?? docs/evidence/review-amd-small-window-attempt2.txt
+?? docs/evidence/tutorial-pr-checks.txt
+?? docs/evidence/tutorial-release-local.txt
+?? docs/evidence/ui-defects-after-1920/02-package-loaded-baseline.png
+?? docs/evidence/ui-defects-after-1920/03-component-selected-baseline.png
+?? docs/evidence/ui-defects-after-1920/04-lesson-library-baseline.png
+?? docs/evidence/ui-defects-after-1920/05-lesson-step-baseline.png
+?? docs/evidence/ui-defects-after-1920/06-about-overlay-baseline.png
+?? docs/evidence/ui-defects-after-1920/07-exploded-baseline.png
+?? docs/evidence/ui-defects-after-1920/08-hide-selection-baseline.png
+?? docs/evidence/ui-defects-fixed-1920/04-lesson-library-after.png
+?? docs/evidence/ui-defects-fixed-1920/05-lesson-step-after.png
+?? docs/evidence/ui-defects-fixed-1920/06-about-overlay-after.png
+?? docs/evidence/ui-defects-fixed-1920/07-exploded-after.png
+?? docs/evidence/ui-defects-fixed-1920/08-hide-selection-after.png
+?? docs/evidence/video-course-pr.txt
+?? tools/render_references.gd.uid
+?? tools/review_tutorial_movie.gd.uid
+A	README.md
+  main            b252236 Initial commit
+  overnight-build dbd8ed4 phase 16: record Windows proof and reference rendering
+  tutorial-flow   5d82d13 phase 17: connect tutorial modules to hands-on experience
+* video-tool      a39ba9f phase 18: record course handover and document scene inputs
