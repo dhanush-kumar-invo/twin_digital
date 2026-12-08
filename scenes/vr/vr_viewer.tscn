@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://viewer/vr/vr_viewer.gd" id="1_vr"]
+[ext_resource type="Script" path="res://viewer/component_manager.gd" id="2_manager"]
+
+[sub_resource type="Environment" id="Environment_vr"]
+background_mode = 1
+background_color = Color(0.08, 0.11, 0.15, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.87, 1, 1)
+ambient_light_energy = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Material_ray"]
+shading_mode = 0
+albedo_color = Color(0.32, 0.94, 1, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_ray"]
+material = SubResource("Material_ray")
+size = Vector3(0.0025, 0.0025, 2.5)
+
+[node name="VRViewer" type="Node3D"]
+script = ExtResource("1_vr")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_vr")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+pose = &"vr_aim"
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
+pose = &"vr_aim"
+
+[node name="Ray" type="MeshInstance3D" parent="XROrigin3D/RightHand"]
+position = Vector3(0, 0, -1.25)
+mesh = SubResource("Mesh_ray")
+
+[node name="ModelSlot" type="Node3D" parent="."]
+
+[node name="ComponentManager" type="Node" parent="."]
+script = ExtResource("2_manager")
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+position = Vector3(-0.58, 1.46, -1.6)
+
+[node name="PanelDisplay" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(960, 586)
+render_target_update_mode = 4
+
+[node name="LessonPointer" type="Label3D" parent="."]
+text = "▼"
+font_size = 100
+pixel_size = 0.0015
+billboard = 1
+modulate = Color(0.32, 0.94, 1, 1)

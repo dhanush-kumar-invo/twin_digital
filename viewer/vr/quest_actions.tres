@@ -1,0 +1,38 @@
+[gd_resource type="OpenXRActionMap" load_steps=9 format=3]
+
+[sub_resource type="OpenXRAction" id="Action_aim"]
+resource_name = "vr_aim"
+localized_name = "Aim"
+action_type = 3
+toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
+
+[sub_resource type="OpenXRAction" id="Action_select"]
+resource_name = "vr_select"
+localized_name = "Select"
+action_type = 1
+toplevel_paths = PackedStringArray("/user/hand/right")
+
+[sub_resource type="OpenXRActionSet" id="ActionSet_training"]
+resource_name = "training"
+localized_name = "Training"
+actions = [SubResource("Action_aim"), SubResource("Action_select")]
+
+[sub_resource type="OpenXRIPBinding" id="Binding_left"]
+action = SubResource("Action_aim")
+binding_path = "/user/hand/left/input/aim/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_right"]
+action = SubResource("Action_aim")
+binding_path = "/user/hand/right/input/aim/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_trigger"]
+action = SubResource("Action_select")
+binding_path = "/user/hand/right/input/trigger/value"
+
+[sub_resource type="OpenXRInteractionProfile" id="Profile_touch"]
+interaction_profile_path = "/interaction_profiles/oculus/touch_controller"
+bindings = [SubResource("Binding_left"), SubResource("Binding_right"), SubResource("Binding_trigger")]
+
+[resource]
+action_sets = [SubResource("ActionSet_training")]
+interaction_profiles = [SubResource("Profile_touch")]
