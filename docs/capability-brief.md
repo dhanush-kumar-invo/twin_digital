@@ -1,0 +1,8 @@
+# Capability brief — DRAFT
+
+- VERIFIED **Viewer.** The Windows release opens a loaded civilian Miata in Experience and shows the component tree, package status and Presenter controls. The demo uses open, unclassified civilian data as a stand-in. No component text is customer approved. [Release capture](evidence/demo-night/task-5-gui.txt) · [Package audit](evidence/phase2-open-car-audit.txt)
+- VERIFIED **Offline design evidence.** Earlier source inspection and a bounded runtime endpoint check are recorded. Disconnected clean-machine operation is UNVERIFIED. [Source scan](evidence/phase6-static-network-scan.txt) · [Runtime endpoint check](evidence/phase6-runtime-network-check.txt)
+- VERIFIED **Swappable packages.** The extracted release loaded a package directory added after export using the same executable. [Release smoke output](evidence/demo-night/task-5-artifact.txt)
+- VERIFIED **Validation and tests.** Package auditing and CI are recorded with the local suite and the release artifact run. [Package audits](evidence/phase8-tests-and-audits.txt) · [Local tests](evidence/demo-night/task-5-tests.txt) · [Release CI](evidence/demo-night/task-5-artifact.txt)
+- VERIFIED **Demo attribution.** The About panel displays the Miata’s CC BY 4.0 credit. The repository records dependency licensing and open provenance items. [Rehearsal observations](evidence/demo-night/OBSERVATIONS.md) · [Licence inventory](licences.md)
+- BLOCKED **Later phases.** The customer package, content approval workflow acceptance, AR and VR remain future work. The project still needs authorised customer assets, named approvers and target hardware. [Requirements and evidence](traceability.md)

@@ -1,0 +1,8 @@
+COMMAND: pwsh -NoProfile -File tools/check_test_integrity.ps1 -BaseRef main
+BASE_REF: main
+BASE_TEST_FUNCTIONS: 25
+CURRENT_TEST_FUNCTIONS: 97
+BASE_ASSERT_CALLS: 95
+CURRENT_ASSERT_CALLS: 398
+PASS: test function and assert call counts do not drop below main.
+EXIT=0

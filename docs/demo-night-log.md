@@ -20,3 +20,6 @@ Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-
 [2026-12-08 11:53:31 +05:30] Task 5 commit ef59869dc0d585716af057c10c7adfcc1a8c6338. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
 
 [2026-12-08 11:57:33 +05:30] Task 5. Previous commit ef59869. VERIFIED CI run 27 at ef59869, local EXE smoke on original and newly added packages, and windowed release capture. Next: Task 6 draft materials. Commands and results: docs/evidence/demo-night/task-5-tests.txt and task-5-integrity.txt, plus task-specific evidence.
+[2026-12-08 11:57:33 +05:30] Task 5 commit 5ac44e6905886edbb0244bb49fd3047f073b528c. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
+
+[2026-12-08 11:58:56 +05:30] Task 6. Previous commit 5ac44e6. VERIFIED draft materials and suite. Five-minute movie fallback BLOCKED because the 1080p writer path and suitable encoder are unconfirmed. Next: Task 7 curation handoff. Commands and results: docs/evidence/demo-night/task-6-tests.txt and task-6-integrity.txt, plus task-specific evidence.

@@ -2,7 +2,8 @@
 
 ## Resume point
 
-- Demo night Task 5: VERIFIED CI run 27 at ef59869, local EXE smoke on original and newly added packages, and windowed release capture. Next: Task 6 draft materials. Evidence: docs/evidence/demo-night/.
+- Demo night Task 6: VERIFIED draft materials and suite. Five-minute movie fallback BLOCKED because the 1080p writer path and suitable encoder are unconfirmed. Next: Task 7 curation handoff. Evidence: docs/evidence/demo-night/.
+
 
 
 
