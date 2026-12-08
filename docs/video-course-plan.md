@@ -32,3 +32,7 @@ The exact S9 recorder command is in [recording evidence](evidence/video-course-r
 [Exact prompt](../tools/course/s4-replacement-prompt.txt). Reference: scene-04-start.png, the listed near-final frame of S3. Requested duration 8 seconds at 1920x1080, Kling 4.0 image-to-video. Expected cost UNKNOWN from the API reference and retained records. Replacement requires a separate approval and counts as one more clip.
 
 The S9 sample frames show a centered Start hands on card with the fallback and then the Experience UI. The same red Miata stays in frame, and the picker stays hidden. The fallback is readable in the recorded 1152x648 sample.
+
+## Course scope decision pending
+
+The project owner will select **full service procedure** or **locate and check only**. The decision remains open.

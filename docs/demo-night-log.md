@@ -29,3 +29,8 @@ Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-
 [2026-12-08 12:00:08 +05:30] Task 7 commit a5c26baf57a0002faa857a0c9a4e218139fb59a0. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
 
 [2026-12-08 12:01:32 +05:30] Task 8. Previous commit a5c26ba. VERIFIED suite, integrity, three package audits and requirement coverage. PARTIAL overall; approved maintenance content and semantic labels remain outstanding. Final push and CI confirmation follow. Commands and results: docs/evidence/demo-night/task-8-tests.txt and task-8-integrity.txt, plus task-specific evidence.
+[2026-12-08 12:01:32 +05:30] Task 8 commit e4e0dfef5a13170416365843e7a34be658742ee1. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
+
+[2026-12-08 12:03:55 +05:30] Task 8 final push and CI VERIFIED for e4e0dfe. Commands: git push origin HEAD:refs/heads/demo-build and gh pr checks 4. Outputs: docs/evidence/demo-night/task-8-push.txt and final-ci.txt. Draft PR remains open.
+
+[2026-12-08 12:20:29 +05:30] Demo review. VERIFIED locally: 107 GUT tests, both integration scripts, integrity guard and startup stage probe. Commands and raw output: docs/evidence/demo-night/review-tests.txt, review-integrity.txt and review-startup.txt. Claims changes and recorder preflight are in the same folder. No course scope selected. Next: branch push and PR #4 checks.

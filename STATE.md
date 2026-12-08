@@ -22,7 +22,9 @@
 
 ## Resume point
 
-- Demo night Task 8: VERIFIED suite, integrity, three package audits and requirement coverage. PARTIAL overall; approved maintenance content and semantic labels remain outstanding. Final push and CI confirmation follow. Evidence: docs/evidence/demo-night/.
+- Demo review: VERIFIED locally, 107/107 GUT tests, 2,213 assertions and both integration scripts. The integrity guard recorded 107 tests and 402 assertion call sites. The stage probe measured 4,611.508 ms to the first rendered model frame. See docs/evidence/demo-night/review-tests.txt, review-integrity.txt and review-startup.txt. Course scope and recording validation remain open.
+
+- Demo night Task 8: VERIFIED suite, integrity, three package audits and requirement coverage. PARTIAL overall; approved maintenance content and semantic labels remain outstanding. Final push VERIFIED at e4e0dfe; draft PR #4 and run #28 passed. See docs/evidence/demo-night/task-8-push.txt and final-ci.txt. Resume with the human content handoff. Evidence: docs/evidence/demo-night/.
 
 
 - Phase 18 is on video-tool. Four existing generated clips counted, no new jobs submitted. Cost UNKNOWN. S9 sample recorded with the original loaded Miata. Course CSV is empty. S4b and S5–S8 BLOCKED pending approved course content and node mappings. Evidence: docs/evidence/video-course-inventory.txt, video-course-nodes.txt, video-course-recording.txt and video-course-tests.txt.
