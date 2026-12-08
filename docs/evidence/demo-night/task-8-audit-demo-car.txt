@@ -1,0 +1,35 @@
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --headless --path . --script res://tools/audit_package.gd -- content/demo-car
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Package audit: demo-car
+Result: PASS
+Total triangles: 344
+Model nodes without data entry: 0
+Data entries without model node: 0
+Duplicate IDs: 0
+Missing images: 0
+Missing approver fields (warning): 7
+  - components.json.components[0] [cmp-generic-demo-car]
+  - components.json.components[1] [cmp-generic-demo-car-body]
+  - components.json.components[2] [cmp-generic-demo-car-cabin]
+  - components.json.components[3] [cmp-generic-demo-car-wheel-front-left]
+  - components.json.components[4] [cmp-generic-demo-car-wheel-front-right]
+  - components.json.components[5] [cmp-generic-demo-car-wheel-rear-left]
+  - components.json.components[6] [cmp-generic-demo-car-wheel-rear-right]
+Descriptions pending approval (warning): 7
+  - Generic Demo Car [cmp-generic-demo-car]
+  - Body [cmp-generic-demo-car-body]
+  - Cabin [cmp-generic-demo-car-cabin]
+  - Wheel front left [cmp-generic-demo-car-wheel-front-left]
+  - Wheel front right [cmp-generic-demo-car-wheel-front-right]
+  - Wheel rear left [cmp-generic-demo-car-wheel-rear-left]
+  - Wheel rear right [cmp-generic-demo-car-wheel-rear-right]
+Triangles per component node subtree:
+  - Generic Demo Car [cmp-generic-demo-car] (Generic Demo Car): 344
+  - Body [cmp-generic-demo-car-body] (Generic Demo Car/Body): 12
+  - Cabin [cmp-generic-demo-car-cabin] (Generic Demo Car/Cabin): 12
+  - Wheel front left [cmp-generic-demo-car-wheel-front-left] (Generic Demo Car/Wheel front left): 80
+  - Wheel front right [cmp-generic-demo-car-wheel-front-right] (Generic Demo Car/Wheel front right): 80
+  - Wheel rear left [cmp-generic-demo-car-wheel-rear-left] (Generic Demo Car/Wheel rear left): 80
+  - Wheel rear right [cmp-generic-demo-car-wheel-rear-right] (Generic Demo Car/Wheel rear right): 80
+EXIT=0

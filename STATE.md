@@ -1,14 +1,28 @@
 # Project state
 
+## Demo Readiness Scorecard
+
+**PARTIAL:** The civilian viewer rehearsal and Windows release are verified. Semantic assembly labels and approved maintenance instruction remain outstanding.
+
+| Moment | Readiness | Evidence and boundary |
+|---|---|---|
+| Orbit and zoom | READY — VERIFIED | Rehearsal input moved the camera and zoomed. |
+| Select from the tree | READY — VERIFIED | Tree click selected and highlighted a component. |
+| Select from the model | READY — VERIFIED | Viewport click selected a textured model mesh and synced the tree. |
+| Hide selected assemblies | PARTIAL | Structural hide passed. Interior or exterior meaning remains unapproved. |
+| Isolate and restore | READY — VERIFIED | Both actions passed through viewer buttons. |
+| Explode and reset | READY — VERIFIED | Bounds fit at the tested midpoint and Reset all cleared the explode state. |
+| Lesson library and guided step | PARTIAL | Sample guidance renders and highlights. Approved oil-change text and mapped parts are missing. |
+| Load second package | READY — VERIFIED | F10 and picker worked locally; exported EXE accepted a separate folder added after export. |
+| About and credits | READY — VERIFIED | Miata attribution visible without raw Markdown markers. |
+| Return to start | READY — VERIFIED | F6 returned to the menu at both resolutions. |
+
+[Input runs and reviewed stills](docs/evidence/demo-night/OBSERVATIONS.md) · [Export and swap](docs/evidence/demo-night/task-5-artifact.txt) · [Exported GUI](docs/evidence/demo-night/task-5-gui.txt)
+
+
 ## Resume point
 
-- Demo night Task 7: VERIFIED curation fixtures, applier and rejected blank import on temporary data. Approved content remains BLOCKED. Next: Task 8 final audits. Evidence: docs/evidence/demo-night/.
-
-
-
-
-
-
+- Demo night Task 8: VERIFIED suite, integrity, three package audits and requirement coverage. PARTIAL overall; approved maintenance content and semantic labels remain outstanding. Final push and CI confirmation follow. Evidence: docs/evidence/demo-night/.
 
 
 - Phase 18 is on video-tool. Four existing generated clips counted, no new jobs submitted. Cost UNKNOWN. S9 sample recorded with the original loaded Miata. Course CSV is empty. S4b and S5–S8 BLOCKED pending approved course content and node mappings. Evidence: docs/evidence/video-course-inventory.txt, video-course-nodes.txt, video-course-recording.txt and video-course-tests.txt.
@@ -166,9 +180,6 @@ Updated: 2026-12-07
 - AMD window-size comparison: the corrected run forced a 640 × 360 client area for the entire sampling period on AMD Radeon(TM) Graphics, with VSync off and no frame cap. Idle average interval changed from 1.15113489871087 ms in the earlier AMD run to 0.656181233595799 ms; orbit average changed from 1.24694089775561 ms to 0.676445955086581 ms. **VERIFIED observation; single-run comparison only** — `docs/evidence/review-amd-small-window.txt`; the first failed sizing attempt is separately retained as `docs/evidence/review-amd-small-window-attempt1.txt`.
 - Evidence-dependent files committed by this review: `tools/measure_packages.ps1` (referenced by the saved Phase 0 performance record) and `tools/measure_small_window_review.ps1` (the exact runner used for the successful 640 × 360 measurement). README and unrelated generated/reclassification files have no dependent evidence and remain untouched.
 - No feature was added and no push was made during this review.
-
-
-
 
 ## Phase 11 status — 2026-12-07
 

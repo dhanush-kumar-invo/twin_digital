@@ -1,0 +1,2 @@
+COMMAND: python .godot/rebuild-demo-trace.py
+REQUIREMENTS=51 TRACEABILITY_ROWS=51 MISSING=[]

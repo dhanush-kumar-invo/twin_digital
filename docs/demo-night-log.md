@@ -26,3 +26,6 @@ Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-
 [2026-12-08 11:58:56 +05:30] Task 6 commit d76a1021a7c75f985ff780b00e3a4eaffb291c9f. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
 
 [2026-12-08 12:00:08 +05:30] Task 7. Previous commit d76a102. VERIFIED curation fixtures, applier and rejected blank import on temporary data. Approved content remains BLOCKED. Next: Task 8 final audits. Commands and results: docs/evidence/demo-night/task-7-tests.txt and task-7-integrity.txt, plus task-specific evidence.
+[2026-12-08 12:00:08 +05:30] Task 7 commit a5c26baf57a0002faa857a0c9a4e218139fb59a0. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
+
+[2026-12-08 12:01:32 +05:30] Task 8. Previous commit a5c26ba. VERIFIED suite, integrity, three package audits and requirement coverage. PARTIAL overall; approved maintenance content and semantic labels remain outstanding. Final push and CI confirmation follow. Commands and results: docs/evidence/demo-night/task-8-tests.txt and task-8-integrity.txt, plus task-specific evidence.

@@ -25,21 +25,21 @@ Statuses reflect observed evidence, not assumed acceptance. `VERIFIED` means the
 | REQ-005 | D1 | `test_duplicate_component_ids_fail_with_both_locations` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-006 | D1 | `test_bad_json_field_types_fail_clearly` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-007 | Derived constraint — customer T-90 content arrives later; an authorized sample package supports development. | `test_demo_package_loads_from_its_folder` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
-| REQ-008 | D1; D2 | `test_selecting_valid_package_displays_model_and_name`; `test_open_car_package_loads_through_picker_and_is_framed` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
+| REQ-008 | D1; D2 | Runtime UI swaps the Miata and test assembly in the same viewer. | VERIFIED | [task-3-1920x1080.txt](evidence/demo-night/task-3-1920x1080.txt) |
 | REQ-009 | D1; D2 | Auditor fixtures cover mapping mismatch, but no test verifies both missing-file and unresolved-node-path messages in the application flow. | NOT STARTED | `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-010 | D2 | `test_failed_package_load_keeps_previously_loaded_model` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-011 | Derived constraint — defence deployment may use disconnected systems; privacy rules prohibit telemetry. | Static/runtime observations exist, but no offline-disabled-network workflow test was run. | UNVERIFIED | `docs/evidence/phase6-static-network-scan.txt`; `docs/evidence/phase6-runtime-network-check.txt` |
 | REQ-012 | Derived constraint — institute deployment requires authorized assets and recorded rights. | `docs/licences.md`; evidence contains unresolved provenance and licence items. | PARTIAL | `docs/licences.md`; `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-013 | D1; D2 | Source inspection plus package-derived content tests; no vehicle-specific fact tokens found in generic runtime scripts. | VERIFIED by inspection/test | `docs/evidence/phase8-generic-boundary-inspection.txt`; `docs/evidence/phase8-tests-and-audits.txt` |
-| REQ-014 | D1; D2 | Windowed open-car measurements on development-machine GPUs; evaluation hardware and thresholds remain undefined. | UNVERIFIED | `docs/performance.md`; `docs/evidence/phase1-nvidia-run.txt`; `docs/evidence/phase1-amd-run.txt` |
+| REQ-014 | D1; D2 | Development laptop matrix completed; customer hardware and acceptance limits remain unknown. | UNVERIFIED for target acceptance | [performance.md](performance.md) |
 | REQ-015 | D2 | `test_malformed_package_shows_local_error` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
-| REQ-016 | D1 | `test_exterior_toggle_hides_selected_top_level_assembly_and_restores_visibility`; `test_exterior_control_uses_only_the_assembly_ids_selected_in_its_list` confirms the visible label says “Hide selected assemblies”; hide/restore behavior is unchanged, and physical cutaway is not implemented. | VERIFIED for stated hide/restore behavior | `docs/evidence/phase8-tests-and-audits.txt`; `docs/evidence/phase14-full-tests.txt`; `docs/evidence/phase14-hide-label-1920.txt`; `docs/evidence/phase14-hide-label-1366.txt` |
+| REQ-016 | D1 | Real input exercised a chosen assembly. Semantic interior coverage remains unverified. | VERIFIED for structural hide and restore | [task-3-1366x768.txt](evidence/demo-night/task-3-1366x768.txt) |
 | REQ-017 | D1; D2 | `test_isolation_and_restore_preserve_visibility` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
-| REQ-018 | D1 | `test_open_car_package_loads_with_complete_component_mapping`; completeness fixture tests; all three package CLI audits. This verifies the mechanism, not customer component approval. | VERIFIED — mechanism; approval pending | `docs/evidence/phase8-tests-and-audits.txt`; `docs/evidence/phase2-open-car-audit.txt`; `docs/evidence/phase2-demo-car-audit.txt` |
+| REQ-018 | D1 | Final audit found no unresolved model-node or component mappings for the Miata demo. Customer content remains pending. | VERIFIED for demo mapping | [task-8-audit-open-car.txt](evidence/demo-night/task-8-audit-open-car.txt) |
 | REQ-019 | D3 — “Technical documentation and software installers for deployment across training institutes.” | DRAFT user guide inspection; deployment release acceptance remains open. | PARTIAL | `docs/user-guide.md`; `docs/evidence/phase6-doc-review.txt` |
 | REQ-020 | D3 | DRAFT instructor guide exists; no administrator guide is present. | PARTIAL | `docs/instructor-guide.md`; `docs/evidence/phase6-doc-review.txt` |
 | REQ-021 | D3 | DRAFT technical guide inspection; release review remains open. | PARTIAL | `docs/technical-guide.md`; `docs/evidence/phase6-doc-review.txt` |
-| REQ-022 | D3 | The offline installer has not been built. A local export attempt failed because Windows templates are missing. EXE export and runtime behavior remain UNVERIFIED until CI provides output and an artifact; workflow configuration alone is not evidence of an executable. | BLOCKED (installer); EXE UNVERIFIED | `docs/evidence/phase12-actions-human-observation.txt`; `docs/evidence/phase12-workflow-inspection.txt`; `docs/evidence/phase15-windows-export-attempt.txt`; `docs/portable-release.md` |
+| REQ-022 | D3 | CI produced a working portable EXE. Installer and clean-machine acceptance remain outstanding. | BLOCKED for installer; portable EXE VERIFIED | [task-5-artifact.txt](evidence/demo-night/task-5-artifact.txt) |
 | REQ-023 | D3 | Version display test passes, but no versioned installer release exists. | NOT STARTED | `docs/evidence/phase7-tests.txt`; `CHANGELOG.md` |
 | REQ-024 | D3 | No clean-machine install test performed. | NOT STARTED | `docs/portable-release.md` |
 | REQ-025 | D2 | `test_separate_input_script_routes_camera_controls`; `test_reset_restores_framed_camera_pose`; `test_zoom_clamps_to_configured_limits` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
@@ -51,18 +51,18 @@ Statuses reflect observed evidence, not assumed acceptance. `VERIFIED` means the
 | REQ-031 | D1 | `test_explode_moves_assemblies_and_reset_restores_exact_transforms`; `test_explode_request_uses_smooth_tween`; headless transform restoration integration. | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt`; `docs/evidence/phase3-transform-restore.txt` |
 | REQ-032 | D2 | `tests/unit/test_lesson_validator.gd` validation cases | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
 | REQ-033 | D2 | `test_lesson_navigation_selects_component_and_requests_camera_focus`; `test_open_car_package_loads_lessons_from_picker` | VERIFIED | `docs/evidence/phase8-tests-and-audits.txt` |
-| REQ-034 | D2 | `test_every_content_package_loads_and_passes_the_asset_auditor`; direct CLI audits for all package folders; CI run #8 green status was observed by a human (GUT and package audit steps listed). | VERIFIED locally; CI VERIFIED by human observation | `docs/evidence/phase12-full-tests.txt`; `docs/evidence/phase12-package-audits.txt`; `docs/evidence/phase12-actions-human-observation.txt`; `docs/evidence/phase8-tests-and-audits.txt` |
+| REQ-034 | D2 | All three packages passed the final audit and package tests. | VERIFIED | [task-8-audit-open-car.txt](evidence/demo-night/task-8-audit-open-car.txt); [task-8-audit-demo-car.txt](evidence/demo-night/task-8-audit-demo-car.txt); [task-8-audit-test-assembly.txt](evidence/demo-night/task-8-audit-test-assembly.txt) |
 | REQ-035 | D1 development aid | `list_engine_candidates.gd`; inspection of candidate output and curation CSV prefilled fields. | VERIFIED as a node-name keyword search aid; no component semantics assigned. | `docs/evidence/phase11-engine-candidate-report.txt`; `docs/evidence/phase11-csv-reader-check.txt` |
 | REQ-036 | D1 | Curation importer fixture tests: unknown ID, blank description, blank source URL, blank approver, invalid date, node-name mismatch, duplicate row, approved-entry guard, valid import. | VERIFIED | `docs/evidence/phase9-final-tests.txt`; `docs/evidence/phase9-importer-cli.txt`; `docs/evidence/phase11-csv-rejection-messages.txt`; `docs/evidence/phase11-guide-commands.txt` |
 | REQ-037 | D2 | `test_manifest_requires_a_known_content_status`; `test_package_status_has_a_visible_banner`; package load flow banner test. | VERIFIED for validator and demo package banner. | `docs/evidence/phase9-final-tests.txt`; `docs/evidence/phase9-final-package-audits.txt` |
 | REQ-038 | D1; D2 | `test_focus_group_frames_isolates_and_restores_prior_visibility`; `test_empty_focus_group_does_not_change_visibility`; `test_tree_lists_focus_group_labels_and_emits_selected_id`. | VERIFIED for fixture-based populated and empty groups; open-car Engine Bay IDs remain empty for human curation. | `docs/evidence/phase9-final-tests.txt` |
 | REQ-039 | D2 | `test_tree_uses_approved_display_name_and_filters_to_approved_entries`. | VERIFIED using fixture records; open-car component descriptions remain pending. | `docs/evidence/phase9-final-tests.txt` |
-| REQ-040 | D3 support | About-panel tests display app version, package attribution, licence and content status, and missing-attribution state; viewer smoke test checks About wiring. | VERIFIED using open-car attribution and package metadata. | `docs/evidence/phase9-final-tests.txt` |
+| REQ-040 | D3 support | Rehearsal showed open-car credits without literal Markdown markers. | VERIFIED | [OBSERVATIONS.md](evidence/demo-night/OBSERVATIONS.md) |
 | REQ-041 | Derived maintainability/test-integrity constraint | `tools/check_test_integrity.ps1 -BaseRef main` compares test-function and assertion-call counts. | VERIFIED for no count decrease against main; failure branch is code-inspected, not separately induced. | `docs/evidence/phase9-test-integrity.txt` |
 | REQ-042 | D2 | `test_selection_id_and_node_path_are_visible_and_id_can_be_copied`; package-selection test; windowed clipboard integration check. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-clipboard-integration.txt` |
 | REQ-043 | D1; D2 | `test_helper_mode_is_off_unless_setting_or_flag_enables_it`; visible/selected fixture exports; viewer save-dialog mode/access assertions. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-godot-cli-help.txt` |
 | REQ-044 | D1 | Engine Bay export applier tests cover valid data, unknown IDs, mismatched names, duplicate IDs, malformed rows, missing group, existing rows, and blank new rows; CLI confirms files stay unchanged after unknown-ID rejection. | VERIFIED | `docs/evidence/phase10-tests.txt`; `docs/evidence/phase10-applier-cli.txt` |
-| REQ-045 | D3 | Run #22 uploaded the portable ZIP. The downloaded EXE loaded adjacent open-car with --headless and exit 0. GUI rendering remains UNVERIFIED. | VERIFIED for portable ZIP and headless load | docs/evidence/handover-green.txt; docs/evidence/handover-artifact.txt |
+| REQ-045 | D3 | Run 27 artifact loaded open-car and a new adjacent folder using the same EXE. Windowed PNG was inspected. | VERIFIED | [task-5-artifact.txt](evidence/demo-night/task-5-artifact.txt); [task-5-gui.txt](evidence/demo-night/task-5-gui.txt) |
 
 ## CI trace links
 
@@ -117,8 +117,8 @@ The visible review of 20 screenshots (10 per resolution; Engine Bay skipped beca
 | REQ-047 | VERIFIED for existing package order | docs/evidence/tutorial-capture.txt |
 | REQ-048 | VERIFIED for navigation and fallback; approved narration rendering UNVERIFIED | docs/evidence/tutorial-capture.txt; docs/evidence/tutorial-importer-tests.txt |
 | REQ-049 | VERIFIED | docs/evidence/tutorial-capture.txt |
-| REQ-050 | UNVERIFIED for direct Experience entry and exported build | docs/evidence/tutorial-capture.txt |
-| REQ-051 | UNVERIFIED for optional video in the deployed player; missing-video fallback observed | docs/tutorial-verification.md |
+| REQ-050 | VERIFIED — Released Experience directly loaded the default package and kept the picker hidden. F10 opened the picker in the rehearsal. | [task-5-gui.txt](evidence/demo-night/task-5-gui.txt); [task-3-1920x1080.txt](evidence/demo-night/task-3-1920x1080.txt) |
+| REQ-051 | UNVERIFIED for deployed video playback — Optional video path handling is present and step text remains available. Playback from the current portable build was not exercised. | [task-8-tests.txt](evidence/demo-night/task-8-tests.txt) |
 
 
 ## Course authoring verification
@@ -129,3 +129,7 @@ The visible review of 20 screenshots (10 per resolution; Engine Bay skipped beca
 | S9 same-model recording | VERIFIED at 1152x648 output | docs/evidence/video-course-recording.txt |
 | S4b and S8 approved labels and model-specific steps | BLOCKED | docs/evidence/video-course-nodes.txt and docs/video-course-plan.md |
 | S5–S7 course content | BLOCKED | docs/video-course-plan.md |
+
+## Demo night verification boundary
+
+VERIFIED: all ten presenter actions were exercised at both target sizes. The structural hide action and sample lesson are demonstrable. Semantic labels and approved maintenance instruction remain BLOCKED. [Rehearsal](evidence/demo-night/OBSERVATIONS.md) · [Final suite](evidence/demo-night/task-8-tests.txt).

@@ -1,0 +1,3 @@
+COMMAND: gh pr checks 4
+verify	pass	2m10s	https://github.com/dhanush-kumar-invo/twin_digital/actions/runs/48001863241/job/147258654789	
+EXIT=0
