@@ -1,0 +1,21 @@
+COMMAND: Get-ChildItem Downloads -Filter "How Engine Lubrication System Works*720p.mp4"; git log --all --oneline -- ":(glob)**/How Engine Lubrication System Works*720p.mp4"; git ls-files "*oil-reference-*.png"
+C:\Users\Dhanush Kumar S\Downloads\How Engine Lubrication System Works _ 3D Animation Explained 🚗⚙️ #shorts #shortsfeed #car_720p.mp4
+GIT_LOG_EXIT=0
+GIT_LS_FILES_EXIT=0
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "80C8A7892C2E0A3701828DC5E0872C2ECF4CBC3873168C72198D091C242B8890",
+    "Path": "C:\\dev\\twin-video-output\\higgsfield-miata\\S5a-preview.png"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "92AB6CF32CEF0ACE1AC068F2F3F9031D8293D36BEE2C82D72D91314F49251577",
+    "Path": "C:\\dev\\twin-video-output\\higgsfield-miata\\s5-engine-only-source.png"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "04E869990A64C83D97468DAF926FA9BD4782928ABFC5C89EBDA9E498BA1E84C9",
+    "Path": "C:\\dev\\twin-video-output\\higgsfield-miata\\scene-04-review-end.png"
+  }
+]

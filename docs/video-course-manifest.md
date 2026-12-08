@@ -1,0 +1,16 @@
+# Video course clip inventory
+
+The Higgsfield cap is 10. Six accepted clips are recorded. Local recordings are outside the cap. API cost was not reported. Dates use the submission record, the request ID timestamp when needed, or local file creation for local recordings.
+
+| Scene | Clip | Generator | Prompt or configuration | Reference SHA-256 | Date | Status and credit |
+|---|---|---|---|---|---|---|
+| S1 | 01-exterior-orbit.mp4 | Higgsfield Kling 4.0 | 01-exterior-orbit-prompt.txt | 4621869C28729A1E37E9CB2C595F5487BECE78AE0689F16645990BD4A8737082 | UNKNOWN | CONCEPT. 1990 Mazda Miata NA by Ricy, CC BY 4.0, https://sketchfab.com/3d-models/1990-mazda-miata-na-7acee5044310499f85df631b203227b5, concept visualisation, AI generated |
+| S3 | 02-engine-bay-push-in.mp4 | Higgsfield Kling 4.0 | 02-engine-bay-push-in-prompt.txt | 960105C8DC9C9692FFFF58CF90EB7EF1507961EADBA4FD399FC17FA8108AA1A1 | UNKNOWN | CONCEPT. 1990 Mazda Miata NA by Ricy, CC BY 4.0, https://sketchfab.com/3d-models/1990-mazda-miata-na-7acee5044310499f85df631b203227b5, concept visualisation, AI generated |
+| S2 | 03-scene-02-bonnet-reveal.mp4 | Higgsfield Kling 4.0 | 03-scene-02-bonnet-reveal-prompt.txt | 230215ECFD80CCBD9F3E5DFF679D76CCE0664E6AC6EAD1947E89BBB579456CAF | 12/08/2026 00:39:52 | CONCEPT. 1990 Mazda Miata NA by Ricy, CC BY 4.0, https://sketchfab.com/3d-models/1990-mazda-miata-na-7acee5044310499f85df631b203227b5, concept visualisation, AI generated |
+| S4 | 04-scene-04-engine-lift.mp4 | Higgsfield Kling 4.0 | 04-scene-04-engine-lift-prompt.txt | 74828819D3163B79ECDC9A1BF8AEC2186CE345DA90C1F5148D3D8C28AC298913 | 12/08/2026 01:27:17 | CONCEPT. 1990 Mazda Miata NA by Ricy, CC BY 4.0, https://sketchfab.com/3d-models/1990-mazda-miata-na-7acee5044310499f85df631b203227b5, concept visualisation, AI generated |
+| S4b | 05-scene-04b-engine-reveal.mp4 | Higgsfield Kling 4.0 | 05-scene-04b-engine-reveal-prompt.txt | 04E869990A64C83D97468DAF926FA9BD4782928ABFC5C89EBDA9E498BA1E84C9 | 12/08/2026 12:47:15 | CONCEPT. 1990 Mazda Miata NA by Ricy (ngon_3d), CC BY 4.0. Open-car model rendered and adapted into a generated concept sequence. https://sketchfab.com/3d-models/1990-mazda-miata-na-7acee5044310499f85df631b203227b5 |
+| S5 | 06-s5a-transparent-engine.mp4 | Higgsfield Kling 4.0 | 06-s5a-transparent-engine-image-prompt.txt | 92AB6CF32CEF0ACE1AC068F2F3F9031D8293D36BEE2C82D72D91314F49251577 | 2026-12-08T13:17:04.2360000+05:30 | generic engine, illustrative, AI generated, not Miata specific. Original reference asset by Ricy (ngon_3d), CC BY 4.0. Adapted for an AI-generated generic engine illustration. |
+| S5 | S5-oil-flow-narrated.webm | Local Canvas and Edge MediaRecorder | N/A | N/A | 2026-12-08T13:19:51.9143048+05:30 | DRAFT. Original schematic and draft English narration. Windows voice redistribution terms UNKNOWN. |
+| S9 | ../tutorial/S9-handover.ogv | Godot recording | tools/course/s9.json (scene config) | N/A | 2026-12-08T01:46:42.5703515+05:30 | SAMPLE. 1990 Mazda Miata NA by Ricy (ngon_3d), CC BY 4.0. |
+
+The S5 WebM must not be shown until the owner fills the source and approval fields. The accepted S5 clip uses a derived reference. Its source URL is recorded separately in its sidecar. The realistic oil-circulation follow-up has no accepted clip.
