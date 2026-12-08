@@ -2,7 +2,8 @@
 
 ## Resume point
 
-- Demo night Task 6: VERIFIED draft materials and suite. Five-minute movie fallback BLOCKED because the 1080p writer path and suitable encoder are unconfirmed. Next: Task 7 curation handoff. Evidence: docs/evidence/demo-night/.
+- Demo night Task 7: VERIFIED curation fixtures, applier and rejected blank import on temporary data. Approved content remains BLOCKED. Next: Task 8 final audits. Evidence: docs/evidence/demo-night/.
+
 
 
 
