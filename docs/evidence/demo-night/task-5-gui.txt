@@ -1,0 +1,22 @@
+COMMAND: Start-Process 'C:\dev\twin-artifact\latest\run-48001863241\VehicleTrainingViewer.exe' -WorkingDirectory 'C:\dev\twin-artifact\latest\run-48001863241' -ArgumentList '--resolution 1920x1080 --write-movie C:\dev\twin-artifact\latest\gui/frame.png --fixed-fps 12 --max-fps 12 --quit-after 1500 -- --presenter' -RedirectStandardOutput 'C:\dev\twin-artifact\latest\gui/stdout.txt' -RedirectStandardError 'C:\dev\twin-artifact\latest\gui/stderr.txt'
+COMMAND: Get-Content stdout.txt,stderr.txt; Get-ChildItem frame*.png | Sort-Object Name | Select-Object -Last 1
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 12 FPS...
+--------------------------------------------------------------------------------
+Done recording movie at path: C:\dev\twin-artifact\latest\gui/frame.png
+576 frames at 12 FPS (movie length: 00:00:48:00), recorded in 00:00:34 (141% of real-time speed).
+CPU render time: 0.41 seconds (average: 0.71 ms/frame)
+GPU render time: 0.27 seconds (average: 0.47 ms/frame)
+Encoding time: 13.81 seconds (average: 23.97 ms/frame)
+--------------------------------------------------------------------------------
+
+Name              Length
+----              ------
+frame00000575.png 145061
+
+FRAME_DIMENSIONS=1152x648
+
+VERIFIED visual inspection: clicked Experience in the release window and closed it with the title-bar Close button. Examined release-experience.png. It shows the textured Miata, populated component tree, DEMO status, No approved data, and presenter prompt 1/10. No blank viewport. stderr was empty. Requested 1920x1080; Movie Maker encoded 1152x648.
+Source for release PNG support: https://docs.godotengine.org/en/4.7/tutorials/animation/creating_movies.html

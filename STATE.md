@@ -2,7 +2,8 @@
 
 ## Resume point
 
-- Demo night Task 5: VERIFIED local suite. Portable GUI and package swap verification pending CI artifact. Evidence: docs/evidence/demo-night/.
+- Demo night Task 5: VERIFIED CI run 27 at ef59869, local EXE smoke on original and newly added packages, and windowed release capture. Next: Task 6 draft materials. Evidence: docs/evidence/demo-night/.
+
 
 
 

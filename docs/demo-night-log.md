@@ -17,3 +17,6 @@ Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-
 [2026-12-08 11:52:52 +05:30] Task 4 commit 2ebbbdb60e68470ad2b888596c9846ec30b6eee7. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
 
 [2026-12-08 11:53:31 +05:30] Task 5. Previous commit 2ebbbdb. VERIFIED local suite. Portable GUI and package swap verification pending CI artifact. Commands and results: docs/evidence/demo-night/task-5-tests.txt and task-5-integrity.txt, plus task-specific evidence.
+[2026-12-08 11:53:31 +05:30] Task 5 commit ef59869dc0d585716af057c10c7adfcc1a8c6338. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
+
+[2026-12-08 11:57:33 +05:30] Task 5. Previous commit ef59869. VERIFIED CI run 27 at ef59869, local EXE smoke on original and newly added packages, and windowed release capture. Next: Task 6 draft materials. Commands and results: docs/evidence/demo-night/task-5-tests.txt and task-5-integrity.txt, plus task-specific evidence.

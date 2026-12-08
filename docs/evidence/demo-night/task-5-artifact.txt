@@ -1,0 +1,76 @@
+COMMAND: gh run list --branch demo-build --limit 8 --json databaseId,headSha,status,conclusion,number
+[{"conclusion":"success","databaseId":48001863241,"headSha":"ef59869dc0d585716af057c10c7adfcc1a8c6338","number":27,"status":"completed"},{"conclusion":"success","databaseId":47996727948,"headSha":"9f8186149ff57f817b762f0ba302b414aba88155","number":26,"status":"completed"}]
+COMMAND: gh run download 48001863241 --name VehicleTrainingViewer-windows-portable --dir C:\dev\twin-artifact\latest
+COMMAND: Expand-Archive -LiteralPath 'C:\dev\twin-artifact\latest\VehicleTrainingViewer-windows.zip' -DestinationPath 'C:\dev\twin-artifact\latest\run-48001863241'; Get-FileHash -Algorithm SHA256 'C:\dev\twin-artifact\latest\VehicleTrainingViewer-windows.zip'; Get-ChildItem 'C:\dev\twin-artifact\latest\run-48001863241' -Recurse -File
+
+Algorithm : SHA256
+Hash      : B9DAD872C61F8A9F32D80CB644109D17EF31FB110A40E307CED75AA43B4AAE02
+Path      : C:\dev\twin-artifact\latest\VehicleTrainingViewer-windows.zip
+
+
+FullName : C:\dev\twin-artifact\latest\VehicleTrainingViewer-windows.zip
+Length   : 88740106
+
+789 C:\dev\twin-artifact\latest\run-48001863241\README_DEMO.txt
+195 C:\dev\twin-artifact\latest\run-48001863241\run_demo.bat
+109513728 C:\dev\twin-artifact\latest\run-48001863241\VehicleTrainingViewer.exe
+21665620 C:\dev\twin-artifact\latest\run-48001863241\VehicleTrainingViewer.pck
+2 C:\dev\twin-artifact\latest\run-48001863241\content\.gitkeep
+2764 C:\dev\twin-artifact\latest\run-48001863241\content\components.schema.json
+589 C:\dev\twin-artifact\latest\run-48001863241\content\demo-captions.json
+3304 C:\dev\twin-artifact\latest\run-48001863241\content\lessons.schema.json
+1954 C:\dev\twin-artifact\latest\run-48001863241\content\demo-car\components.json
+359 C:\dev\twin-artifact\latest\run-48001863241\content\demo-car\LICENSE.txt
+4708 C:\dev\twin-artifact\latest\run-48001863241\content\demo-car\model.glb
+1147 C:\dev\twin-artifact\latest\run-48001863241\content\demo-car\model.glb.import
+272 C:\dev\twin-artifact\latest\run-48001863241\content\demo-car\package.json
+400 C:\dev\twin-artifact\latest\run-48001863241\content\demo-car\README.md
+386 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\ATTRIBUTION.md
+232945 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\components.json
+76 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\course_script.csv
+140 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\course_script.csv.import
+3701 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\curation.csv
+157 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\curation.csv.import
+39079 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\lessons.json
+10704796 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_0.png
+1008 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_0.png.import
+10800 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_1.png
+1007 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_1.png.import
+9320 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_2.png
+1008 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_2.png.import
+10375 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_3.png
+1008 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_3.png.import
+1225819 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_4.png
+1008 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_4.png.import
+54414 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_5.png
+1008 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_5.png.import
+78370 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_6.png
+1007 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_6.png.import
+554842 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_7.png
+1008 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_7.png.import
+311385 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_8.png
+1008 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_8.png.import
+52272 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_9.png
+1007 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model_9.png.import
+19516884 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model.glb
+1147 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\model.glb.import
+315 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\package.json
+51011 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\tutorial_script.csv
+140 C:\dev\twin-artifact\latest\run-48001863241\content\open-car\tutorial_script.csv.import
+2189 C:\dev\twin-artifact\latest\run-48001863241\content\test-assembly\components.json
+1098 C:\dev\twin-artifact\latest\run-48001863241\content\test-assembly\lessons.json
+440 C:\dev\twin-artifact\latest\run-48001863241\content\test-assembly\LICENSE.txt
+282376 C:\dev\twin-artifact\latest\run-48001863241\content\test-assembly\model.glb
+1152 C:\dev\twin-artifact\latest\run-48001863241\content\test-assembly\model.glb.import
+250 C:\dev\twin-artifact\latest\run-48001863241\content\test-assembly\package.json
+COMMAND: Copy-Item 'C:\dev\twin-artifact\latest\run-48001863241/content/test-assembly' 'C:\dev\twin-artifact\latest\run-48001863241\content\added-after-export' -Recurse
+COMMAND: Start-Process 'C:\dev\twin-artifact\latest\run-48001863241\VehicleTrainingViewer.exe' -ArgumentList '--headless -- --smoke-test "C:\dev\twin-artifact\latest\run-48001863241\content\open-car"' -Wait -PassThru -WindowStyle Hidden
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+SMOKE_TEST_PASS PACKAGE_NAME=1990 Mazda Miata NA COMPONENT_COUNT=526 TRIANGLE_COUNT=115107
+EXIT=0
+COMMAND: Start-Process 'C:\dev\twin-artifact\latest\run-48001863241\VehicleTrainingViewer.exe' -ArgumentList '--headless -- --smoke-test "C:\dev\twin-artifact\latest\run-48001863241\content\added-after-export"' -Wait -PassThru -WindowStyle Hidden
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+SMOKE_TEST_PASS PACKAGE_NAME=Original Primitive Test Assembly COMPONENT_COUNT=9 TRIANGLE_COUNT=12696
+EXIT=0
