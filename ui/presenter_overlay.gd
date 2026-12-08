@@ -39,7 +39,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var viewer := get_parent()
 	match event.keycode:
 		KEY_F6:
+			get_viewport().set_input_as_handled()
 			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+			return
 		KEY_F7:
 			if not _moments.is_empty():
 				_index = (_index + 1) % _moments.size()

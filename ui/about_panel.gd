@@ -74,6 +74,14 @@ func show_package_about(package_folder: String, manifest: Dictionary) -> void:
 	var attribution_path := package_folder.path_join("ATTRIBUTION.md") if not package_folder.is_empty() else ""
 	if not attribution_path.is_empty() and FileAccess.file_exists(attribution_path):
 		var file := FileAccess.open(attribution_path, FileAccess.READ)
-		_attribution.text = file.get_as_text() if file != null else "ATTRIBUTION.md could not be read."
+		_attribution.text = _plain_attribution(file.get_as_text()) if file != null else "ATTRIBUTION.md could not be read."
 	else:
 		_attribution.text = "No ATTRIBUTION.md is present in the selected content package."
+
+func _plain_attribution(markdown: String) -> String:
+	var links := RegEx.new()
+	links.compile("\\[([^\\]]+)\\]\\((https?://[^)]+)\\)")
+	var plain := links.sub(markdown, "$1 ($2)", true).replace("**", "")
+	var headings := RegEx.new()
+	headings.compile("(?m)^#{1,6} +")
+	return headings.sub(plain, "", true).strip_edges()

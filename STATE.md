@@ -2,7 +2,8 @@
 
 ## Resume point
 
-- Demo night Task 2: VERIFIED presenter key sequence and passing tests. Full moment rehearsal pending Task 3. Evidence: docs/evidence/demo-night/.
+- Demo night Task 3: VERIFIED all ten real-input moments at both sizes. Semantic hide remains open; seam cause UNKNOWN. Next: Task 4 measurements. Evidence: docs/evidence/demo-night/.
+
 
 
 - Phase 18 is on video-tool. Four existing generated clips counted, no new jobs submitted. Cost UNKNOWN. S9 sample recorded with the original loaded Miata. Course CSV is empty. S4b and S5–S8 BLOCKED pending approved course content and node mappings. Evidence: docs/evidence/video-course-inventory.txt, video-course-nodes.txt, video-course-recording.txt and video-course-tests.txt.

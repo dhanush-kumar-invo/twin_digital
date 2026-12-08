@@ -1,0 +1,105 @@
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1366x768 --script res://tools/rehearse_presenter.gd -- C:/dev/twin-video-output/demo-night/1366x768
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/00-opening.png size=1366x768 save_error=0
+PASS orbit-zoom — camera moved after drag and wheel
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/01-orbit-zoom.png size=1366x768 save_error=0
+TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+PASS tree-pick — tree selection
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/02-tree.png size=1366x768 save_error=0
+PASS viewport-pick — mesh picked through viewport
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/03-viewport.png size=1366x768 save_error=0
+PASS hide — chosen structural assemblies hidden
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/04-hide.png size=1366x768 save_error=0
+TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/05-isolate.png size=1366x768 save_error=0
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/05-restore.png size=1366x768 save_error=0
+PASS explode-fits — exploded bounds within viewport
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/06-explode.png size=1366x768 save_error=0
+PASS explode-reset — reset returns explode amount to zero
+PASS layout-active-panels — active panel rects disjoint
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/07-library.png size=1366x768 save_error=0
+PASS lesson-step — step active
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/07-step.png size=1366x768 save_error=0
+PASS picker-open — developer shortcut
+FAIL swap — second package selected
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/08-swap.png size=1366x768 save_error=0
+FAIL about — credits panel visible
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/09-about.png size=1366x768 save_error=0
+FAIL return — opening screen restored
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/10-return.png size=1366x768 save_error=0
+FINAL_FAILURES=["swap", "about", "return"]
+EXIT=1
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1366x768 --script res://tools/rehearse_presenter.gd -- C:/dev/twin-video-output/demo-night/1366x768
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/00-opening.png size=1366x768 save_error=0
+PASS orbit-zoom — camera moved after drag and wheel
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/01-orbit-zoom.png size=1366x768 save_error=0
+TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+PASS tree-pick — tree selection
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/02-tree.png size=1366x768 save_error=0
+PASS viewport-pick — mesh picked through viewport
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/03-viewport.png size=1366x768 save_error=0
+PASS hide — chosen structural assemblies hidden
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/04-hide.png size=1366x768 save_error=0
+TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/05-isolate.png size=1366x768 save_error=0
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/05-restore.png size=1366x768 save_error=0
+PASS explode-fits — exploded bounds within viewport
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/06-explode.png size=1366x768 save_error=0
+PASS explode-reset — reset returns explode amount to zero
+PASS layout-active-panels — active panel rects disjoint
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/07-library.png size=1366x768 save_error=0
+PASS lesson-step — step active
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/07-step.png size=1366x768 save_error=0
+PASS picker-open — developer shortcut
+PASS swap — second package selected
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/08-swap.png size=1366x768 save_error=0
+PASS about — credits panel visible
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/09-about.png size=1366x768 save_error=0
+SCRIPT ERROR: Cannot call method 'set_input_as_handled' on a null value.
+   at: _unhandled_key_input (res://ui/presenter_overlay.gd:62)
+   GDScript backtrace (most recent call first):
+       [0] _unhandled_key_input (res://ui/presenter_overlay.gd:62)
+PASS return — opening screen restored
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/10-return.png size=1366x768 save_error=0
+FINAL_FAILURES=[]
+EXIT=0
+COMMAND: & 'C:\Users\Dhanush Kumar S\AppData\Local\Temp\vehicle-twin-godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path . --resolution 1366x768 --script res://tools/rehearse_presenter.gd -- C:/dev/twin-video-output/demo-night/1366x768
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/00-opening.png size=1366x768 save_error=0
+PASS orbit-zoom — camera moved after drag and wheel
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/01-orbit-zoom.png size=1366x768 save_error=0
+TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+PASS tree-pick — tree selection
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/02-tree.png size=1366x768 save_error=0
+PASS viewport-pick — mesh picked through viewport
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/03-viewport.png size=1366x768 save_error=0
+PASS hide — chosen structural assemblies hidden
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/04-hide.png size=1366x768 save_error=0
+TREE_ROW_CLICK id=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor name=rigthdoor path=Sketchfab_model/48058871dae24957a559d7c0b8a52de6_fbx/Object_2/RootNode/rigthdoor selected=cmp-sketchfab_model48058871dae24957a559d7c0b8a52de6.fbxobject_2rootnoderigthdoor
+PASS isolation-active — isolation activated from tree button
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/05-isolate.png size=1366x768 save_error=0
+PASS isolation-restored — restore cleared isolation
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/05-restore.png size=1366x768 save_error=0
+PASS explode-fits — exploded bounds within viewport
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/06-explode.png size=1366x768 save_error=0
+PASS explode-reset — reset returns explode amount to zero
+PASS layout-active-panels — active panel rects disjoint
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/07-library.png size=1366x768 save_error=0
+PASS lesson-step — step active
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/07-step.png size=1366x768 save_error=0
+PASS picker-open — developer shortcut
+PASS swap — second package selected
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/08-swap.png size=1366x768 save_error=0
+PASS about — credits panel visible
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/09-about.png size=1366x768 save_error=0
+PASS return — opening screen restored
+CAPTURE C:/dev/twin-video-output/demo-night/1366x768/10-return.png size=1366x768 save_error=0
+FINAL_FAILURES=[]
+EXIT=0

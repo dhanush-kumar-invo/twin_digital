@@ -8,3 +8,6 @@ Task 0 permissions probes and source PR checks VERIFIED. See docs/evidence/demo-
 [2026-12-08 11:17:19 +05:30] Task 1 CI VERIFIED: gh pr checks 4 reported verify pass in 1m48s against 9f81861; docs/evidence/demo-night/demo-pr.txt. Resume point updated locally.
 
 [2026-12-08 11:44:31 +05:30] Task 2. Previous commit 9f81861. VERIFIED presenter key sequence and passing tests. Full moment rehearsal pending Task 3. Commands and results: docs/evidence/demo-night/task-2-tests.txt and task-2-integrity.txt, plus task-specific evidence.
+[2026-12-08 11:44:31 +05:30] Task 2 commit 3133089fca40453fb93d349909369d6440538eb6. git commit --only completed successfully. Evidence: docs/evidence/demo-night/.
+
+[2026-12-08 11:47:09 +05:30] Task 3. Previous commit 3133089. VERIFIED all ten real-input moments at both sizes. Semantic hide remains open; seam cause UNKNOWN. Next: Task 4 measurements. Commands and results: docs/evidence/demo-night/task-3-tests.txt and task-3-integrity.txt, plus task-specific evidence.
