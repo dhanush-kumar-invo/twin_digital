@@ -3,6 +3,7 @@ extends PanelContainer
 
 signal opened
 signal closed
+signal hands_on_requested
 signal lesson_component_selected(component_id: String)
 signal lesson_focus_requested(component_id: String)
 
@@ -15,11 +16,16 @@ var _player: VBoxContainer
 var _lesson_title: Label
 var _step_status: Label
 var _component_label: Label
+var _narration: Label
+var _video: VideoStreamPlayer
+var package_folder := ""
 var _previous_button: Button
 var _next_step_button: Button
 var _next_lesson_button: Button
 var _active_lesson_index := -1
 var _step_index := 0
+var _hands_on_button: Button
+var _tutorial_mode := false
 
 
 func _ready() -> void:
@@ -56,6 +62,14 @@ func _ready() -> void:
 	_component_label = Label.new()
 	_component_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_player.add_child(_component_label)
+	_narration = Label.new()
+	_narration.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_player.add_child(_narration)
+	_video = VideoStreamPlayer.new()
+	_video.expand = true
+	_video.custom_minimum_size.y = 120
+	_video.hide()
+	_player.add_child(_video)
 	var navigation := HBoxContainer.new()
 	_previous_button = _add_button(navigation, "Previous", _on_previous_step)
 	_next_step_button = _add_button(navigation, "Next step", _on_next_step)
@@ -64,11 +78,18 @@ func _ready() -> void:
 	_next_lesson_button = _add_button(actions, "Next lesson", _on_next_lesson)
 	_add_button(actions, "Back to library", _show_library)
 	_player.add_child(actions)
+	_hands_on_button = Button.new()
+	_hands_on_button.text = "Start hands on"
+	_hands_on_button.hide()
+	_hands_on_button.pressed.connect(_handover)
+	_player.add_child(_hands_on_button)
 	_build_library()
 
 
 func set_lessons(lessons: Array, components: Array) -> void:
 	_lessons = lessons.duplicate(true)
+	if _lessons.all(func(lesson: Variant) -> bool: return typeof(lesson) == TYPE_DICTIONARY and lesson.has("module_order")):
+		_lessons.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.module_order) < int(b.module_order))
 	_components_by_id.clear()
 	_lesson_indexes.clear()
 	for component in components:
@@ -95,6 +116,7 @@ func start_lesson(lesson_id: String) -> bool:
 	_active_lesson_index = int(_lesson_indexes[lesson_id])
 	_step_index = 0
 	_show_player()
+	_play_module_video(_lessons[_active_lesson_index])
 	_present_current_step()
 	return true
 
@@ -133,6 +155,9 @@ func _build_library() -> void:
 
 
 func _show_library() -> void:
+	if _video != null:
+		_video.stop()
+		_video.hide()
 	if _library != null:
 		_build_library()
 		_library.visible = true
@@ -153,10 +178,12 @@ func _present_current_step() -> void:
 	_lesson_title.text = String(lesson.get("title", ""))
 	_step_status.text = "Step %d of %d" % [_step_index + 1, lesson.steps.size()]
 	_component_label.text = "Locate: %s" % String(component.get("name", component_id))
+	_narration.text = String(lesson.steps[_step_index].get("narration_text", "No approved text"))
 	_previous_button.disabled = _step_index == 0
 	_next_step_button.disabled = _step_index >= lesson.steps.size() - 1
 	var next_id := String(lesson.get("next_lesson_id", ""))
 	_next_lesson_button.disabled = next_id.is_empty() or not _lesson_indexes.has(next_id)
+	_hands_on_button.visible = _tutorial_mode and _active_lesson_index == _lessons.size() - 1 and _next_step_button.disabled
 	lesson_component_selected.emit(component_id)
 	lesson_focus_requested.emit(component_id)
 
@@ -195,5 +222,31 @@ func _add_button(parent: HBoxContainer, text: String, callback: Callable) -> But
 
 
 func _on_close_pressed() -> void:
+	_video.stop()
 	visible = false
 	closed.emit()
+
+
+func enable_handover() -> void:
+	_tutorial_mode = true
+
+
+func _play_module_video(lesson: Dictionary) -> void:
+	_video.stop()
+	_video.hide()
+	var relative := String(lesson.get("video_path", ""))
+	if package_folder.is_empty() or relative.is_empty():
+		return
+	var path := package_folder.path_join(relative)
+	if not FileAccess.file_exists(path):
+		return
+	var stream := VideoStreamTheora.new()
+	stream.file = path
+	_video.stream = stream
+	_video.show()
+	_video.play()
+
+func _handover() -> void:
+	_on_close_pressed()
+	hands_on_requested.emit()
+
